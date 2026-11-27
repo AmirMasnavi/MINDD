@@ -1,0 +1,768 @@
+{
+ "leakage_structural_rows": 52608,
+ "leakage_features_checked": 14,
+ "prepared_columns": {
+  "ridge": 227,
+  "knn": 25,
+  "trees": 23
+ },
+ "ablation": {
+  "full_primary": 0.7655,
+  "delta_primary": {
+   "layout": 0.00373,
+   "same_hour": 6e-05,
+   "daily_level": 0.00065,
+   "calendar": -0.00043,
+   "recent": 0.0003,
+   "deviation": 0.00115,
+   "same_hour_ewm": 0.00555,
+   "calendar_ext": 0.00141
+  },
+  "folds_worse": {
+   "layout": 3,
+   "same_hour": 3,
+   "daily_level": 3,
+   "calendar": 1,
+   "recent": 2,
+   "deviation": 4,
+   "same_hour_ewm": 3,
+   "calendar_ext": 4
+  },
+  "kept": {
+   "layout": true,
+   "same_hour": true,
+   "daily_level": true,
+   "calendar": false,
+   "recent": false,
+   "deviation": true,
+   "same_hour_ewm": true,
+   "calendar_ext": true
+  }
+ },
+ "final_set": [
+  "hour_of_day",
+  "level_code",
+  "lag_24",
+  "lag_48",
+  "lag_168",
+  "same_hour_mean_7d",
+  "same_hour_mean_4w",
+  "prev_day_total",
+  "prev_7day_total",
+  "prev_day_dev",
+  "last_6h_dev",
+  "same_hour_ewm_2d",
+  "same_hour_ewm_7d",
+  "dow_hour",
+  "prev_day_is_holiday",
+  "lag_168_day_is_holiday"
+ ],
+ "settings": {
+  "ridge": {
+   "alpha": 100.0
+  },
+  "knn": {
+   "n_neighbors": 100,
+   "weights": "distance"
+  },
+  "tree": {
+   "max_depth": 8,
+   "min_samples_leaf": 50
+  },
+  "random_forest": {
+   "max_features": 0.33,
+   "min_samples_leaf": 20,
+   "n_estimators": 300
+  },
+  "gradient_boosting": {
+   "learning_rate": 0.05,
+   "max_iter": 200,
+   "max_leaf_nodes": 15
+  }
+ },
+ "settings_full_set_gradient_boosting": {
+  "learning_rate": 0.05,
+  "max_iter": 200,
+  "max_leaf_nodes": 15
+ },
+ "zeroed_forecasts": {
+  "ridge": 2,
+  "knn": 0,
+  "tree": 0,
+  "random_forest": 0,
+  "gradient_boosting": 0
+ },
+ "perturbation_max_change": {
+  "features": 0.0,
+  "forecasts": 0.0
+ },
+ "primary_score": {
+  "ets": 0.7557,
+  "gradient_boosting": 0.7653,
+  "knn": 0.788,
+  "mean_4w": 0.8691,
+  "mstl_arima": 0.9097,
+  "random_forest": 0.7609,
+  "ridge": 0.7589,
+  "sarima": 0.7544,
+  "sarimax_cal": 0.7536,
+  "sarimax_weather": 0.7616,
+  "snaive_day": 0.9999,
+  "snaive_week": 1.0474,
+  "tree": 0.7832
+ },
+ "primary_score_per_fold": {
+  "ets": {
+   "1": 0.7719,
+   "2": 0.6194,
+   "3": 0.752,
+   "4": 0.8793
+  },
+  "gradient_boosting": {
+   "1": 0.7712,
+   "2": 0.6336,
+   "3": 0.7566,
+   "4": 0.8999
+  },
+  "knn": {
+   "1": 0.7844,
+   "2": 0.6448,
+   "3": 0.7768,
+   "4": 0.9462
+  },
+  "mean_4w": {
+   "1": 0.8539,
+   "2": 0.7816,
+   "3": 0.8287,
+   "4": 1.0122
+  },
+  "mstl_arima": {
+   "1": 0.8962,
+   "2": 0.7426,
+   "3": 0.893,
+   "4": 1.1067
+  },
+  "random_forest": {
+   "1": 0.7727,
+   "2": 0.6209,
+   "3": 0.7584,
+   "4": 0.8915
+  },
+  "ridge": {
+   "1": 0.7642,
+   "2": 0.6224,
+   "3": 0.7504,
+   "4": 0.8986
+  },
+  "sarima": {
+   "1": 0.7682,
+   "2": 0.6134,
+   "3": 0.7543,
+   "4": 0.8816
+  },
+  "sarimax_cal": {
+   "1": 0.7679,
+   "2": 0.6189,
+   "3": 0.7432,
+   "4": 0.8843
+  },
+  "sarimax_weather": {
+   "1": 0.7976,
+   "2": 0.619,
+   "3": 0.7452,
+   "4": 0.8845
+  },
+  "snaive_day": {
+   "1": 1.0065,
+   "2": 0.8274,
+   "3": 0.9986,
+   "4": 1.167
+  },
+  "snaive_week": {
+   "1": 1.0664,
+   "2": 0.8598,
+   "3": 1.0477,
+   "4": 1.2158
+  },
+  "tree": {
+   "1": 0.8008,
+   "2": 0.6403,
+   "3": 0.7803,
+   "4": 0.9116
+  }
+ },
+ "mase_per_level": {
+  "ets": {
+   "network": 0.7829,
+   "Tongxiang": 0.7837,
+   "Xiuzhou": 0.8392,
+   "Nanhu": 0.6169
+  },
+  "gradient_boosting": {
+   "network": 0.795,
+   "Tongxiang": 0.792,
+   "Xiuzhou": 0.8479,
+   "Nanhu": 0.6262
+  },
+  "knn": {
+   "network": 0.8097,
+   "Tongxiang": 0.811,
+   "Xiuzhou": 0.8909,
+   "Nanhu": 0.6406
+  },
+  "mean_4w": {
+   "network": 0.9159,
+   "Tongxiang": 0.9261,
+   "Xiuzhou": 0.9398,
+   "Nanhu": 0.6947
+  },
+  "mstl_arima": {
+   "network": 0.924,
+   "Tongxiang": 0.9386,
+   "Xiuzhou": 1.0124,
+   "Nanhu": 0.7636
+  },
+  "random_forest": {
+   "network": 0.7849,
+   "Tongxiang": 0.7905,
+   "Xiuzhou": 0.8475,
+   "Nanhu": 0.6205
+  },
+  "ridge": {
+   "network": 0.786,
+   "Tongxiang": 0.7898,
+   "Xiuzhou": 0.8437,
+   "Nanhu": 0.6161
+  },
+  "sarima": {
+   "network": 0.7776,
+   "Tongxiang": 0.7818,
+   "Xiuzhou": 0.8392,
+   "Nanhu": 0.6189
+  },
+  "sarimax_cal": {
+   "network": 0.7759,
+   "Tongxiang": 0.7826,
+   "Xiuzhou": 0.8365,
+   "Nanhu": 0.6193
+  },
+  "sarimax_weather": {
+   "network": 0.787,
+   "Tongxiang": 0.7931,
+   "Xiuzhou": 0.8434,
+   "Nanhu": 0.6227
+  },
+  "snaive_day": {
+   "network": 1.022,
+   "Tongxiang": 1.0333,
+   "Xiuzhou": 1.1299,
+   "Nanhu": 0.8143
+  },
+  "snaive_week": {
+   "network": 1.0957,
+   "Tongxiang": 1.1114,
+   "Xiuzhou": 1.1583,
+   "Nanhu": 0.8243
+  },
+  "tree": {
+   "network": 0.8192,
+   "Tongxiang": 0.8141,
+   "Xiuzhou": 0.8644,
+   "Nanhu": 0.6353
+  }
+ },
+ "mae_per_level": {
+  "ets": {
+   "network": 5.468,
+   "Tongxiang": 3.441,
+   "Xiuzhou": 3.24,
+   "Nanhu": 1.718
+  },
+  "gradient_boosting": {
+   "network": 5.553,
+   "Tongxiang": 3.478,
+   "Xiuzhou": 3.273,
+   "Nanhu": 1.745
+  },
+  "knn": {
+   "network": 5.654,
+   "Tongxiang": 3.561,
+   "Xiuzhou": 3.44,
+   "Nanhu": 1.785
+  },
+  "mean_4w": {
+   "network": 6.4,
+   "Tongxiang": 4.071,
+   "Xiuzhou": 3.627,
+   "Nanhu": 1.936
+  },
+  "mstl_arima": {
+   "network": 6.451,
+   "Tongxiang": 4.122,
+   "Xiuzhou": 3.91,
+   "Nanhu": 2.122
+  },
+  "random_forest": {
+   "network": 5.482,
+   "Tongxiang": 3.472,
+   "Xiuzhou": 3.272,
+   "Nanhu": 1.728
+  },
+  "ridge": {
+   "network": 5.489,
+   "Tongxiang": 3.468,
+   "Xiuzhou": 3.257,
+   "Nanhu": 1.715
+  },
+  "sarima": {
+   "network": 5.431,
+   "Tongxiang": 3.433,
+   "Xiuzhou": 3.239,
+   "Nanhu": 1.723
+  },
+  "sarimax_cal": {
+   "network": 5.419,
+   "Tongxiang": 3.437,
+   "Xiuzhou": 3.229,
+   "Nanhu": 1.724
+  },
+  "sarimax_weather": {
+   "network": 5.498,
+   "Tongxiang": 3.482,
+   "Xiuzhou": 3.256,
+   "Nanhu": 1.734
+  },
+  "snaive_day": {
+   "network": 7.137,
+   "Tongxiang": 4.538,
+   "Xiuzhou": 4.361,
+   "Nanhu": 2.27
+  },
+  "snaive_week": {
+   "network": 7.652,
+   "Tongxiang": 4.88,
+   "Xiuzhou": 4.471,
+   "Nanhu": 2.297
+  },
+  "tree": {
+   "network": 5.721,
+   "Tongxiang": 3.575,
+   "Xiuzhou": 3.336,
+   "Nanhu": 1.769
+  }
+ },
+ "cells_beating_mean_4w": {
+  "ridge": 16,
+  "knn": 15,
+  "tree": 16,
+  "random_forest": 16,
+  "gradient_boosting": 16
+ },
+ "cells_beating_sarimax_cal": {
+  "ridge": 6,
+  "knn": 0,
+  "tree": 0,
+  "random_forest": 3,
+  "gradient_boosting": 3
+ },
+ "missing_cells": {
+  "ridge": 0,
+  "knn": 0,
+  "tree": 0,
+  "random_forest": 0,
+  "gradient_boosting": 0
+ },
+ "best_ml": "ridge",
+ "mase_by_horizon": {
+  "ridge": [
+   0.6239,
+   0.4736,
+   0.385,
+   0.3494,
+   0.3166,
+   0.3167,
+   0.3858,
+   0.455,
+   0.5767,
+   0.7947,
+   0.8525,
+   1.0232,
+   1.0776,
+   1.0736,
+   1.0502,
+   1.0992,
+   1.0822,
+   0.9607,
+   0.9672,
+   0.9775,
+   0.8726,
+   0.8217,
+   0.9142,
+   0.764
+  ],
+  "knn": [
+   0.6687,
+   0.4796,
+   0.3894,
+   0.355,
+   0.3256,
+   0.3337,
+   0.3891,
+   0.4681,
+   0.6179,
+   0.8226,
+   0.8831,
+   1.0611,
+   1.1328,
+   1.1111,
+   1.0927,
+   1.1756,
+   1.1153,
+   0.9888,
+   0.986,
+   1.0272,
+   0.8813,
+   0.8377,
+   0.9345,
+   0.8362
+  ],
+  "tree": [
+   0.6477,
+   0.4815,
+   0.3935,
+   0.3556,
+   0.3256,
+   0.3221,
+   0.3876,
+   0.469,
+   0.5954,
+   0.8313,
+   0.8777,
+   1.0661,
+   1.125,
+   1.1212,
+   1.0818,
+   1.1498,
+   1.1078,
+   0.9763,
+   0.9824,
+   1.0165,
+   0.9061,
+   0.8403,
+   0.937,
+   0.8007
+  ],
+  "random_forest": [
+   0.627,
+   0.475,
+   0.3869,
+   0.3494,
+   0.3178,
+   0.3198,
+   0.3821,
+   0.4599,
+   0.585,
+   0.7984,
+   0.8607,
+   1.033,
+   1.0903,
+   1.0808,
+   1.0426,
+   1.114,
+   1.0796,
+   0.953,
+   0.952,
+   0.9814,
+   0.8765,
+   0.8124,
+   0.9111,
+   0.7721
+  ],
+  "gradient_boosting": [
+   0.6329,
+   0.4735,
+   0.3884,
+   0.3505,
+   0.3186,
+   0.3193,
+   0.3851,
+   0.4557,
+   0.5818,
+   0.7977,
+   0.8636,
+   1.0448,
+   1.0946,
+   1.0859,
+   1.0641,
+   1.1253,
+   1.0872,
+   0.9645,
+   0.9655,
+   0.9768,
+   0.8771,
+   0.8211,
+   0.9187,
+   0.7745
+  ],
+  "sarimax_cal": [
+   0.6151,
+   0.4683,
+   0.385,
+   0.3498,
+   0.3155,
+   0.3148,
+   0.3825,
+   0.4532,
+   0.572,
+   0.7802,
+   0.8465,
+   1.0363,
+   1.0889,
+   1.0568,
+   1.047,
+   1.0945,
+   1.0669,
+   0.9402,
+   0.9431,
+   0.9687,
+   0.8715,
+   0.8103,
+   0.9101,
+   0.7685
+  ],
+  "mean_4w": [
+   0.7032,
+   0.5381,
+   0.4293,
+   0.3881,
+   0.355,
+   0.3568,
+   0.4438,
+   0.5177,
+   0.6418,
+   0.9475,
+   1.0001,
+   1.1743,
+   1.2528,
+   1.2372,
+   1.2248,
+   1.2796,
+   1.2316,
+   1.0616,
+   1.0931,
+   1.1334,
+   0.9872,
+   0.9244,
+   1.0569,
+   0.8805
+  ]
+ },
+ "mase_by_fold": {
+  "ridge": {
+   "1": 0.7642,
+   "2": 0.6224,
+   "3": 0.7504,
+   "4": 0.8986
+  },
+  "knn": {
+   "1": 0.7844,
+   "2": 0.6448,
+   "3": 0.7768,
+   "4": 0.9462
+  },
+  "tree": {
+   "1": 0.8008,
+   "2": 0.6403,
+   "3": 0.7803,
+   "4": 0.9116
+  },
+  "random_forest": {
+   "1": 0.7727,
+   "2": 0.6209,
+   "3": 0.7584,
+   "4": 0.8915
+  },
+  "gradient_boosting": {
+   "1": 0.7712,
+   "2": 0.6336,
+   "3": 0.7566,
+   "4": 0.8999
+  },
+  "sarimax_cal": {
+   "1": 0.7679,
+   "2": 0.6189,
+   "3": 0.7432,
+   "4": 0.8843
+  },
+  "mean_4w": {
+   "1": 0.8539,
+   "2": 0.7816,
+   "3": 0.8287,
+   "4": 1.0122
+  }
+ },
+ "mase_by_day_type": {
+  "ridge": {
+   "adjusted working day": 0.7684,
+   "holiday": 0.8819,
+   "normal weekday": 0.7514,
+   "weekend": 0.747
+  },
+  "knn": {
+   "adjusted working day": 0.8161,
+   "holiday": 0.9033,
+   "normal weekday": 0.7816,
+   "weekend": 0.7772
+  },
+  "tree": {
+   "adjusted working day": 0.7792,
+   "holiday": 0.8863,
+   "normal weekday": 0.7728,
+   "weekend": 0.7852
+  },
+  "random_forest": {
+   "adjusted working day": 0.755,
+   "holiday": 0.8626,
+   "normal weekday": 0.7538,
+   "weekend": 0.7558
+  },
+  "gradient_boosting": {
+   "adjusted working day": 0.765,
+   "holiday": 0.8897,
+   "normal weekday": 0.7558,
+   "weekend": 0.7601
+  },
+  "sarimax_cal": {
+   "adjusted working day": 0.7535,
+   "holiday": 0.8597,
+   "normal weekday": 0.7441,
+   "weekend": 0.7493
+  },
+  "mean_4w": {
+   "adjusted working day": 0.8906,
+   "holiday": 0.9848,
+   "normal weekday": 0.8648,
+   "weekend": 0.8438
+  }
+ },
+ "mase_by_month_network": {
+  "ridge": {
+   "2020-10": 0.74,
+   "2020-11": 0.7647,
+   "2020-12": 0.8439,
+   "2021-01": 0.7571,
+   "2021-02": 0.6208,
+   "2021-03": 0.593,
+   "2021-04": 0.7184,
+   "2021-05": 0.8367,
+   "2021-06": 0.7878,
+   "2021-07": 0.9024,
+   "2021-08": 0.891,
+   "2021-09": 0.9717
+  },
+  "knn": {
+   "2020-10": 0.7547,
+   "2020-11": 0.7896,
+   "2020-12": 0.8687,
+   "2021-01": 0.7745,
+   "2021-02": 0.6125,
+   "2021-03": 0.5974,
+   "2021-04": 0.725,
+   "2021-05": 0.8532,
+   "2021-06": 0.8112,
+   "2021-07": 0.921,
+   "2021-08": 0.9281,
+   "2021-09": 1.0766
+  },
+  "tree": {
+   "2020-10": 0.8052,
+   "2020-11": 0.8097,
+   "2020-12": 0.8978,
+   "2021-01": 0.8033,
+   "2021-02": 0.6065,
+   "2021-03": 0.6131,
+   "2021-04": 0.7733,
+   "2021-05": 0.8728,
+   "2021-06": 0.8313,
+   "2021-07": 0.9133,
+   "2021-08": 0.9232,
+   "2021-09": 0.9723
+  },
+  "random_forest": {
+   "2020-10": 0.7517,
+   "2020-11": 0.7764,
+   "2020-12": 0.8566,
+   "2021-01": 0.7506,
+   "2021-02": 0.5785,
+   "2021-03": 0.5985,
+   "2021-04": 0.7338,
+   "2021-05": 0.8395,
+   "2021-06": 0.8048,
+   "2021-07": 0.8769,
+   "2021-08": 0.8977,
+   "2021-09": 0.9471
+  },
+  "gradient_boosting": {
+   "2020-10": 0.751,
+   "2020-11": 0.7786,
+   "2020-12": 0.8542,
+   "2021-01": 0.7963,
+   "2021-02": 0.6069,
+   "2021-03": 0.5919,
+   "2021-04": 0.7261,
+   "2021-05": 0.8291,
+   "2021-06": 0.8053,
+   "2021-07": 0.9048,
+   "2021-08": 0.9076,
+   "2021-09": 0.9827
+  },
+  "sarimax_cal": {
+   "2020-10": 0.7405,
+   "2020-11": 0.7728,
+   "2020-12": 0.8443,
+   "2021-01": 0.7741,
+   "2021-02": 0.5666,
+   "2021-03": 0.6085,
+   "2021-04": 0.7012,
+   "2021-05": 0.814,
+   "2021-06": 0.7902,
+   "2021-07": 0.8562,
+   "2021-08": 0.8814,
+   "2021-09": 0.9523
+  },
+  "mean_4w": {
+   "2020-10": 0.8211,
+   "2020-11": 0.8522,
+   "2020-12": 0.9429,
+   "2021-01": 1.0201,
+   "2021-02": 0.8496,
+   "2021-03": 0.7063,
+   "2021-04": 0.792,
+   "2021-05": 0.9336,
+   "2021-06": 0.8759,
+   "2021-07": 1.0644,
+   "2021-08": 1.0118,
+   "2021-09": 1.1191
+  }
+ },
+ "importance_top": {
+  "same_hour_ewm_7d": 4.3023,
+  "same_hour_ewm_2d": 1.2589,
+  "hour_of_day": 0.3802,
+  "same_hour_mean_7d": 0.124,
+  "level_code": 0.1214,
+  "prev_7day_total": 0.1151,
+  "prev_day_total": 0.1128,
+  "same_hour_mean_4w": 0.0994
+ },
+ "importance_by_group": {
+  "same_hour_ewm": 5.5611,
+  "layout": 0.5016,
+  "same_hour": 0.2669,
+  "daily_level": 0.2279,
+  "deviation": 0.0629,
+  "calendar_ext": 0.0413
+ },
+ "carried_forward": "ridge",
+ "best_so_far": "sarimax_cal"
+}

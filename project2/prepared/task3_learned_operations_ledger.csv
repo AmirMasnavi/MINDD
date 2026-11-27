@@ -1,0 +1,47 @@
+operation,fitted_on,level,fold,value
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,network,inner,6.830709
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Tongxiang,inner,4.046588
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Xiuzhou,inner,3.625656
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Nanhu,inner,3.043635
+"grid choice gradient_boosting, full set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""learning_rate"": 0.05, ""max_iter"": 200, ""max_leaf_nodes"": 15}"
+"grid choice ridge, final set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""alpha"": 100.0}"
+"grid choice knn, final set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""n_neighbors"": 100, ""weights"": ""distance""}"
+"grid choice tree, final set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""max_depth"": 8, ""min_samples_leaf"": 50}"
+"grid choice random_forest, final set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""max_features"": 0.33, ""min_samples_leaf"": 20, ""n_estimators"": 300}"
+"grid choice gradient_boosting, final set","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""learning_rate"": 0.05, ""max_iter"": 200, ""max_leaf_nodes"": 15}"
+"StandardScaler, ridge",2020-04-01 to 2020-09-30,all,1,11
+"OneHotEncoder, ridge",2020-04-01 to 2020-09-30,all,1,196
+fit ridge,2020-04-01 to 2020-09-30,all,1,17568
+"StandardScaler, ridge",2020-04-01 to 2020-12-31,all,2,11
+"OneHotEncoder, ridge",2020-04-01 to 2020-12-31,all,2,196
+fit ridge,2020-04-01 to 2020-12-31,all,2,26400
+"StandardScaler, ridge",2020-04-01 to 2021-03-31,all,3,11
+"OneHotEncoder, ridge",2020-04-01 to 2021-03-31,all,3,196
+fit ridge,2020-04-01 to 2021-03-31,all,3,35040
+"StandardScaler, ridge",2020-04-01 to 2021-06-30,all,4,11
+"OneHotEncoder, ridge",2020-04-01 to 2021-06-30,all,4,196
+fit ridge,2020-04-01 to 2021-06-30,all,4,43776
+"StandardScaler, knn",2020-04-01 to 2020-09-30,all,1,12
+"OneHotEncoder, knn",2020-04-01 to 2020-09-30,all,1,4
+fit knn,2020-04-01 to 2020-09-30,all,1,17568
+"StandardScaler, knn",2020-04-01 to 2020-12-31,all,2,12
+"OneHotEncoder, knn",2020-04-01 to 2020-12-31,all,2,4
+fit knn,2020-04-01 to 2020-12-31,all,2,26400
+"StandardScaler, knn",2020-04-01 to 2021-03-31,all,3,12
+"OneHotEncoder, knn",2020-04-01 to 2021-03-31,all,3,4
+fit knn,2020-04-01 to 2021-03-31,all,3,35040
+"StandardScaler, knn",2020-04-01 to 2021-06-30,all,4,12
+"OneHotEncoder, knn",2020-04-01 to 2021-06-30,all,4,4
+fit knn,2020-04-01 to 2021-06-30,all,4,43776
+fit tree,2020-04-01 to 2020-09-30,all,1,17568
+fit tree,2020-04-01 to 2020-12-31,all,2,26400
+fit tree,2020-04-01 to 2021-03-31,all,3,35040
+fit tree,2020-04-01 to 2021-06-30,all,4,43776
+fit random_forest,2020-04-01 to 2020-09-30,all,1,17568
+fit random_forest,2020-04-01 to 2020-12-31,all,2,26400
+fit random_forest,2020-04-01 to 2021-03-31,all,3,35040
+fit random_forest,2020-04-01 to 2021-06-30,all,4,43776
+fit gradient_boosting,2020-04-01 to 2020-09-30,all,1,17568
+fit gradient_boosting,2020-04-01 to 2020-12-31,all,2,26400
+fit gradient_boosting,2020-04-01 to 2021-03-31,all,3,35040
+fit gradient_boosting,2020-04-01 to 2021-06-30,all,4,43776

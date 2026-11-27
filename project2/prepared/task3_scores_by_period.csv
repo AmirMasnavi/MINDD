@@ -1,0 +1,561 @@
+method,level,fold,period_kind,period,n_rows,mae,rmse,mase
+ridge,network,1,month,2020-10,744,5.240926,6.924997,0.740014
+ridge,Tongxiang,1,month,2020-10,744,3.653982,4.845218,0.839873
+ridge,Xiuzhou,1,month,2020-10,744,2.876449,3.839537,0.748954
+ridge,Nanhu,1,month,2020-10,744,1.863807,2.533394,0.613493
+ridge,network,1,month,2020-11,720,5.415431,7.377983,0.764654
+ridge,Tongxiang,1,month,2020-11,720,3.618752,4.940841,0.831775
+ridge,Xiuzhou,1,month,2020-11,720,2.835765,3.949491,0.738362
+ridge,Nanhu,1,month,2020-11,720,2.16963,3.328946,0.714158
+ridge,network,1,month,2020-12,744,5.976693,8.793237,0.843904
+ridge,Tongxiang,1,month,2020-12,744,3.886506,5.681671,0.893319
+ridge,Xiuzhou,1,month,2020-12,744,2.954093,4.442725,0.769171
+ridge,Nanhu,1,month,2020-12,744,2.043533,3.017349,0.672652
+ridge,network,2,month,2021-01,744,5.395711,7.331338,0.757148
+ridge,Tongxiang,2,month,2021-01,744,3.471962,4.762967,0.770561
+ridge,Xiuzhou,2,month,2021-01,744,2.687128,3.78542,0.696721
+ridge,Nanhu,2,month,2021-01,744,1.625339,2.23398,0.555787
+ridge,network,2,month,2021-02,672,4.423779,6.018529,0.620762
+ridge,Tongxiang,2,month,2021-02,672,2.789919,3.816072,0.61919
+ridge,Xiuzhou,2,month,2021-02,672,2.510617,3.544404,0.650956
+ridge,Nanhu,2,month,2021-02,672,1.313943,1.847719,0.449304
+ridge,network,2,month,2021-03,744,4.226051,5.637755,0.593016
+ridge,Tongxiang,2,month,2021-03,744,2.839933,3.864531,0.63029
+ridge,Xiuzhou,2,month,2021-03,744,2.415265,3.376044,0.626233
+ridge,Nanhu,2,month,2021-03,744,1.416388,2.051016,0.484336
+ridge,network,3,month,2021-04,720,4.925636,7.000457,0.718365
+ridge,Tongxiang,3,month,2021-04,720,2.947879,4.115859,0.674346
+ridge,Xiuzhou,3,month,2021-04,720,3.30698,4.79175,0.877773
+ridge,Nanhu,3,month,2021-04,720,1.266968,1.837464,0.47064
+ridge,network,3,month,2021-05,744,5.737367,7.772014,0.836749
+ridge,Tongxiang,3,month,2021-05,744,3.487176,4.703018,0.797714
+ridge,Xiuzhou,3,month,2021-05,744,3.606963,5.047863,0.957398
+ridge,Nanhu,3,month,2021-05,744,1.498177,2.05655,0.556527
+ridge,network,3,month,2021-06,720,5.401555,7.463884,0.787774
+ridge,Tongxiang,3,month,2021-06,720,3.358529,4.542717,0.768285
+ridge,Xiuzhou,3,month,2021-06,720,3.713501,5.096739,0.985676
+ridge,Nanhu,3,month,2021-06,720,1.531289,2.224319,0.568828
+ridge,network,4,month,2021-07,744,6.231891,8.751691,0.902391
+ridge,Tongxiang,4,month,2021-07,744,4.008361,5.532551,0.919249
+ridge,Xiuzhou,4,month,2021-07,744,3.936263,5.520861,0.993369
+ridge,Nanhu,4,month,2021-07,744,1.658954,2.331732,0.653879
+ridge,network,4,month,2021-08,744,6.153386,8.699305,0.891023
+ridge,Tongxiang,4,month,2021-08,744,3.761767,5.47833,0.862698
+ridge,Xiuzhou,4,month,2021-08,744,3.897393,5.353479,0.98356
+ridge,Nanhu,4,month,2021-08,744,1.595696,2.29621,0.628945
+ridge,network,4,month,2021-09,720,6.710244,9.176153,0.971658
+ridge,Tongxiang,4,month,2021-09,720,3.756012,5.127113,0.861378
+ridge,Xiuzhou,4,month,2021-09,720,4.348056,6.032413,1.097291
+ridge,Nanhu,4,month,2021-09,720,2.611458,3.665793,1.029309
+knn,network,1,month,2020-10,744,5.344788,7.072696,0.75468
+knn,Tongxiang,1,month,2020-10,744,3.763694,4.946747,0.86509
+knn,Xiuzhou,1,month,2020-10,744,2.972448,4.007806,0.77395
+knn,Nanhu,1,month,2020-10,744,1.893442,2.572325,0.623248
+knn,network,1,month,2020-11,720,5.591837,7.528215,0.789563
+knn,Tongxiang,1,month,2020-11,720,3.709067,5.045722,0.852534
+knn,Xiuzhou,1,month,2020-11,720,2.910311,4.101657,0.757771
+knn,Nanhu,1,month,2020-11,720,2.23358,3.417205,0.735208
+knn,network,1,month,2020-12,744,6.15234,9.078555,0.868705
+knn,Tongxiang,1,month,2020-12,744,4.047003,5.830337,0.930209
+knn,Xiuzhou,1,month,2020-12,744,2.985933,4.570099,0.777461
+knn,Nanhu,1,month,2020-12,744,2.080513,3.068525,0.684825
+knn,network,2,month,2021-01,744,5.519507,7.472511,0.774519
+knn,Tongxiang,2,month,2021-01,744,3.673725,4.96166,0.81534
+knn,Xiuzhou,2,month,2021-01,744,2.727468,3.8236,0.707181
+knn,Nanhu,2,month,2021-01,744,1.686583,2.277528,0.576729
+knn,network,2,month,2021-02,672,4.365239,5.9236,0.612548
+knn,Tongxiang,2,month,2021-02,672,2.74948,3.781157,0.610215
+knn,Xiuzhou,2,month,2021-02,672,2.568046,3.547061,0.665846
+knn,Nanhu,2,month,2021-02,672,1.538188,2.080982,0.525985
+knn,network,2,month,2021-03,744,4.257365,5.717449,0.59741
+knn,Tongxiang,2,month,2021-03,744,2.899219,3.883476,0.643448
+knn,Xiuzhou,2,month,2021-03,744,2.47936,3.391112,0.642851
+knn,Nanhu,2,month,2021-03,744,1.607093,2.186869,0.549547
+knn,network,3,month,2021-04,720,4.970904,6.969595,0.724967
+knn,Tongxiang,3,month,2021-04,720,3.046461,4.160827,0.696898
+knn,Xiuzhou,3,month,2021-04,720,3.41003,4.929554,0.905126
+knn,Nanhu,3,month,2021-04,720,1.299537,1.87837,0.482739
+knn,network,3,month,2021-05,744,5.850139,7.775431,0.853196
+knn,Tongxiang,3,month,2021-05,744,3.542089,4.627878,0.810276
+knn,Xiuzhou,3,month,2021-05,744,3.88638,5.431133,1.031563
+knn,Nanhu,3,month,2021-05,744,1.539913,2.116448,0.572031
+knn,network,3,month,2021-06,720,5.562469,7.557222,0.811242
+knn,Tongxiang,3,month,2021-06,720,3.406578,4.618022,0.779277
+knn,Xiuzhou,3,month,2021-06,720,4.04365,5.635605,1.073308
+knn,Nanhu,3,month,2021-06,720,1.548345,2.236644,0.575163
+knn,network,4,month,2021-07,744,6.360731,8.938563,0.921047
+knn,Tongxiang,4,month,2021-07,744,4.060439,5.543823,0.931193
+knn,Xiuzhou,4,month,2021-07,744,4.221066,6.060322,1.065243
+knn,Nanhu,4,month,2021-07,744,1.703144,2.39403,0.671296
+knn,network,4,month,2021-08,744,6.409135,9.071397,0.928056
+knn,Tongxiang,4,month,2021-08,744,3.932972,5.607309,0.90196
+knn,Xiuzhou,4,month,2021-08,744,4.213556,5.865671,1.063348
+knn,Nanhu,4,month,2021-08,744,1.656735,2.355851,0.653004
+knn,network,4,month,2021-09,720,7.435278,10.030291,1.076644
+knn,Tongxiang,4,month,2021-09,720,3.854304,5.258299,0.883919
+knn,Xiuzhou,4,month,2021-09,720,4.868566,6.860111,1.228649
+knn,Nanhu,4,month,2021-09,720,2.648891,3.744777,1.044063
+tree,network,1,month,2020-10,744,5.702497,7.605406,0.805188
+tree,Tongxiang,1,month,2020-10,744,3.879897,5.151938,0.8918
+tree,Xiuzhou,1,month,2020-10,744,2.985014,4.04411,0.777222
+tree,Nanhu,1,month,2020-10,744,1.960983,2.629856,0.64548
+tree,network,1,month,2020-11,720,5.734288,7.837237,0.809677
+tree,Tongxiang,1,month,2020-11,720,3.7626,5.127855,0.864839
+tree,Xiuzhou,1,month,2020-11,720,2.92627,4.103319,0.761927
+tree,Nanhu,1,month,2020-11,720,2.219632,3.400141,0.730617
+tree,network,1,month,2020-12,744,6.358711,9.315698,0.897845
+tree,Tongxiang,1,month,2020-12,744,4.059899,5.867918,0.933173
+tree,Xiuzhou,1,month,2020-12,744,3.03218,4.543362,0.789503
+tree,Nanhu,1,month,2020-12,744,2.128844,3.05985,0.700733
+tree,network,2,month,2021-01,744,5.72484,7.834421,0.803333
+tree,Tongxiang,2,month,2021-01,744,3.658844,4.977091,0.812037
+tree,Xiuzhou,2,month,2021-01,744,2.741762,3.865753,0.710887
+tree,Nanhu,2,month,2021-01,744,1.686517,2.316336,0.576707
+tree,network,2,month,2021-02,672,4.321928,6.001205,0.60647
+tree,Tongxiang,2,month,2021-02,672,2.846625,3.820443,0.631775
+tree,Xiuzhou,2,month,2021-02,672,2.544799,3.569953,0.659818
+tree,Nanhu,2,month,2021-02,672,1.375891,1.923863,0.470488
+tree,network,2,month,2021-03,744,4.369496,5.8565,0.613145
+tree,Tongxiang,2,month,2021-03,744,2.96622,4.033948,0.658318
+tree,Xiuzhou,2,month,2021-03,744,2.42718,3.442584,0.629322
+tree,Nanhu,2,month,2021-03,744,1.440457,2.08584,0.492566
+tree,network,3,month,2021-04,720,5.301972,7.528058,0.77325
+tree,Tongxiang,3,month,2021-04,720,3.076284,4.270272,0.70372
+tree,Xiuzhou,3,month,2021-04,720,3.450748,4.977051,0.915934
+tree,Nanhu,3,month,2021-04,720,1.333241,1.915908,0.495259
+tree,network,3,month,2021-05,744,5.984873,8.084829,0.872846
+tree,Tongxiang,3,month,2021-05,744,3.540654,4.786343,0.809948
+tree,Xiuzhou,3,month,2021-05,744,3.719566,5.163615,0.987286
+tree,Nanhu,3,month,2021-05,744,1.529427,2.096778,0.568136
+tree,network,3,month,2021-06,720,5.700344,7.749441,0.83135
+tree,Tongxiang,3,month,2021-06,720,3.511329,4.783487,0.803239
+tree,Xiuzhou,3,month,2021-06,720,3.854814,5.251526,1.023185
+tree,Nanhu,3,month,2021-06,720,1.550963,2.255982,0.576136
+tree,network,4,month,2021-07,744,6.307396,8.736729,0.913324
+tree,Tongxiang,4,month,2021-07,744,3.990163,5.493192,0.915076
+tree,Xiuzhou,4,month,2021-07,744,4.033499,5.615138,1.017908
+tree,Nanhu,4,month,2021-07,744,1.729744,2.437424,0.681781
+tree,network,4,month,2021-08,744,6.375611,8.883725,0.923202
+tree,Tongxiang,4,month,2021-08,744,3.832568,5.564858,0.878934
+tree,Xiuzhou,4,month,2021-08,744,3.903693,5.333536,0.98515
+tree,Nanhu,4,month,2021-08,744,1.669606,2.398116,0.658077
+tree,network,4,month,2021-09,720,6.714616,8.993277,0.972291
+tree,Tongxiang,4,month,2021-09,720,3.734049,5.172371,0.856341
+tree,Xiuzhou,4,month,2021-09,720,4.420863,6.0319,1.115665
+tree,Nanhu,4,month,2021-09,720,2.617462,3.641042,1.031676
+random_forest,network,1,month,2020-10,744,5.323531,7.052991,0.751678
+random_forest,Tongxiang,1,month,2020-10,744,3.697569,4.873406,0.849891
+random_forest,Xiuzhou,1,month,2020-10,744,2.935251,3.928073,0.764265
+random_forest,Nanhu,1,month,2020-10,744,1.881904,2.539,0.61945
+random_forest,network,1,month,2020-11,720,5.498675,7.492403,0.776408
+random_forest,Tongxiang,1,month,2020-11,720,3.611268,4.956696,0.830055
+random_forest,Xiuzhou,1,month,2020-11,720,2.87228,4.009114,0.747869
+random_forest,Nanhu,1,month,2020-11,720,2.180685,3.343213,0.717797
+random_forest,network,1,month,2020-12,744,6.066278,8.974718,0.856553
+random_forest,Tongxiang,1,month,2020-12,744,3.94612,5.722452,0.907021
+random_forest,Xiuzhou,1,month,2020-12,744,2.965318,4.476814,0.772094
+random_forest,Nanhu,1,month,2020-12,744,2.061836,3.021516,0.678677
+random_forest,network,2,month,2021-01,744,5.349405,7.286365,0.75065
+random_forest,Tongxiang,2,month,2021-01,744,3.486458,4.758626,0.773778
+random_forest,Xiuzhou,2,month,2021-01,744,2.702503,3.808995,0.700708
+random_forest,Nanhu,2,month,2021-01,744,1.642409,2.250038,0.561624
+random_forest,network,2,month,2021-02,672,4.12234,5.658637,0.578463
+random_forest,Tongxiang,2,month,2021-02,672,2.719889,3.731703,0.603647
+random_forest,Xiuzhou,2,month,2021-02,672,2.493277,3.524404,0.64646
+random_forest,Nanhu,2,month,2021-02,672,1.338982,1.865242,0.457867
+random_forest,network,2,month,2021-03,744,4.265343,5.735433,0.59853
+random_forest,Tongxiang,2,month,2021-03,744,2.889582,3.91436,0.641309
+random_forest,Xiuzhou,2,month,2021-03,744,2.424884,3.403347,0.628727
+random_forest,Nanhu,2,month,2021-03,744,1.434519,2.054932,0.490536
+random_forest,network,3,month,2021-04,720,5.03177,7.142033,0.733843
+random_forest,Tongxiang,3,month,2021-04,720,3.011771,4.19681,0.688962
+random_forest,Xiuzhou,3,month,2021-04,720,3.344628,4.836896,0.887766
+random_forest,Nanhu,3,month,2021-04,720,1.282535,1.863053,0.476423
+random_forest,network,3,month,2021-05,744,5.755927,7.782272,0.839456
+random_forest,Tongxiang,3,month,2021-05,744,3.483505,4.6728,0.796874
+random_forest,Xiuzhou,3,month,2021-05,744,3.625618,5.045909,0.962349
+random_forest,Nanhu,3,month,2021-05,744,1.516592,2.094323,0.563368
+random_forest,network,3,month,2021-06,720,5.518193,7.5773,0.804784
+random_forest,Tongxiang,3,month,2021-06,720,3.418476,4.61867,0.781999
+random_forest,Xiuzhou,3,month,2021-06,720,3.715749,5.087085,0.986273
+random_forest,Nanhu,3,month,2021-06,720,1.545253,2.24742,0.574015
+random_forest,network,4,month,2021-07,744,6.055767,8.490212,0.876888
+random_forest,Tongxiang,4,month,2021-07,744,3.881829,5.37668,0.890231
+random_forest,Xiuzhou,4,month,2021-07,744,3.944776,5.520104,0.995518
+random_forest,Nanhu,4,month,2021-07,744,1.670479,2.356234,0.658421
+random_forest,network,4,month,2021-08,744,6.19968,8.675383,0.897727
+random_forest,Tongxiang,4,month,2021-08,744,3.782142,5.485152,0.86737
+random_forest,Xiuzhou,4,month,2021-08,744,3.917424,5.300067,0.988615
+random_forest,Nanhu,4,month,2021-08,744,1.618704,2.322516,0.638014
+random_forest,network,4,month,2021-09,720,6.540722,8.785376,0.94711
+random_forest,Tongxiang,4,month,2021-09,720,3.684619,5.010188,0.845005
+random_forest,Xiuzhou,4,month,2021-09,720,4.318035,5.909363,1.089715
+random_forest,Nanhu,4,month,2021-09,720,2.571548,3.596486,1.013579
+gradient_boosting,network,1,month,2020-10,744,5.318753,7.052364,0.751003
+gradient_boosting,Tongxiang,1,month,2020-10,744,3.680581,4.901461,0.845986
+gradient_boosting,Xiuzhou,1,month,2020-10,744,2.909155,3.892075,0.75747
+gradient_boosting,Nanhu,1,month,2020-10,744,1.85046,2.51767,0.6091
+gradient_boosting,network,1,month,2020-11,720,5.513932,7.544118,0.778563
+gradient_boosting,Tongxiang,1,month,2020-11,720,3.62657,4.964539,0.833572
+gradient_boosting,Xiuzhou,1,month,2020-11,720,2.86537,3.995997,0.74607
+gradient_boosting,Nanhu,1,month,2020-11,720,2.210918,3.373816,0.727749
+gradient_boosting,network,1,month,2020-12,744,6.049522,8.921206,0.854187
+gradient_boosting,Tongxiang,1,month,2020-12,744,3.928986,5.705627,0.903083
+gradient_boosting,Xiuzhou,1,month,2020-12,744,2.944242,4.418772,0.766606
+gradient_boosting,Nanhu,1,month,2020-12,744,2.068715,3.057399,0.680941
+gradient_boosting,network,2,month,2021-01,744,5.674803,7.760325,0.796311
+gradient_boosting,Tongxiang,2,month,2021-01,744,3.511608,4.771034,0.77936
+gradient_boosting,Xiuzhou,2,month,2021-01,744,2.709362,3.811131,0.702486
+gradient_boosting,Nanhu,2,month,2021-01,744,1.671197,2.284994,0.571468
+gradient_boosting,network,2,month,2021-02,672,4.324672,5.908957,0.606855
+gradient_boosting,Tongxiang,2,month,2021-02,672,2.792736,3.794275,0.619815
+gradient_boosting,Xiuzhou,2,month,2021-02,672,2.538314,3.549938,0.658137
+gradient_boosting,Nanhu,2,month,2021-02,672,1.455668,1.969357,0.497767
+gradient_boosting,network,2,month,2021-03,744,4.218122,5.631698,0.591904
+gradient_boosting,Tongxiang,2,month,2021-03,744,2.863291,3.90718,0.635474
+gradient_boosting,Xiuzhou,2,month,2021-03,744,2.41036,3.357989,0.624961
+gradient_boosting,Nanhu,2,month,2021-03,744,1.472459,2.060515,0.503509
+gradient_boosting,network,3,month,2021-04,720,4.978748,7.06805,0.726111
+gradient_boosting,Tongxiang,3,month,2021-04,720,2.9598,4.103598,0.677073
+gradient_boosting,Xiuzhou,3,month,2021-04,720,3.334314,4.81136,0.885028
+gradient_boosting,Nanhu,3,month,2021-04,720,1.26813,1.854425,0.471072
+gradient_boosting,network,3,month,2021-05,744,5.684956,7.700102,0.829105
+gradient_boosting,Tongxiang,3,month,2021-05,744,3.511101,4.750072,0.803187
+gradient_boosting,Xiuzhou,3,month,2021-05,744,3.63941,5.091158,0.96601
+gradient_boosting,Nanhu,3,month,2021-05,744,1.535384,2.130658,0.570349
+gradient_boosting,network,3,month,2021-06,720,5.521859,7.539483,0.805319
+gradient_boosting,Tongxiang,3,month,2021-06,720,3.419685,4.606537,0.782275
+gradient_boosting,Xiuzhou,3,month,2021-06,720,3.708183,5.077946,0.984264
+gradient_boosting,Nanhu,3,month,2021-06,720,1.546395,2.263665,0.574439
+gradient_boosting,network,4,month,2021-07,744,6.24857,8.747083,0.904806
+gradient_boosting,Tongxiang,4,month,2021-07,744,3.921947,5.434468,0.899432
+gradient_boosting,Xiuzhou,4,month,2021-07,744,3.939842,5.525886,0.994273
+gradient_boosting,Nanhu,4,month,2021-07,744,1.659119,2.339878,0.653944
+gradient_boosting,network,4,month,2021-08,744,6.268071,8.846215,0.90763
+gradient_boosting,Tongxiang,4,month,2021-08,744,3.782449,5.502406,0.867441
+gradient_boosting,Xiuzhou,4,month,2021-08,744,3.906021,5.331874,0.985737
+gradient_boosting,Nanhu,4,month,2021-08,744,1.61253,2.315596,0.635581
+gradient_boosting,network,4,month,2021-09,720,6.786371,9.193326,0.982681
+gradient_boosting,Tongxiang,4,month,2021-09,720,3.698919,5.037696,0.848284
+gradient_boosting,Xiuzhou,4,month,2021-09,720,4.379493,6.061965,1.105224
+gradient_boosting,Nanhu,4,month,2021-09,720,2.601252,3.653362,1.025287
+ridge,network,1,day_type,holiday,192,5.750634,7.518408,0.811985
+ridge,Tongxiang,1,day_type,holiday,192,3.882007,5.206244,0.892285
+ridge,Xiuzhou,1,day_type,holiday,192,2.925792,3.806094,0.761802
+ridge,Nanhu,1,day_type,holiday,192,2.117962,2.857122,0.697151
+ridge,network,1,day_type,normal weekday,1440,5.613037,8.01719,0.792556
+ridge,Tongxiang,1,day_type,normal weekday,1440,3.73744,5.288326,0.859056
+ridge,Xiuzhou,1,day_type,normal weekday,1440,2.827179,4.013867,0.736126
+ridge,Nanhu,1,day_type,normal weekday,1440,2.030119,3.084299,0.668237
+ridge,network,1,day_type,adjusted working day,24,5.510547,7.009499,0.778085
+ridge,Tongxiang,1,day_type,adjusted working day,24,3.177236,3.892625,0.730292
+ridge,Xiuzhou,1,day_type,adjusted working day,24,3.662355,4.597849,0.953584
+ridge,Nanhu,1,day_type,adjusted working day,24,2.277486,2.867115,0.74966
+ridge,network,1,day_type,weekend,552,5.300491,7.097913,0.748425
+ridge,Tongxiang,1,day_type,weekend,552,3.64513,4.89394,0.837838
+ridge,Xiuzhou,1,day_type,weekend,552,3.005232,4.33956,0.782486
+ridge,Nanhu,1,day_type,weekend,552,1.964701,2.713523,0.646704
+ridge,network,2,day_type,holiday,240,4.967583,6.588815,0.697071
+ridge,Tongxiang,2,day_type,holiday,240,3.135583,4.193715,0.695906
+ridge,Xiuzhou,2,day_type,holiday,240,2.673287,3.740275,0.693133
+ridge,Nanhu,2,day_type,holiday,240,1.458457,1.961831,0.498721
+ridge,network,2,day_type,normal weekday,1392,4.699941,6.472202,0.659515
+ridge,Tongxiang,2,day_type,normal weekday,1392,3.036093,4.242095,0.673825
+ridge,Xiuzhou,2,day_type,normal weekday,1392,2.49776,3.544134,0.647622
+ridge,Nanhu,2,day_type,normal weekday,1392,1.448001,2.067957,0.495146
+ridge,network,2,day_type,weekend,480,4.498147,6.011995,0.631198
+ridge,Tongxiang,2,day_type,weekend,480,3.001336,4.007402,0.666111
+ridge,Xiuzhou,2,day_type,weekend,480,2.589901,3.605474,0.671512
+ridge,Nanhu,2,day_type,weekend,480,1.488196,2.06912,0.50889
+ridge,network,2,day_type,adjusted working day,48,4.952528,6.291285,0.694959
+ridge,Tongxiang,2,day_type,adjusted working day,48,3.155259,4.07381,0.700273
+ridge,Xiuzhou,2,day_type,adjusted working day,48,2.535243,3.231167,0.65734
+ridge,Nanhu,2,day_type,adjusted working day,48,1.375697,2.069345,0.470421
+ridge,network,3,day_type,normal weekday,1440,5.203557,7.268651,0.758897
+ridge,Tongxiang,3,day_type,normal weekday,1440,3.225828,4.473102,0.737929
+ridge,Xiuzhou,3,day_type,normal weekday,1440,3.45537,4.819146,0.91716
+ridge,Nanhu,3,day_type,normal weekday,1440,1.386784,2.00648,0.515148
+ridge,network,3,day_type,holiday,264,6.55185,8.882826,0.955535
+ridge,Tongxiang,3,day_type,holiday,264,3.604009,4.711999,0.82444
+ridge,Xiuzhou,3,day_type,holiday,264,4.355075,6.154546,1.155969
+ridge,Nanhu,3,day_type,holiday,264,1.577577,2.209599,0.586022
+ridge,network,3,day_type,weekend,432,5.218712,7.039894,0.761107
+ridge,Tongxiang,3,day_type,weekend,432,3.240728,4.344673,0.741337
+ridge,Xiuzhou,3,day_type,weekend,432,3.339546,4.707821,0.886417
+ridge,Nanhu,3,day_type,weekend,432,1.499687,2.078505,0.557089
+ridge,network,3,day_type,adjusted working day,48,4.72675,6.479943,0.689359
+ridge,Tongxiang,3,day_type,adjusted working day,48,2.8839,3.771259,0.659711
+ridge,Xiuzhou,3,day_type,adjusted working day,48,3.545207,4.948703,0.941006
+ridge,Nanhu,3,day_type,adjusted working day,48,1.418221,1.974949,0.526826
+ridge,network,4,day_type,normal weekday,1536,6.339623,8.711336,0.917991
+ridge,Tongxiang,4,day_type,normal weekday,1536,3.752049,5.13303,0.860469
+ridge,Xiuzhou,4,day_type,normal weekday,1536,4.038446,5.616415,1.019157
+ridge,Nanhu,4,day_type,normal weekday,1536,1.93611,2.814717,0.76312
+ridge,network,4,day_type,weekend,552,6.099586,8.887908,0.883233
+ridge,Tongxiang,4,day_type,weekend,552,4.049299,6.06532,0.928638
+ridge,Xiuzhou,4,day_type,weekend,552,3.946016,5.452039,0.995831
+ridge,Nanhu,4,day_type,weekend,552,1.78768,2.579983,0.704616
+ridge,network,4,day_type,adjusted working day,48,6.253471,8.798989,0.905516
+ridge,Tongxiang,4,day_type,adjusted working day,48,3.601181,4.584353,0.82587
+ridge,Xiuzhou,4,day_type,adjusted working day,48,4.115447,6.039793,1.038589
+ridge,Nanhu,4,day_type,adjusted working day,48,2.469639,3.263787,0.973411
+ridge,network,4,day_type,holiday,72,8.905868,11.802593,1.289589
+ridge,Tongxiang,4,day_type,holiday,72,4.362328,5.581088,1.000426
+ridge,Xiuzhou,4,day_type,holiday,72,5.278409,7.061137,1.332078
+ridge,Nanhu,4,day_type,holiday,72,3.090321,4.230418,1.218054
+knn,network,1,day_type,holiday,192,5.737319,7.413504,0.810105
+knn,Tongxiang,1,day_type,holiday,192,3.982921,5.223705,0.91548
+knn,Xiuzhou,1,day_type,holiday,192,3.129944,4.140797,0.814958
+knn,Nanhu,1,day_type,holiday,192,2.132057,2.893573,0.701791
+knn,network,1,day_type,normal weekday,1440,5.695623,8.142011,0.804217
+knn,Tongxiang,1,day_type,normal weekday,1440,3.872096,5.421741,0.890006
+knn,Xiuzhou,1,day_type,normal weekday,1440,2.883081,4.1399,0.750681
+knn,Nanhu,1,day_type,normal weekday,1440,2.078692,3.148746,0.684225
+knn,network,1,day_type,adjusted working day,24,5.840084,7.408498,0.824615
+knn,Tongxiang,1,day_type,adjusted working day,24,3.355507,4.411234,0.771268
+knn,Xiuzhou,1,day_type,adjusted working day,24,3.669684,4.631612,0.955493
+knn,Nanhu,1,day_type,adjusted working day,24,2.414111,2.997727,0.794632
+knn,network,1,day_type,weekend,552,5.682176,7.615352,0.802319
+knn,Tongxiang,1,day_type,weekend,552,3.733,4.99854,0.858035
+knn,Xiuzhou,1,day_type,weekend,552,3.057611,4.48746,0.796125
+knn,Nanhu,1,day_type,weekend,552,2.000345,2.770087,0.658436
+knn,network,2,day_type,holiday,240,4.689801,6.197044,0.658092
+knn,Tongxiang,2,day_type,holiday,240,3.033175,4.063266,0.673177
+knn,Xiuzhou,2,day_type,holiday,240,2.765129,3.762366,0.716946
+knn,Nanhu,2,day_type,holiday,240,1.545294,2.044183,0.528415
+knn,network,2,day_type,normal weekday,1392,4.775206,6.576217,0.670076
+knn,Tongxiang,2,day_type,normal weekday,1392,3.152234,4.352209,0.699601
+knn,Xiuzhou,2,day_type,normal weekday,1392,2.55921,3.580331,0.663555
+knn,Nanhu,2,day_type,normal weekday,1392,1.623095,2.226151,0.555019
+knn,network,2,day_type,weekend,480,4.603732,6.17223,0.646014
+knn,Tongxiang,2,day_type,weekend,480,3.090701,4.116584,0.685945
+knn,Xiuzhou,2,day_type,weekend,480,2.613622,3.584265,0.677663
+knn,Nanhu,2,day_type,weekend,480,1.606345,2.123666,0.549291
+knn,network,2,day_type,adjusted working day,48,4.687564,6.024248,0.657778
+knn,Tongxiang,2,day_type,adjusted working day,48,2.885697,3.765419,0.640447
+knn,Xiuzhou,2,day_type,adjusted working day,48,2.479501,3.163108,0.642888
+knn,Nanhu,2,day_type,adjusted working day,48,1.726941,2.333414,0.590529
+knn,network,3,day_type,normal weekday,1440,5.36572,7.391363,0.782547
+knn,Tongxiang,3,day_type,normal weekday,1440,3.324303,4.518524,0.760456
+knn,Xiuzhou,3,day_type,normal weekday,1440,3.668926,5.157908,0.973845
+knn,Nanhu,3,day_type,normal weekday,1440,1.42221,2.044425,0.528308
+knn,network,3,day_type,holiday,264,6.103877,8.230553,0.890202
+knn,Tongxiang,3,day_type,holiday,264,3.438895,4.430414,0.78667
+knn,Xiuzhou,3,day_type,holiday,264,4.696528,6.537876,1.246601
+knn,Nanhu,3,day_type,holiday,264,1.629144,2.298508,0.605178
+knn,network,3,day_type,weekend,432,5.483622,7.219051,0.799743
+knn,Tongxiang,3,day_type,weekend,432,3.336712,4.419358,0.763294
+knn,Xiuzhou,3,day_type,weekend,432,3.599121,5.134229,0.955316
+knn,Nanhu,3,day_type,weekend,432,1.498979,2.067423,0.556825
+knn,network,3,day_type,adjusted working day,48,4.782239,6.466144,0.697451
+knn,Tongxiang,3,day_type,adjusted working day,48,3.02454,3.911676,0.691883
+knn,Xiuzhou,3,day_type,adjusted working day,48,3.753302,5.259336,0.99624
+knn,Nanhu,3,day_type,adjusted working day,48,1.469475,2.115937,0.545866
+knn,network,4,day_type,normal weekday,1536,6.659591,9.164216,0.964323
+knn,Tongxiang,4,day_type,normal weekday,1536,3.86875,5.247855,0.887232
+knn,Xiuzhou,4,day_type,normal weekday,1536,4.417932,6.260898,1.114925
+knn,Nanhu,4,day_type,normal weekday,1536,1.971593,2.867414,0.777105
+knn,network,4,day_type,weekend,552,6.440095,9.228223,0.932539
+knn,Tongxiang,4,day_type,weekend,552,4.152511,6.085023,0.952308
+knn,Xiuzhou,4,day_type,weekend,552,4.221565,5.933228,1.065369
+knn,Nanhu,4,day_type,weekend,552,1.867383,2.668214,0.736031
+knn,network,4,day_type,adjusted working day,48,7.77972,10.410444,1.12652
+knn,Tongxiang,4,day_type,adjusted working day,48,3.482307,4.694697,0.798608
+knn,Xiuzhou,4,day_type,adjusted working day,48,5.324215,7.666754,1.343638
+knn,Nanhu,4,day_type,adjusted working day,48,2.485381,3.290673,0.979616
+knn,network,4,day_type,holiday,72,9.676246,12.854246,1.401141
+knn,Tongxiang,4,day_type,holiday,72,4.45083,5.735041,1.020722
+knn,Xiuzhou,4,day_type,holiday,72,5.679399,7.767831,1.433274
+knn,Nanhu,4,day_type,holiday,72,3.1735,4.427572,1.250839
+tree,network,1,day_type,holiday,192,6.23327,8.135677,0.880133
+tree,Tongxiang,1,day_type,holiday,192,4.095241,5.416886,0.941297
+tree,Xiuzhou,1,day_type,holiday,192,3.144546,4.18214,0.81876
+tree,Nanhu,1,day_type,holiday,192,2.181818,2.962639,0.71817
+tree,network,1,day_type,normal weekday,1440,5.99866,8.530487,0.847006
+tree,Tongxiang,1,day_type,normal weekday,1440,3.852691,5.397418,0.885546
+tree,Xiuzhou,1,day_type,normal weekday,1440,2.883414,4.096047,0.750768
+tree,Nanhu,1,day_type,normal weekday,1440,2.109445,3.154352,0.694348
+tree,network,1,day_type,adjusted working day,24,5.905506,7.282054,0.833853
+tree,Tongxiang,1,day_type,adjusted working day,24,3.209015,4.015096,0.737596
+tree,Xiuzhou,1,day_type,adjusted working day,24,3.843131,4.790984,1.000654
+tree,Nanhu,1,day_type,adjusted working day,24,2.429239,3.021544,0.799612
+tree,network,1,day_type,weekend,552,5.662384,7.738473,0.799524
+tree,Tongxiang,1,day_type,weekend,552,3.99475,5.438511,0.918199
+tree,Xiuzhou,1,day_type,weekend,552,3.144206,4.58016,0.818672
+tree,Nanhu,1,day_type,weekend,552,2.040135,2.759398,0.671534
+tree,network,2,day_type,holiday,240,4.887215,6.483261,0.685794
+tree,Tongxiang,2,day_type,holiday,240,3.245019,4.328412,0.720194
+tree,Xiuzhou,2,day_type,holiday,240,2.640606,3.684143,0.684659
+tree,Nanhu,2,day_type,holiday,240,1.479418,2.011831,0.505889
+tree,network,2,day_type,normal weekday,1392,4.804522,6.688861,0.67419
+tree,Tongxiang,2,day_type,normal weekday,1392,3.143887,4.32319,0.697749
+tree,Xiuzhou,2,day_type,normal weekday,1392,2.537293,3.622139,0.657872
+tree,Nanhu,2,day_type,normal weekday,1392,1.495395,2.134454,0.511352
+tree,network,2,day_type,weekend,480,4.825888,6.642492,0.677188
+tree,Tongxiang,2,day_type,weekend,480,3.210538,4.347736,0.712541
+tree,Xiuzhou,2,day_type,weekend,480,2.627437,3.663873,0.681245
+tree,Nanhu,2,day_type,weekend,480,1.533283,2.121095,0.524308
+tree,network,2,day_type,adjusted working day,48,4.94309,6.190052,0.693634
+tree,Tongxiang,2,day_type,adjusted working day,48,3.038041,3.976524,0.674257
+tree,Xiuzhou,2,day_type,adjusted working day,48,2.68689,3.342451,0.69666
+tree,Nanhu,2,day_type,adjusted working day,48,1.634211,2.251418,0.55882
+tree,network,3,day_type,normal weekday,1440,5.606364,7.778759,0.817643
+tree,Tongxiang,3,day_type,normal weekday,1440,3.366171,4.658819,0.770034
+tree,Xiuzhou,3,day_type,normal weekday,1440,3.509145,4.875601,0.931434
+tree,Nanhu,3,day_type,normal weekday,1440,1.420536,2.048274,0.527686
+tree,network,3,day_type,holiday,264,6.605346,8.914987,0.963337
+tree,Tongxiang,3,day_type,holiday,264,3.465757,4.52768,0.792814
+tree,Xiuzhou,3,day_type,holiday,264,4.664462,6.467032,1.23809
+tree,Nanhu,3,day_type,holiday,264,1.624929,2.289805,0.603612
+tree,network,3,day_type,weekend,432,5.405788,7.222876,0.788391
+tree,Tongxiang,3,day_type,weekend,432,3.427032,4.649602,0.783956
+tree,Xiuzhou,3,day_type,weekend,432,3.652366,5.066964,0.969449
+tree,Nanhu,3,day_type,weekend,432,1.549393,2.133232,0.575553
+tree,network,3,day_type,adjusted working day,48,4.627849,6.488899,0.674935
+tree,Tongxiang,3,day_type,adjusted working day,48,2.804224,3.659057,0.641484
+tree,Xiuzhou,3,day_type,adjusted working day,48,3.436513,4.927791,0.912155
+tree,Nanhu,3,day_type,adjusted working day,48,1.471443,1.972598,0.546596
+tree,network,4,day_type,normal weekday,1536,6.459536,8.751386,0.935355
+tree,Tongxiang,4,day_type,normal weekday,1536,3.733425,5.136673,0.856198
+tree,Xiuzhou,4,day_type,normal weekday,1536,4.094923,5.657196,1.033409
+tree,Nanhu,4,day_type,normal weekday,1536,1.966276,2.858915,0.77501
+tree,network,4,day_type,weekend,552,6.368735,9.040296,0.922206
+tree,Tongxiang,4,day_type,weekend,552,4.142937,6.149802,0.950112
+tree,Xiuzhou,4,day_type,weekend,552,4.048492,5.526168,1.021692
+tree,Nanhu,4,day_type,weekend,552,1.899062,2.652671,0.748517
+tree,network,4,day_type,adjusted working day,48,5.59026,7.859147,0.809482
+tree,Tongxiang,4,day_type,adjusted working day,48,3.738897,4.699405,0.857452
+tree,Xiuzhou,4,day_type,adjusted working day,48,4.267125,5.735915,1.076867
+tree,Nanhu,4,day_type,adjusted working day,48,2.41832,3.131715,0.953183
+tree,network,4,day_type,holiday,72,7.846659,10.556947,1.136213
+tree,Tongxiang,4,day_type,holiday,72,4.273852,5.63716,0.980135
+tree,Xiuzhou,4,day_type,holiday,72,4.984733,6.691967,1.257965
+tree,Nanhu,4,day_type,holiday,72,3.182323,4.3055,1.254316
+random_forest,network,1,day_type,holiday,192,5.84873,7.69957,0.825836
+random_forest,Tongxiang,1,day_type,holiday,192,3.876671,5.210691,0.891058
+random_forest,Xiuzhou,1,day_type,holiday,192,3.017805,3.963053,0.78576
+random_forest,Nanhu,1,day_type,holiday,192,2.105966,2.851831,0.693203
+random_forest,network,1,day_type,normal weekday,1440,5.681793,8.14918,0.802264
+random_forest,Tongxiang,1,day_type,normal weekday,1440,3.781201,5.312084,0.869114
+random_forest,Xiuzhou,1,day_type,normal weekday,1440,2.853786,4.059049,0.743054
+random_forest,Nanhu,1,day_type,normal weekday,1440,2.050129,3.095474,0.674823
+random_forest,network,1,day_type,adjusted working day,24,5.898842,7.24608,0.832912
+random_forest,Tongxiang,1,day_type,adjusted working day,24,3.113856,3.960451,0.715724
+random_forest,Xiuzhou,1,day_type,adjusted working day,24,3.778295,4.67185,0.983772
+random_forest,Nanhu,1,day_type,adjusted working day,24,2.278331,2.828436,0.749938
+random_forest,network,1,day_type,weekend,552,5.410788,7.258457,0.763999
+random_forest,Tongxiang,1,day_type,weekend,552,3.664918,4.945213,0.842386
+random_forest,Xiuzhou,1,day_type,weekend,552,3.040789,4.402494,0.791745
+random_forest,Nanhu,1,day_type,weekend,552,1.980117,2.720212,0.651778
+random_forest,network,2,day_type,holiday,240,4.552539,6.079496,0.638831
+random_forest,Tongxiang,2,day_type,holiday,240,3.109005,4.150623,0.690007
+random_forest,Xiuzhou,2,day_type,holiday,240,2.656637,3.730036,0.688816
+random_forest,Nanhu,2,day_type,holiday,240,1.425045,1.913814,0.487296
+random_forest,network,2,day_type,normal weekday,1392,4.633428,6.413757,0.650181
+random_forest,Tongxiang,2,day_type,normal weekday,1392,3.034704,4.217346,0.673517
+random_forest,Xiuzhou,2,day_type,normal weekday,1392,2.506601,3.560943,0.649914
+random_forest,Nanhu,2,day_type,normal weekday,1392,1.466024,2.079571,0.501309
+random_forest,network,2,day_type,weekend,480,4.506631,6.080154,0.632389
+random_forest,Tongxiang,2,day_type,weekend,480,3.060898,4.102357,0.67933
+random_forest,Xiuzhou,2,day_type,weekend,480,2.591561,3.616411,0.671943
+random_forest,Nanhu,2,day_type,weekend,480,1.533914,2.111295,0.524524
+random_forest,network,2,day_type,adjusted working day,48,4.542931,5.799499,0.637482
+random_forest,Tongxiang,2,day_type,adjusted working day,48,2.74666,3.635529,0.609589
+random_forest,Xiuzhou,2,day_type,adjusted working day,48,2.490155,3.199144,0.64565
+random_forest,Nanhu,2,day_type,adjusted working day,48,1.459084,2.080594,0.498935
+random_forest,network,3,day_type,normal weekday,1440,5.352753,7.483781,0.780656
+random_forest,Tongxiang,3,day_type,normal weekday,1440,3.282698,4.544577,0.750939
+random_forest,Xiuzhou,3,day_type,normal weekday,1440,3.453703,4.820583,0.916718
+random_forest,Nanhu,3,day_type,normal weekday,1440,1.40542,2.036776,0.522071
+random_forest,network,3,day_type,holiday,264,6.255424,8.454764,0.912304
+random_forest,Tongxiang,3,day_type,holiday,264,3.53817,4.595453,0.809379
+random_forest,Xiuzhou,3,day_type,holiday,264,4.352755,6.097854,1.155354
+random_forest,Nanhu,3,day_type,holiday,264,1.608484,2.276603,0.597503
+random_forest,network,3,day_type,weekend,432,5.310758,7.079992,0.774532
+random_forest,Tongxiang,3,day_type,weekend,432,3.312856,4.404052,0.757837
+random_forest,Xiuzhou,3,day_type,weekend,432,3.44969,4.797962,0.915653
+random_forest,Nanhu,3,day_type,weekend,432,1.498346,2.082394,0.55659
+random_forest,network,3,day_type,adjusted working day,48,4.682094,6.371601,0.682846
+random_forest,Tongxiang,3,day_type,adjusted working day,48,2.691438,3.509531,0.615684
+random_forest,Xiuzhou,3,day_type,adjusted working day,48,3.504292,4.992287,0.930146
+random_forest,Nanhu,3,day_type,adjusted working day,48,1.42961,1.95624,0.531057
+random_forest,network,4,day_type,normal weekday,1536,6.225918,8.494448,0.901526
+random_forest,Tongxiang,4,day_type,normal weekday,1536,3.683284,5.035862,0.844699
+random_forest,Xiuzhou,4,day_type,normal weekday,1536,4.038668,5.575833,1.019213
+random_forest,Nanhu,4,day_type,normal weekday,1536,1.930909,2.805032,0.76107
+random_forest,network,4,day_type,weekend,552,6.171147,8.818777,0.893595
+random_forest,Tongxiang,4,day_type,weekend,552,4.01838,5.99307,0.921547
+random_forest,Xiuzhou,4,day_type,weekend,552,3.986291,5.416314,1.005995
+random_forest,Nanhu,4,day_type,weekend,552,1.798428,2.553729,0.708852
+random_forest,network,4,day_type,adjusted working day,48,5.802349,8.027605,0.840193
+random_forest,Tongxiang,4,day_type,adjusted working day,48,3.525425,4.509863,0.808496
+random_forest,Xiuzhou,4,day_type,adjusted working day,48,4.129258,5.80119,1.042074
+random_forest,Nanhu,4,day_type,adjusted working day,48,2.424922,3.109255,0.955786
+random_forest,network,4,day_type,holiday,72,8.046904,10.764668,1.165209
+random_forest,Tongxiang,4,day_type,holiday,72,4.305967,5.54144,0.987501
+random_forest,Xiuzhou,4,day_type,holiday,72,4.95044,6.614296,1.249311
+random_forest,Nanhu,4,day_type,holiday,72,3.106412,4.261053,1.224396
+gradient_boosting,network,1,day_type,holiday,192,5.816156,7.713775,0.821236
+gradient_boosting,Tongxiang,1,day_type,holiday,192,3.921729,5.270097,0.901415
+gradient_boosting,Xiuzhou,1,day_type,holiday,192,3.011096,3.910478,0.784013
+gradient_boosting,Nanhu,1,day_type,holiday,192,2.028831,2.776549,0.667813
+gradient_boosting,network,1,day_type,normal weekday,1440,5.674151,8.145497,0.801185
+gradient_boosting,Tongxiang,1,day_type,normal weekday,1440,3.758468,5.300188,0.863889
+gradient_boosting,Xiuzhou,1,day_type,normal weekday,1440,2.834153,4.031354,0.737942
+gradient_boosting,Nanhu,1,day_type,normal weekday,1440,2.057152,3.118864,0.677135
+gradient_boosting,network,1,day_type,adjusted working day,24,6.007619,7.430009,0.848271
+gradient_boosting,Tongxiang,1,day_type,adjusted working day,24,3.033077,3.860189,0.697157
+gradient_boosting,Xiuzhou,1,day_type,adjusted working day,24,3.672665,4.587123,0.956269
+gradient_boosting,Nanhu,1,day_type,adjusted working day,24,2.267209,2.824078,0.746277
+gradient_boosting,network,1,day_type,weekend,552,5.428196,7.236011,0.766457
+gradient_boosting,Tongxiang,1,day_type,weekend,552,3.68603,4.981363,0.847239
+gradient_boosting,Xiuzhou,1,day_type,weekend,552,3.02634,4.351122,0.787982
+gradient_boosting,Nanhu,1,day_type,weekend,552,1.995432,2.754187,0.656819
+gradient_boosting,network,2,day_type,holiday,240,5.197207,7.104745,0.729293
+gradient_boosting,Tongxiang,2,day_type,holiday,240,3.169417,4.196406,0.703415
+gradient_boosting,Xiuzhou,2,day_type,holiday,240,2.693603,3.746108,0.6984
+gradient_boosting,Nanhu,2,day_type,holiday,240,1.561004,2.08952,0.533787
+gradient_boosting,network,2,day_type,normal weekday,1392,4.672095,6.443089,0.655607
+gradient_boosting,Tongxiang,2,day_type,normal weekday,1392,3.061136,4.247024,0.679383
+gradient_boosting,Xiuzhou,2,day_type,normal weekday,1392,2.514838,3.551686,0.65205
+gradient_boosting,Nanhu,2,day_type,normal weekday,1392,1.519221,2.121123,0.519499
+gradient_boosting,network,2,day_type,weekend,480,4.766953,6.480985,0.668918
+gradient_boosting,Tongxiang,2,day_type,weekend,480,3.031544,4.058786,0.672815
+gradient_boosting,Xiuzhou,2,day_type,weekend,480,2.598907,3.611124,0.673848
+gradient_boosting,Nanhu,2,day_type,weekend,480,1.573036,2.113673,0.537902
+gradient_boosting,network,2,day_type,adjusted working day,48,4.739436,6.128852,0.665057
+gradient_boosting,Tongxiang,2,day_type,adjusted working day,48,2.97377,3.890029,0.659993
+gradient_boosting,Xiuzhou,2,day_type,adjusted working day,48,2.50469,3.154828,0.649419
+gradient_boosting,Nanhu,2,day_type,adjusted working day,48,1.513228,2.012991,0.51745
+gradient_boosting,network,3,day_type,normal weekday,1440,5.277008,7.36677,0.769609
+gradient_boosting,Tongxiang,3,day_type,normal weekday,1440,3.257423,4.508085,0.745157
+gradient_boosting,Xiuzhou,3,day_type,normal weekday,1440,3.455353,4.813161,0.917156
+gradient_boosting,Nanhu,3,day_type,normal weekday,1440,1.39863,2.038505,0.519549
+gradient_boosting,network,3,day_type,holiday,264,6.226127,8.417293,0.908031
+gradient_boosting,Tongxiang,3,day_type,holiday,264,3.580247,4.688547,0.819005
+gradient_boosting,Xiuzhou,3,day_type,holiday,264,4.427251,6.23072,1.175127
+gradient_boosting,Nanhu,3,day_type,holiday,264,1.659232,2.355422,0.616355
+gradient_boosting,network,3,day_type,weekend,432,5.355756,7.146787,0.781094
+gradient_boosting,Tongxiang,3,day_type,weekend,432,3.315021,4.42468,0.758333
+gradient_boosting,Xiuzhou,3,day_type,weekend,432,3.37911,4.734779,0.896919
+gradient_boosting,Nanhu,3,day_type,weekend,432,1.505001,2.108242,0.559062
+gradient_boosting,network,3,day_type,adjusted working day,48,4.870185,6.602163,0.710278
+gradient_boosting,Tongxiang,3,day_type,adjusted working day,48,2.865117,3.71971,0.655414
+gradient_boosting,Xiuzhou,3,day_type,adjusted working day,48,3.625846,5.049767,0.96241
+gradient_boosting,Nanhu,3,day_type,adjusted working day,48,1.38663,1.905295,0.515091
+gradient_boosting,network,4,day_type,normal weekday,1536,6.392412,8.770901,0.925635
+gradient_boosting,Tongxiang,4,day_type,normal weekday,1536,3.699255,5.065769,0.848361
+gradient_boosting,Xiuzhou,4,day_type,normal weekday,1536,4.039571,5.613713,1.019441
+gradient_boosting,Nanhu,4,day_type,normal weekday,1536,1.930254,2.813429,0.760812
+gradient_boosting,network,4,day_type,weekend,552,6.258173,8.964644,0.906197
+gradient_boosting,Tongxiang,4,day_type,weekend,552,4.040774,6.043359,0.926683
+gradient_boosting,Xiuzhou,4,day_type,weekend,552,3.986746,5.461212,1.006109
+gradient_boosting,Nanhu,4,day_type,weekend,552,1.814018,2.588686,0.714997
+gradient_boosting,network,4,day_type,adjusted working day,48,5.80624,8.110663,0.840756
+gradient_boosting,Tongxiang,4,day_type,adjusted working day,48,3.531058,4.444105,0.809788
+gradient_boosting,Xiuzhou,4,day_type,adjusted working day,48,4.196949,6.020162,1.059157
+gradient_boosting,Nanhu,4,day_type,adjusted working day,48,2.402997,3.209202,0.947144
+gradient_boosting,network,4,day_type,holiday,72,8.980735,11.970797,1.300429
+gradient_boosting,Tongxiang,4,day_type,holiday,72,4.350555,5.585069,0.997726
+gradient_boosting,Xiuzhou,4,day_type,holiday,72,5.328313,7.18745,1.344672
+gradient_boosting,Nanhu,4,day_type,holiday,72,3.131352,4.283573,1.234226

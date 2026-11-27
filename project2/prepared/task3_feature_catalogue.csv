@@ -1,0 +1,24 @@
+name,group,source,kind,anchor,hours_read,min_lag_hours,last_input_offset,max_input_hour_ok,in_final_set,decision
+hour_of_day,layout,D10,known future,none,clock hour of the target (horizon minus 1),,,True,True,D33
+level_code,layout,D10,known future,none,level of the row,,,True,True,D33
+lag_24,same_hour,D11,historical,target,target - 24 h,24.0,target - 24 h,True,True,D33
+lag_48,same_hour,D11,historical,target,target - 48 h,48.0,target - 48 h,True,True,D33
+lag_168,same_hour,D11,historical,target,target - 168 h,168.0,target - 168 h,True,True,D33
+same_hour_mean_7d,same_hour,D11,historical,target,"target - 24 h ... target - 168 h, step 24 h",24.0,target - 24 h,True,True,D33
+same_hour_mean_4w,same_hour,D11,historical,target,"target - 168 h ... target - 672 h, step 168 h",168.0,target - 168 h,True,True,D33
+prev_day_total,daily_level,D11,historical,issuance,D-1 00:00 to D-1 23:00,,D-1 23:00,True,True,D33
+prev_7day_total,daily_level,D11,historical,issuance,D-7 00:00 to D-1 23:00,,D-1 23:00,True,True,D33
+day_of_week,calendar,D11,known future,none,calendar of D,,,True,False,D27
+is_holiday,calendar,D11,known future,none,calendar of D,,,True,False,D27
+is_adjusted_workday,calendar,D11,known future,none,calendar of D,,,True,False,D27
+month,calendar,D11,known future,none,calendar of D,,,True,False,D27
+last_1h,recent,task3,historical,issuance,D-1 23:00,,D-1 23:00,True,False,D27
+last_3h,recent,task3,historical,issuance,D-1 21:00 to D-1 23:00,,D-1 23:00,True,False,D27
+last_6h,recent,task3,historical,issuance,D-1 18:00 to D-1 23:00,,D-1 23:00,True,False,D27
+prev_day_dev,deviation,task3,historical,issuance,D-1 total against the mean daily total of D-8 to D-2,,D-1 23:00,True,True,D33
+last_6h_dev,deviation,task3,historical,issuance,D-1 18:00 to 23:00 against the same hours of D-8 to D-2,,D-1 23:00,True,True,D33
+same_hour_ewm_2d,same_hour_ewm,task3,historical,target,"target clock hour on every day up to D-1, half-life 2 days",24.0,target - 24 h,True,True,D33
+same_hour_ewm_7d,same_hour_ewm,task3,historical,target,"target clock hour on every day up to D-1, half-life 7 days",24.0,target - 24 h,True,True,D33
+dow_hour,calendar_ext,task3,known future,none,calendar of D and clock hour,,,True,True,D33
+prev_day_is_holiday,calendar_ext,task3,known future,none,calendar of D-1,,,True,True,D33
+lag_168_day_is_holiday,calendar_ext,task3,known future,none,calendar of D-7,,,True,True,D33

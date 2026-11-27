@@ -42,7 +42,7 @@
   \vspace*{2.5cm}
   {\LARGE Project 2 -- Day-Ahead Forecasting of EV Charging Demand\par}
   \vspace{0.3cm}
-  {\Large Report on Tasks 1 and 2: Forecasting Framework and Statistical Models\par}
+  {\Large Report on Tasks 1 to 3: Forecasting Framework, Statistical and Machine Learning Models\par}
   \vspace{0.6cm}
   {\large MSc in Informatics Engineering\\
   Data Mining (MINDD)\par}
@@ -86,6 +86,13 @@ fold. Exponential smoothing, seasonal ARIMA and seasonal ARIMA with calendar inp
 and beat the four-week mean in all 16 combinations of level and fold. A decomposition with daily and weekly seasonal
 parts does worse than the baseline (0.910), and the day's temperature does not improve the seasonal ARIMA (0.762).
 The seasonal ARIMA with calendar inputs is carried forward as the statistical reference.
+
+The third task trained five machine learning models on one shared table of features known at midnight. To the inputs
+of Task 1 it added the activity of the last evening, deviations from the usual level, same-hour exponentially weighted
+means and calendar interactions, and a feature-group ablation kept 16 features in six groups. All five models beat the
+four-week mean, but none beats the seasonal ARIMA with calendar inputs: the best, Ridge regression, reaches a MASE of
+0.759 against 0.754 and wins 6 of the 16 combinations, mostly in the smallest district. Ridge is carried forward as the
+machine learning candidate, at a cost of a fraction of a second per fit.
 
 \tableofcontents
 \listoffigures
@@ -131,13 +138,15 @@ features added for the first project. Each row is one charging session, so befor
 have to be turned into time series. Task 1 does that and then fixes the forecasting setting: when a forecast is
 made, what it may use, and how it is scored. No model is trained in Task 1. The protocol is saved to a file that the
 later tasks read unchanged, and three simple baselines set the bar the models must clear. Task 2 fits statistical
-time-series models under that protocol and compares them with the baselines.
+time-series models under that protocol and compares them with the baselines. Task 3 trains machine learning models on
+features known at midnight and compares them with both.
 
 Chapter~\ref{ch:data} describes the file, the test period, the audit and the hourly series. Chapter~\ref{ch:eda}
 explores the series. Chapter~\ref{ch:formulation} defines the forecasting problem and Chapter~\ref{ch:protocol} the
-evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2, and
-Chapter~\ref{ch:synthesis} brings the results together. Every number comes from the Task 1 and Task 2 notebooks
-(\texttt{project2/Task1.ipynb} and \texttt{project2/Task2.ipynb}), and every decision is in their decision logs.
+evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2,
+Chapter~\ref{ch:ml} the machine learning models of Task 3, and Chapter~\ref{ch:synthesis} brings the results together.
+Every number comes from the notebooks of the three tasks (\texttt{project2/Task1.ipynb}, \texttt{Task2.ipynb} and
+\texttt{Task3.ipynb}), and every decision is in their decision logs.
 
 %-------------------------------------------------------------- 2
 \chapter{Data and Hourly Series}\label{ch:data}
@@ -812,6 +821,258 @@ carried forward as the statistical reference for Task 3, by the rule fixed befor
 \ac{MASE}), with \ac{SARIMA} and \ac{ETS} as equally accurate and cheaper alternatives.
 
 %-------------------------------------------------------------- 7
+\chapter{Machine Learning Forecasting Models}\label{ch:ml}
+
+Task 3 asks how machine learning models forecast the same demand, how the input space should carry history,
+temporal dependence, recurring patterns and context, and how the models compare with the statistical models and the
+baselines~\cite{brief}. Five models were compared under the protocol of Task 1, which is used unchanged together with
+the scores of Task 2. Before any model is trained, the scoring function recomputes the baseline primary scores (0.869,
+1.000 and 1.047) and the 0.7536 of \col{sarimax_cal}, and the SHA-256 of every Task 1 and Task 2 file read is the
+same at the end of the run as at the start. Weather stays out of the inputs (Section~\ref{sec:stat-weather}).
+
+\section{Feature space}\label{sec:ml-features}
+
+Every model follows the direct layout of Section~\ref{sec:strategy}: one row per issuance, level and horizon, one
+model for the four levels and the 24 horizons, and inputs known at 00:00. A model of this kind sees the past only
+through its features. Task 2 found that the statistical models gain over the baselines mostly through their
+autoregressive terms and the daily season. Lags of 1 to 23 hours stay excluded, because they are unknown at midnight
+for the longer horizons, but their information can enter through windows that end with the hour starting at 23:00 of
+the previous day.
+
+The 23 candidate features form eight groups (Table~\ref{tab:ml-groups}). Two come from the layout, four from the
+predictor catalogue of Task 1 (Section~\ref{sec:predictors}), and four are new. The deviation features state the last
+day and the last evening as a departure from their usual level, which a tree cannot easily form from two raw counts.
+The same-hour exponentially weighted means mimic the seasonal moving-average term of \ac{SARIMA}: a same-hour level
+that adapts slowly~\cite[Chapter 8]{fpp3}. The calendar extensions give Ridge the weekday $\times$ hour interaction it
+cannot form alone, and tell every model when the lag of one day or one week falls on a holiday. Count features are
+stored on the $\log(1 + x)$ scale, like the target. The four new groups were proposed after a feasibility trial
+scored on the validation folds; the choice among them was left to the ablation of Section~\ref{sec:ml-ablation},
+whose rule was fixed in the specification before the run.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{The eight feature groups, the latest hour each reads, and whether the ablation kept it}
+  \label{tab:ml-groups}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.1cm}L>{\raggedright\arraybackslash}p{2.0cm}c}
+    \toprule
+    Group & Source & Features & Latest hour & Kept \\
+    \midrule
+    Layout & Task 1 & hour of day, level & known in advance & yes \\
+    Same hour & Task 1 & lags of 24, 48 and 168 hours; same-hour means over 7 days and 4 weeks & target $-$ 24 h & yes \\
+    Daily level & Task 1 & totals of D-1 and of D-7 to D-1 & D-1 23:00 & yes \\
+    Calendar & Task 1 & day of week, holiday, adjusted working day, month (all of day D) & known in advance & no \\
+    Recent activity & new & sessions in the last 1, 3 and 6 hours of D-1 & D-1 23:00 & no \\
+    Deviation & new & log ratio of the D-1 total, and of D-1 18:00--23:00, to their means over D-8 to D-2 & D-1 23:00 & yes \\
+    Same-hour EWMA & new & exponentially weighted same-hour means, half-lives 2 and 7 days & target $-$ 24 h & yes \\
+    Calendar extensions & new & weekday $\times$ hour cell; holiday flags of D-1 and D-7 & known in advance & yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Two checks guard against leakage. For each of the 52,608 rows and each of the 14 historical features, the builder
+records the latest hour read, and every one of them is before the issuance; every target-anchored input is at least 24
+hours before its target. After training, the series was multiplied by ten from 2021-02-01 00:00 on and the rows of
+that issuance were rebuilt: no feature and no forecast of the five models changed.
+
+\section{Models and preparation}\label{sec:ml-models}
+
+Three models come from the course deck on predictive models~\cite{mindd05}: Ridge regression~\cite{hoerl1970}, whose
+L2 penalty keeps the many correlated count features stable; k-nearest neighbours (k-NN), which averages the most
+similar past rows; and a decision tree, which splits the input space into regions with a constant forecast. Two
+ensembles are not covered in class and were found through research: a random forest, which averages trees grown on
+bootstrap samples with random feature subsets~\cite{breiman2001}, and gradient boosting, which adds small trees one
+after another, each fitted to the remaining errors~\cite{friedman2001}, here in its histogram form~\cite{ke2017}.
+Early stopping of gradient boosting is switched off, because it would hold out a random tenth of the training rows,
+which is a random split.
+
+Preparation follows the per-model table of the course deck (Table~\ref{tab:ml-models}). Every scaler and encoder is
+fitted on the training rows of its fold. Every model is trained on $\log(1 + \text{count})$ and its forecasts come back
+as $\max(e^{x} - 1, 0)$, as in Task 2; only Ridge produced negative values, two at Nanhu. Each model is trained once
+per fold and not refitted inside the validation quarter, while the features of each validation day are rebuilt from
+the hours before its midnight.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Models, input preparation and the setting chosen on the inner split of the first fold}
+  \label{tab:ml-models}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.3cm}L}
+    \toprule
+    Model & Preparation & Chosen setting (inner MASE) \\
+    \midrule
+    Ridge & counts standardised; hour, weekday, month, level and weekday $\times$ hour one-hot & $\alpha = 100$ (0.8610) \\
+    k-NN & counts, hour, weekday and month standardised; level one-hot & 100 neighbours, distance weights (0.8857) \\
+    Decision tree & none & depth 8, at least 50 rows per leaf (0.9255) \\
+    Random forest & none & 300 trees, a third of the features per split, at least 20 rows per leaf (0.8825) \\
+    Gradient boosting & none & learning rate 0.05, 200 trees, 15 leaves (0.8886) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Settings and training strategy}\label{sec:ml-settings}
+
+Settings are learned from training data only. The training window of the first fold was split in time: the
+issuances from 2020-04-01 to 2020-08-05 train, and the last eight weeks, 2020-08-06 to 2020-09-30, are scored by
+\ac{MASE} with scales computed on the inner training hours. Each model has a short listed grid of four to nine points.
+Task 2 chose its structures on the same window, so the four validation quarters stay unused for settings.
+
+Gradient boosting was tuned first on all 23 features, because it was fixed in advance as the reference model of the
+ablation. After the ablation all five models were tuned on the final features (Table~\ref{tab:ml-models}). Every model
+chose the most regularised point of its grid: the strongest penalty, the largest neighbourhood, the largest leaves, the
+smallest boosting model. The decision tree shows the effect most clearly: with ten rows per leaf its inner \ac{MASE}
+rises from 0.993 at depth 8 to 1.103 without a depth limit. Hourly counts are noisy, and on four months of training
+every model does better when kept simple. Because each winner sits at the edge of its grid, a wider search belongs to
+the optimisation of a later task.
+
+\section{Feature-group ablation}\label{sec:ml-ablation}
+
+Gradient boosting was trained on the four folds with all groups and then once without each group. The rule, fixed in
+the specification before the run, keeps a group if removing it raises the primary \ac{MASE} and the fold \ac{MASE} in at
+least three of the four folds; hour of day and level always stay, because the layout needs them. With all groups the
+primary \ac{MASE} is 0.7655 (Figure~\ref{fig:ml-ablation}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.8\textwidth]{06_1_ablation.png}
+  \caption{Change in MASE of gradient boosting when each group is removed: primary score (bars) and the four folds
+  (markers); green groups are kept}
+  \label{fig:ml-ablation}
+\end{figure}
+
+The same-hour weighted means matter most: without them the primary \ac{MASE} rises by 0.0055. The exception is the
+second fold, which contains the Spring Festival, where the slowly adapting level lags behind the drop and removing it
+helps by 0.0081. The calendar extensions (0.0014) and the deviation features (0.0011) help in all four folds, the
+daily totals (0.0007) and the same-hour lags (0.0001) in three. Two groups are dropped. Recent activity lowers the
+primary score by 0.0003 but helps in only two folds. The calendar group of Task 1 even raises the primary score
+slightly when present (removing it gives $-0.0004$), and only the third fold prefers it; its weekday information
+survives in the weekday $\times$ hour cell, but the holiday flag of the target day leaves the model. The final set has
+16 features in six groups. Differences of a few ten-thousandths are close to the noise of one quarter, which is why the
+rule asks for agreement across folds.
+
+\section{Comparison with the statistical models and the baselines}\label{sec:ml-comparison}
+
+All five models beat the four-week mean, four of them in all 16 combinations of level and fold
+(Table~\ref{tab:ml-comparison} and Figure~\ref{fig:ml-primary}). None beats \col{sarimax_cal}. Ridge comes closest at
+0.7589, 0.7\% above 0.7536, followed by the random forest at 0.7609; both are ahead of \col{sarimax_weather} and far
+ahead of \ac{MSTL} + \ac{ARIMA}. Gradient boosting, at 0.7653, gains nothing over the forest with the small model the
+inner split preferred, and the single tree and k-NN trail at 0.783 and 0.788. Ridge beats \col{sarimax_cal} in 6 of
+the 16 cells: Nanhu in three folds, Tongxiang and the network in the first fold, and Xiuzhou in the second. It has the
+lowest \ac{MAE} and \ac{RMSE} of every method at Nanhu (1.715 and 2.293 sessions per hour), while at network level
+\col{sarimax_cal} stays about 0.07 sessions per hour ahead in \ac{MAE}.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Primary MASE per fold and overall, cells (of 16) below the four-week mean and below \texttt{sarimax\_cal},
+  and network MAE and RMSE (sessions per hour)}
+  \label{tab:ml-comparison}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & \multicolumn{5}{c}{Primary MASE} & \multicolumn{2}{c}{Cells below} & \multicolumn{2}{c}{Network} \\
+    \cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+    Method & F1 & F2 & F3 & F4 & All & mean\_4w & sarimax & MAE & RMSE \\
+    \midrule
+    Ridge             & 0.7642 & 0.6224 & 0.7504 & 0.8986 & 0.7589 & 16 & 6 & 5.49 & 7.14 \\
+    Random forest     & 0.7727 & 0.6209 & 0.7584 & 0.8915 & 0.7609 & 16 & 3 & 5.48 & 7.13 \\
+    Gradient boosting & 0.7712 & 0.6336 & 0.7566 & 0.8999 & 0.7653 & 16 & 3 & 5.55 & 7.21 \\
+    Decision tree     & 0.8008 & 0.6403 & 0.7803 & 0.9116 & 0.7832 & 16 & 0 & 5.72 & 7.41 \\
+    k-NN              & 0.7844 & 0.6448 & 0.7768 & 0.9462 & 0.7880 & 15 & 0 & 5.65 & 7.32 \\
+    \midrule
+    \col{sarimax_cal}  & 0.7679 & 0.6189 & 0.7432 & 0.8843 & \textbf{0.7536} & 16 & -- & 5.42 & 7.06 \\
+    \col{sarima}       & 0.7682 & 0.6134 & 0.7543 & 0.8816 & 0.7544 & 16 & 9 & 5.43 & 7.06 \\
+    \col{ets}          & 0.7719 & 0.6194 & 0.7520 & 0.8793 & 0.7557 & 16 & 9 & 5.47 & 7.12 \\
+    Four-week mean     & 0.8539 & 0.7816 & 0.8287 & 1.0122 & 0.8691 & -- & 0 & 6.40 & 8.22 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{09_1_primary_mase.png}
+  \caption{Primary MASE of the Task 3 models (blue), the Task 2 models (grey) and the baselines (red), with their four
+  per-fold values}
+  \label{fig:ml-primary}
+\end{figure}
+
+The feature groups and the model carried forward were chosen on the validation folds, as the weather question was in
+Task 2. These are choices between candidates under rules fixed before the run, but the winning validation score was
+also used to choose, so it is slightly optimistic for the machine learning models. The test quarter, still unread,
+will give the honest comparison.
+
+\section{Stability over horizons, time and levels}\label{sec:ml-stability}
+
+By horizon, Ridge follows \col{sarimax_cal} closely (Figure~\ref{fig:ml-horizon}). Averaged over the levels it is
+worse by 0.009 at horizon 1, where the statistical model uses the last observed hours most directly, level at
+horizons 3 and 4, and better at horizons 12, 13 and 24. The largest losses fall in the late afternoon, 0.015 to 0.024
+at horizons 17 to 19, when demand peaks. The gap is therefore spread over the day rather than concentrated after
+midnight.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{10_1_mase_by_horizon.png}
+  \caption{MASE by horizon, mean of the four folds; thick lines are Ridge, \texttt{sarimax\_cal} and the four-week
+  mean (dashed)}
+  \label{fig:ml-horizon}
+\end{figure}
+
+Over time, Ridge is ahead of \col{sarimax_cal} only in the first fold and loses most in the fourth, the summer of 2021,
+which is the hardest quarter for every method. In the second fold the random forest comes nearest (0.6209 against
+0.6189). In February 2021, the Spring Festival month, the network \ac{MASE} is 0.567 for \col{sarimax_cal}, 0.578 for
+the random forest and 0.621 for Ridge: the linear combination of same-hour levels still carries the higher demand of
+the weeks before the festival. By level, the shared models do best where counts are smallest: Ridge scores 0.616 at
+Nanhu against 0.619 for \col{sarimax_cal}, so one model for the four levels does not hurt the smallest district
+(Table~\ref{tab:ml-levels}). By day type, Ridge beats \col{sarimax_cal} on weekends but not on holidays or adjusted
+working days, where the random forest comes nearer; the holiday flag of the target day, dropped with the calendar
+group, seems to cost the linear model more than the trees.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{MASE per level (mean over horizons and folds) and by day type of the target day (mean over levels and folds)}
+  \label{tab:ml-levels}
+  \footnotesize\setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    Method & Network & Tongxiang & Xiuzhou & Nanhu & Weekday & Weekend & Holiday & Adjusted \\
+    \midrule
+    Ridge             & 0.786 & 0.790 & 0.844 & 0.616 & 0.751 & 0.747 & 0.882 & 0.768 \\
+    k-NN              & 0.810 & 0.811 & 0.891 & 0.641 & 0.782 & 0.777 & 0.903 & 0.816 \\
+    Decision tree     & 0.819 & 0.814 & 0.864 & 0.635 & 0.773 & 0.785 & 0.886 & 0.779 \\
+    Random forest     & 0.785 & 0.791 & 0.848 & 0.620 & 0.754 & 0.756 & 0.863 & 0.755 \\
+    Gradient boosting & 0.795 & 0.792 & 0.848 & 0.626 & 0.756 & 0.760 & 0.890 & 0.765 \\
+    \col{sarimax_cal} & 0.776 & 0.783 & 0.837 & 0.619 & 0.744 & 0.749 & 0.860 & 0.754 \\
+    Four-week mean    & 0.916 & 0.926 & 0.940 & 0.695 & 0.865 & 0.844 & 0.985 & 0.891 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Input ranking}\label{sec:ml-importance}
+
+The inputs of Ridge were ranked by permutation importance, not covered in class and found through
+research~\cite{breiman2001}: on each fold's validation rows one input is shuffled five times and the rise in \ac{MAE}
+is recorded. The 7-day same-hour weighted mean dominates, raising the \ac{MAE} by 4.30 sessions per hour when shuffled,
+against 1.26 for the 2-day version and 0.38 for hour of day; the same-hour lags, the daily totals and level add about
+0.1 each. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
+understates the lags of Task 1, which are correlated with the weighted means, so the model still finds most of their
+information when one of them is shuffled.
+
+\section{Cost and operational suitability}\label{sec:ml-cost}
+
+The machine learning models are cheap. A fold takes 0.05 to 0.11 seconds to fit for Ridge, 0.26 to 0.44 seconds for
+gradient boosting on one thread and 0.59 to 1.49 seconds for the random forest on 16 threads; k-NN needs no fit and
+3.1 seconds to forecast the four quarters. The whole notebook, grids and ablation included, runs in about a minute,
+against 23 minutes for Task 2, where one \col{sarimax_cal} fit takes up to 706 seconds. In daily operation one model
+serves the four levels and the 24 hours and is retrained once per quarter in under two seconds, while each
+statistical variant needs 16 separate fits.
+
+Ridge is the most accurate of the five, the cheapest and the easiest to read, but it is linear in its log features and
+reacts slowly to a holiday drop. The random forest is nearly as accurate and closer on holidays and around the Spring
+Festival, but like every tree model it cannot forecast beyond the range of its training targets. The single tree and
+k-NN carry more variance than the ensembles and the penalised linear model. None of the five uses the last hours
+before midnight as well as the autoregressive terms of the statistical models, which shows at the first horizon. By
+the rule fixed before the run, Ridge is carried forward as the machine learning candidate; it would have replaced
+\col{sarimax_cal} only with a lower primary \ac{MASE} and at least 9 of the 16 cells, so \col{sarimax_cal} remains the
+best model so far.
+
+%-------------------------------------------------------------- 8
 \chapter{Synthesis}\label{ch:synthesis}
 
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
@@ -832,7 +1093,11 @@ Past demand alone goes further than these averages. Statistical models fitted to
 each day from the hours before midnight, reach 0.754 to 0.756 with three different families, about 13\% below the
 four-week mean, in every fold and at every level. They miss the network by about 5.4 sessions per hour against 6.4,
 and Nanhu by 1.7 against 1.9. The largest gains come in the midday hours and around the 2021 Spring Festival, where a
-daily update follows a change that a four-week average carries for weeks. The remaining errors are largest when
+daily update follows a change that a four-week average carries for weeks. Machine learning models that see the past
+only through features known at midnight come close but do not pass them. With a smoothed same-hour level among its
+inputs, Ridge regression reaches 0.759 and the random forest 0.761; both beat the four-week mean in all 16
+combinations of level and fold, and Ridge beats the best statistical model in 6 of them, mostly at Nanhu, where it has
+the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
 makes the last fold the hardest for every method.
 
@@ -840,8 +1105,14 @@ Other information has added little so far. Calendar inputs make \ac{SARIMAX} the
 and remove the holiday bias from its residuals, but they do not lower the holiday error. The temperature of the day,
 even taken as a perfect forecast, makes the forecasts slightly worse (0.762 against 0.754), because a coefficient
 learnt on summer months is applied to a winter quarter, so weather is dropped. A decomposition with explicit daily
-and weekly parts does worse than the baseline (0.910). \ac{SARIMAX} with calendar inputs, at 0.754, is the reference
-that the models of Task 3 have to beat.
+and weekly parts does worse than the baseline (0.910). For the machine learning models, the most useful addition was
+a smoother summary of past demand: the exponentially weighted same-hour means. The calendar of the
+target day and the activity of the last evening were dropped by the ablation, because their small gains did not hold
+across folds. \ac{SARIMAX} with calendar inputs, at 0.754, remains the best model so far, and Ridge is carried forward
+as the machine learning candidate. The two families differ more in cost than in accuracy: one shared Ridge model fits
+in a fraction of a second for the four levels, where each statistical variant needs 16 fits of up to several
+minutes. The feature-based models still lack the direct use of the last hours before midnight, which shows at the
+first horizon.
 
 The weather test rests on treating the recorded temperature as a perfect forecast, because the file holds observed
 weather and no forecasts. Midnight issuance is one choice; an operator who needs the forecast
@@ -849,15 +1120,20 @@ earlier would lose the 24-hour lag. The holiday calendar was typed from the offi
 \ac{MASE} was chosen on the whole development period, validation quarters included, although the evidence for $m =
 24$ holds at every level. \ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly cycle,
 which training windows of six to fifteen months cannot estimate. The structures were chosen on the first fold only,
-so the later folds keep a structure that \ac{AIC} might no longer prefer. Finally, the back-transform from the log
-scale gives a median-type forecast, slightly below the mean of the count.
+so the later folds keep a structure that \ac{AIC} might no longer prefer. The back-transform from the log
+scale gives a median-type forecast, slightly below the mean of the count. In Task 3 the feature groups and the model
+carried forward were chosen on the validation folds, and the new groups were proposed after a trial on the same folds,
+so the validation scores of the machine learning models are slightly optimistic; only the test quarter can settle the
+comparison with the statistical models. The ablation used gradient boosting as its reference, so the final features may
+suit Ridge less well than a set chosen for it. Every machine learning model chose the most regularised setting of a
+short grid, which leaves room for the optimisation of a later task.
 
 %-------------------------------------------------------------- bibliography
 \phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
 \begin{thebibliography}{99}
 \bibitem{brief} Departamento de Engenharia Informática, ISEP (2026). \emph{Mineração de Dados, Second Project:
-  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 and 2). Assignment statement, 2026/2027, 1st semester.
+  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 to 3). Assignment statement, 2026/2027, 1st semester.
 \bibitem{zhang2025} Zhang, Y., Xu, T., Chen, T., et al. (2025). A high-resolution electric vehicle
   charging transaction dataset with multidimensional features in China. \emph{Scientific Data}, 12, 643.
   \url{https://doi.org/10.1038/s41597-025-04982-1}
@@ -865,6 +1141,8 @@ scale gives a median-type forecast, slightly below the mean of the count.
   2026/2027.
 \bibitem{mindd04} Rodrigues, F. (2026). \emph{Evaluation of Machine Learning Models}. Lecture slides, Mineração
   de Dados, DEI/ISEP, 2026/2027.
+\bibitem{mindd05} Rodrigues, F. (2026). \emph{Predictive Models}. Lecture slides, Mineração de Dados, DEI/ISEP,
+  2026/2027.
 \bibitem{fpp3} Hyndman, R.\,J., Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice}, 3rd ed.
   OTexts, Melbourne. Section 5.2, Some simple forecasting methods; Section 5.4, Residual diagnostics; Section
   5.8, Evaluating point forecast accuracy; Chapter 8, Exponential smoothing; Chapter 9, ARIMA models; Chapter 10,
@@ -885,6 +1163,14 @@ scale gives a median-type forecast, slightly below the mean of the count.
 \bibitem{dickeyfuller1979} Dickey, D.\,A., Fuller, W.\,A. (1979). Distribution of the estimators for
   autoregressive time series with a unit root. \emph{Journal of the American Statistical Association}, 74(366a),
   427--431.
+\bibitem{hoerl1970} Hoerl, A.\,E., Kennard, R.\,W. (1970). Ridge regression: biased estimation for nonorthogonal
+  problems. \emph{Technometrics}, 12(1), 55--67.
+\bibitem{breiman2001} Breiman, L. (2001). Random forests. \emph{Machine Learning}, 45(1), 5--32.
+\bibitem{friedman2001} Friedman, J.\,H. (2001). Greedy function approximation: a gradient boosting machine.
+  \emph{The Annals of Statistics}, 29(5), 1189--1232.
+\bibitem{ke2017} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y. (2017). LightGBM: a
+  highly efficient gradient boosting decision tree. \emph{Advances in Neural Information Processing Systems}, 30,
+  3146--3154.
 \bibitem{holidays2020} General Office of the State Council of China (2019). Notice on the arrangement of some
   holidays in 2020 (Guobanfa Mingdian [2019] No.\,16), and the January 2020 notice extending the Spring Festival
   holiday to 2 February.

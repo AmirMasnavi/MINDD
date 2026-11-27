@@ -54,6 +54,36 @@ These come from the Task 2 specification and its clarifications (2026-11-19). Th
   the previous day (filter with fixed coefficients, then a dynamic prediction). D10 stays for feature-based models.
 - Notebook and report use impersonal voice (constitution 2.0.2).
 
+## Task 3 deliverables
+
+| Deliverable | Content | Owner / reviewer | Status |
+| --- | --- | --- | --- |
+| `Task3.ipynb` | Task 1 and Task 2 inputs and scoring check, feature space and leakage checks, models and preparation, inner split on fold 1, feature-group ablation, settings, training and forecasting in four folds, comparison with Task 2 and the baselines, stability and input ranking, cost and suitability, synthesis | TBD / TBD | Complete on 2026-11-27; runs in about one minute, two runs give identical files |
+| `prepared/task3_*` | Feature catalogue, grid, ablation, importance, scores (also by period), comparison, results, run information, decision log (D26 to D39), ledger, input checksums, figures; `task3_forecasts.csv.gz` is regenerated and not committed | TBD / TBD | Generated on 2026-11-27 |
+| Task 3 chapter in `docs/report/main.tex` and `docs/TASK3_REPORT.pdf` | Task 3 chapter before a rewritten Synthesis | TBD / TBD | Complete on 2026-11-27 (33 pages); teammate review pending |
+
+## Decisions fixed before the Task 3 modelling
+
+These come from the Task 3 specification and its clarifications (2026-11-26 and 2026-11-27). The notebook writes
+them into `prepared/task3_decision_log.csv` when it runs.
+
+- The Task 1 protocol and the Task 2 scores are reused unchanged. Weather stays out of the inputs (D23).
+- Five models: Ridge, k-NN and a decision tree from the course, and a random forest and gradient boosting, which are
+  not covered in class and were found through research.
+- Every model uses the D10 direct layout: one row per (issuance, level, horizon), one shared model, inputs known at
+  00:00.
+- Eight feature groups: the four D11 groups plus the layout pair (hour of day, level), recent activity before 00:00,
+  deviation from the usual level, same-hour exponentially weighted means and calendar extensions.
+- Run order: gradient boosting is tuned on the full set, a group ablation on the four folds fixes the final set, then
+  all five models are tuned on the final set and trained once per fold.
+- Keep rule: a group stays if removing it raises the primary MASE and the fold MASE in at least 3 of the 4 folds.
+  Hour of day and level always stay (D10).
+- Settings come from a short listed grid scored on an inner split of fold 1's training window: inner training
+  2020-04-01 to 2020-08-05, inner validation 2020-08-06 to 2020-09-30.
+- The machine learning model with the lowest primary MASE is carried forward. It replaces sarimax_cal as the best
+  model so far only if its primary MASE is lower than 0.7536 and it wins at least 9 of the 16 (level, fold) cells.
+- Notebook and report use impersonal voice (constitution 2.1.0).
+
 ## Source fingerprints (SHA-256)
 
 | File | Rows | SHA-256 | Status |
