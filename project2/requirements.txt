@@ -11,3 +11,6 @@ seaborn==0.13.2
 jupyterlab==4.6.4
 ipykernel==7.4.0
 statsmodels==0.15.0
+# torch (CPU build) is added in Task 4 for the LSTM and GRU networks; the CPU index keeps the install near 0.9 GB.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu

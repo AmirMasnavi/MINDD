@@ -84,6 +84,36 @@ them into `prepared/task3_decision_log.csv` when it runs.
   model so far only if its primary MASE is lower than 0.7536 and it wins at least 9 of the 16 (level, fold) cells.
 - Notebook and report use impersonal voice (constitution 2.1.0).
 
+## Task 4 deliverables
+
+| Deliverable | Content | Owner / reviewer | Status |
+| --- | --- | --- | --- |
+| `Task4.ipynb` | Inputs and scoring check, samples and inputs, network design, settings on fold 1's inner split, training in four folds, LSTM against GRU, sequence-only variant, comparison of 15 methods, consistency, complexity and cost, recommendation and freeze record, test evaluation, saved files, synthesis | TBD / TBD | Complete on 2026-12-03; runs in 25 to 27 minutes on 16 workers; two runs give identical files apart from the run-time records; teammate review pending |
+| `prepared/task4_*` | Input catalogue, grid, training runs, loss curves, scores (per seed, by period), comparison, variant, consistency, profiles, freeze record, test series and scores, results, run information, decision log (D40 to D53), ledger, input checksums, figures; the two forecast files are regenerated and not committed | TBD / TBD | Complete on 2026-12-03; teammate review pending |
+| Task 4 chapter in `docs/report/main.tex` and `docs/TASK4_REPORT.pdf` | Task 4 chapter before the final Synthesis | TBD / TBD | Complete on 2026-12-03 (43 pages); teammate review pending |
+
+## Decisions fixed before the Task 4 modelling
+
+These come from the Task 4 specification and its clarifications (2026-12-03). The notebook writes them into
+`prepared/task4_decision_log.csv` when it runs.
+
+- The Task 1 protocol and the Task 2 and Task 3 results are reused unchanged. Weather stays out of the inputs (D23).
+- LSTM and GRU networks read a sequence of past hours and output the 24 hours of day D at once. One network per
+  architecture serves the four levels, with the level as an input.
+- Four input blocks: the hourly sequence with its calendar, the issuance-anchored Task 3 summaries as static inputs,
+  the calendar of day D and the level. The output can be a correction to the same-hour EWM (7-day half-life).
+- Settings come from an 8-point grid (base, lookback 168 or 336 hours, 16 or 32 units) on fold 1's inner split, with
+  three seeds per point and early stopping on 2020-06-11 to 2020-08-05.
+- Each fold trains five seeds. Early stopping uses the last 56 days of the training window, then the network is
+  retrained on the whole window. The score is the mean of the per-seed scores.
+- GRU is the RNN candidate unless LSTM has a lower primary MASE and wins at least 9 of the 16 (level, fold) cells.
+- The recommendation walks mean_4w, ridge, sarimax_cal and the RNN candidate in that order, and steps up only on a
+  lower primary MASE and at least 9 of 16 cells.
+- A freeze record is saved before the test quarter is read. The six methods (three baselines, sarimax_cal, ridge and
+  the RNN candidate) are retrained on 2020-04-01 to 2021-09-30 and scored once on 2021-10-01 to 2021-12-31.
+- PyTorch 2.15.0 (CPU build) is added to `requirements.txt` (D40).
+- Notebook and report use impersonal voice.
+
 ## Source fingerprints (SHA-256)
 
 | File | Rows | SHA-256 | Status |

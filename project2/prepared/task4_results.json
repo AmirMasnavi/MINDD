@@ -1,0 +1,776 @@
+{
+  "arch_table": {
+    "gru": {
+      "mase_Nanhu": 0.6243,
+      "mase_Tongxiang": 0.7942,
+      "mase_Xiuzhou": 0.8473,
+      "mase_fold1": 0.7754,
+      "mase_fold2": 0.6293,
+      "mase_fold3": 0.7553,
+      "mase_fold4": 0.8988,
+      "mase_network": 0.793,
+      "n_params": 15816,
+      "primary_mase": 0.7647,
+      "seed_max": 0.7658,
+      "seed_min": 0.7628,
+      "seed_sd": 0.0012,
+      "setting": "EWM base, 336 h, 16 units",
+      "stop_epoch_max": 13,
+      "stop_epoch_mean": 8.35,
+      "stop_epoch_min": 3
+    },
+    "lstm": {
+      "mase_Nanhu": 0.6243,
+      "mase_Tongxiang": 0.7925,
+      "mase_Xiuzhou": 0.8464,
+      "mase_fold1": 0.7752,
+      "mase_fold2": 0.6291,
+      "mase_fold3": 0.7531,
+      "mase_fold4": 0.8985,
+      "mase_network": 0.7926,
+      "n_params": 16216,
+      "primary_mase": 0.764,
+      "seed_max": 0.7671,
+      "seed_min": 0.7623,
+      "seed_sd": 0.002,
+      "setting": "EWM base, 168 h, 16 units",
+      "stop_epoch_max": 13,
+      "stop_epoch_mean": 7.65,
+      "stop_epoch_min": 4
+    }
+  },
+  "cells_beating_mean_4w": {
+    "gru": 16,
+    "lstm": 16
+  },
+  "cells_beating_ridge": {
+    "gru": 2,
+    "lstm": 3
+  },
+  "cells_beating_sarimax_cal": {
+    "gru": 2,
+    "lstm": 1
+  },
+  "coherence": {
+    "gap_share_of_network": 0.04,
+    "mean_abs_gap_sessions": 1.422,
+    "method": "sarimax_cal"
+  },
+  "comparison_rank": {
+    "ets": 3,
+    "gradient_boosting": 9,
+    "gru": 8,
+    "knn": 11,
+    "lstm": 7,
+    "mean_4w": 12,
+    "mstl_arima": 13,
+    "random_forest": 5,
+    "ridge": 4,
+    "sarima": 2,
+    "sarimax_cal": 1,
+    "sarimax_weather": 6,
+    "snaive_day": 14,
+    "snaive_week": 15,
+    "tree": 10
+  },
+  "consistency_wins": {
+    "gru vs mean_4w": {
+      "day_type": "4/4",
+      "fold": "4/4",
+      "horizon": "24/24",
+      "level": "4/4",
+      "month": "12/12"
+    },
+    "gru vs sarimax_cal": {
+      "day_type": "1/4",
+      "fold": "0/4",
+      "horizon": "1/24",
+      "level": "0/4",
+      "month": "1/12"
+    },
+    "ridge vs mean_4w": {
+      "day_type": "4/4",
+      "fold": "4/4",
+      "horizon": "24/24",
+      "level": "4/4",
+      "month": "12/12"
+    },
+    "sarimax_cal vs mean_4w": {
+      "day_type": "4/4",
+      "fold": "4/4",
+      "horizon": "24/24",
+      "level": "4/4",
+      "month": "12/12"
+    },
+    "sarimax_cal vs ridge": {
+      "day_type": "3/4",
+      "fold": "3/4",
+      "horizon": "20/24",
+      "level": "3/4",
+      "month": "8/12"
+    }
+  },
+  "failed_runs": [],
+  "fitted_parameters": {
+    "ets": 104,
+    "gradient_boosting": null,
+    "gru": 15816,
+    "knn": null,
+    "lstm": 16216,
+    "mean_4w": 0,
+    "mstl_arima": 20,
+    "random_forest": null,
+    "ridge": 210,
+    "sarima": 20,
+    "sarimax_cal": 52,
+    "sarimax_weather": 56,
+    "snaive_day": 0,
+    "snaive_week": 0,
+    "tree": null
+  },
+  "grid": {
+    "gru": {
+      "EWM base, 168 h, 16 units": 0.9314,
+      "EWM base, 168 h, 32 units": 0.9313,
+      "EWM base, 336 h, 16 units": 0.9295,
+      "EWM base, 336 h, 32 units": 0.9322,
+      "no base, 168 h, 16 units": 0.9413,
+      "no base, 168 h, 32 units": 0.9553,
+      "no base, 336 h, 16 units": 0.9423,
+      "no base, 336 h, 32 units": 0.9533
+    },
+    "lstm": {
+      "EWM base, 168 h, 16 units": 0.9176,
+      "EWM base, 168 h, 32 units": 0.9277,
+      "EWM base, 336 h, 16 units": 0.9218,
+      "EWM base, 336 h, 32 units": 0.9292,
+      "no base, 168 h, 16 units": 0.9547,
+      "no base, 168 h, 32 units": 0.9876,
+      "no base, 336 h, 16 units": 0.9263,
+      "no base, 336 h, 32 units": 0.9854
+    }
+  },
+  "grid_base_effect": {
+    "gru": 0.017,
+    "lstm": 0.0394
+  },
+  "leakage_structural_samples": {
+    "168": 2192,
+    "336": 2192,
+    "test": 368
+  },
+  "lstm_cells_beating_gru": 8,
+  "perturbation_max_change": {
+    "forecasts": 0.0,
+    "inputs": 0.0
+  },
+  "primary_score": {
+    "gru": 0.7647,
+    "lstm": 0.764
+  },
+  "primary_score_all": {
+    "ets": 0.7557,
+    "gradient_boosting": 0.7653,
+    "gru": 0.7647,
+    "knn": 0.788,
+    "lstm": 0.764,
+    "mean_4w": 0.8691,
+    "mstl_arima": 0.9097,
+    "random_forest": 0.7609,
+    "ridge": 0.7589,
+    "sarima": 0.7544,
+    "sarimax_cal": 0.7536,
+    "sarimax_weather": 0.7616,
+    "snaive_day": 0.9999,
+    "snaive_week": 1.0474,
+    "tree": 0.7832
+  },
+  "recommendation": {
+    "method": "sarimax_cal",
+    "order": [
+      "mean_4w",
+      "ridge",
+      "sarimax_cal",
+      "gru"
+    ],
+    "steps": [
+      {
+        "cells_won_by_next": 16,
+        "from": "mean_4w",
+        "primary_from": 0.8691,
+        "primary_to": 0.7589,
+        "step_taken": true,
+        "to": "ridge"
+      },
+      {
+        "cells_won_by_next": 10,
+        "from": "ridge",
+        "primary_from": 0.7589,
+        "primary_to": 0.7536,
+        "step_taken": true,
+        "to": "sarimax_cal"
+      },
+      {
+        "cells_won_by_next": 2,
+        "from": "sarimax_cal",
+        "primary_from": 0.7536,
+        "primary_to": 0.7647,
+        "step_taken": false,
+        "to": "gru"
+      }
+    ]
+  },
+  "rnn_candidate": "gru",
+  "settings": {
+    "gru": {
+      "base": "ewm_7d",
+      "lookback": 336,
+      "units": 16
+    },
+    "lstm": {
+      "base": "ewm_7d",
+      "lookback": 168,
+      "units": 16
+    }
+  },
+  "test": {
+    "complete": {
+      "gru": true,
+      "mean_4w": true,
+      "ridge": true,
+      "sarimax_cal": true,
+      "snaive_day": true,
+      "snaive_week": true
+    },
+    "level_wins": {
+      "gru": {
+        "mean_4w": 4,
+        "sarimax_cal": 1
+      },
+      "mean_4w": {
+        "sarimax_cal": 0
+      },
+      "ridge": {
+        "mean_4w": 4,
+        "sarimax_cal": 2
+      },
+      "sarimax_cal": {
+        "mean_4w": 4
+      },
+      "snaive_day": {
+        "mean_4w": 1,
+        "sarimax_cal": 0
+      },
+      "snaive_week": {
+        "mean_4w": 0,
+        "sarimax_cal": 0
+      }
+    },
+    "mase_per_level": {
+      "gru": {
+        "Nanhu": 0.8353,
+        "Tongxiang": 0.8157,
+        "Xiuzhou": 0.9639,
+        "network": 0.8932
+      },
+      "mean_4w": {
+        "Nanhu": 1.1103,
+        "Tongxiang": 0.8932,
+        "Xiuzhou": 1.0908,
+        "network": 1.0097
+      },
+      "ridge": {
+        "Nanhu": 0.8446,
+        "Tongxiang": 0.8129,
+        "Xiuzhou": 0.9478,
+        "network": 0.8515
+      },
+      "sarimax_cal": {
+        "Nanhu": 0.8399,
+        "Tongxiang": 0.8026,
+        "Xiuzhou": 0.9514,
+        "network": 0.8568
+      },
+      "snaive_day": {
+        "Nanhu": 1.0234,
+        "Tongxiang": 1.0908,
+        "Xiuzhou": 1.2826,
+        "network": 1.1139
+      },
+      "snaive_week": {
+        "Nanhu": 1.1865,
+        "Tongxiang": 1.1496,
+        "Xiuzhou": 1.33,
+        "network": 1.2605
+      }
+    },
+    "national_day_week": {
+      "gru": 1.0719,
+      "mean_4w": 1.1845,
+      "ridge": 1.0415,
+      "sarimax_cal": 1.0548,
+      "snaive_day": 1.3564,
+      "snaive_week": 1.4255
+    },
+    "primary": {
+      "gru": 0.877,
+      "mean_4w": 1.026,
+      "ridge": 0.8642,
+      "sarimax_cal": 0.8627,
+      "snaive_day": 1.1277,
+      "snaive_week": 1.2317
+    },
+    "rank": {
+      "gru": 3,
+      "mean_4w": 4,
+      "ridge": 2,
+      "sarimax_cal": 1,
+      "snaive_day": 5,
+      "snaive_week": 6
+    },
+    "rest_of_quarter": {
+      "gru": 0.861,
+      "mean_4w": 1.0129,
+      "ridge": 0.8496,
+      "sarimax_cal": 0.8469,
+      "snaive_day": 1.1088,
+      "snaive_week": 1.2157
+    },
+    "scales": {
+      "Nanhu": 2.528361,
+      "Tongxiang": 4.477646,
+      "Xiuzhou": 4.189705,
+      "network": 7.122567
+    },
+    "zeroed_forecasts": {
+      "gru": 26,
+      "mean_4w": 0,
+      "ridge": 0,
+      "sarimax_cal": 14,
+      "snaive_day": 414,
+      "snaive_week": 340
+    }
+  },
+  "test_rows": 80081,
+  "test_status": [
+    {
+      "converged": true,
+      "message": "",
+      "method": "sarimax_cal",
+      "status": "completed",
+      "unit": "network"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "sarimax_cal",
+      "status": "completed",
+      "unit": "Tongxiang"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "sarimax_cal",
+      "status": "completed",
+      "unit": "Xiuzhou"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "sarimax_cal",
+      "status": "completed",
+      "unit": "Nanhu"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "gru",
+      "status": "completed",
+      "unit": "seed 0"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "gru",
+      "status": "completed",
+      "unit": "seed 1"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "gru",
+      "status": "completed",
+      "unit": "seed 2"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "gru",
+      "status": "completed",
+      "unit": "seed 3"
+    },
+    {
+      "converged": true,
+      "message": "",
+      "method": "gru",
+      "status": "completed",
+      "unit": "seed 4"
+    }
+  ],
+  "test_vs_validation": [
+    {
+      "breakdown": "level",
+      "method": "snaive_day",
+      "period": "network",
+      "test_mase": 1.1139,
+      "validation_mase": 1.022
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_day",
+      "period": "Tongxiang",
+      "test_mase": 1.0908,
+      "validation_mase": 1.0333
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_day",
+      "period": "Xiuzhou",
+      "test_mase": 1.2826,
+      "validation_mase": 1.1299
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_day",
+      "period": "Nanhu",
+      "test_mase": 1.0234,
+      "validation_mase": 0.8143
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_day",
+      "period": "adjusted working day",
+      "test_mase": 1.1048,
+      "validation_mase": 0.909
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_day",
+      "period": "holiday",
+      "test_mase": 1.3564,
+      "validation_mase": 1.1422
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_day",
+      "period": "normal weekday",
+      "test_mase": 1.1119,
+      "validation_mase": 0.9751
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_day",
+      "period": "weekend",
+      "test_mase": 1.1007,
+      "validation_mase": 1.0315
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_week",
+      "period": "network",
+      "test_mase": 1.2605,
+      "validation_mase": 1.0957
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_week",
+      "period": "Tongxiang",
+      "test_mase": 1.1496,
+      "validation_mase": 1.1114
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_week",
+      "period": "Xiuzhou",
+      "test_mase": 1.33,
+      "validation_mase": 1.1583
+    },
+    {
+      "breakdown": "level",
+      "method": "snaive_week",
+      "period": "Nanhu",
+      "test_mase": 1.1865,
+      "validation_mase": 0.8243
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_week",
+      "period": "adjusted working day",
+      "test_mase": 1.7527,
+      "validation_mase": 1.0893
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_week",
+      "period": "holiday",
+      "test_mase": 1.4255,
+      "validation_mase": 1.1356
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_week",
+      "period": "normal weekday",
+      "test_mase": 1.2012,
+      "validation_mase": 1.0434
+    },
+    {
+      "breakdown": "day_type",
+      "method": "snaive_week",
+      "period": "weekend",
+      "test_mase": 1.2309,
+      "validation_mase": 1.0375
+    },
+    {
+      "breakdown": "level",
+      "method": "mean_4w",
+      "period": "network",
+      "test_mase": 1.0097,
+      "validation_mase": 0.9159
+    },
+    {
+      "breakdown": "level",
+      "method": "mean_4w",
+      "period": "Tongxiang",
+      "test_mase": 0.8932,
+      "validation_mase": 0.9261
+    },
+    {
+      "breakdown": "level",
+      "method": "mean_4w",
+      "period": "Xiuzhou",
+      "test_mase": 1.0908,
+      "validation_mase": 0.9398
+    },
+    {
+      "breakdown": "level",
+      "method": "mean_4w",
+      "period": "Nanhu",
+      "test_mase": 1.1103,
+      "validation_mase": 0.6947
+    },
+    {
+      "breakdown": "day_type",
+      "method": "mean_4w",
+      "period": "adjusted working day",
+      "test_mase": 1.0907,
+      "validation_mase": 0.8906
+    },
+    {
+      "breakdown": "day_type",
+      "method": "mean_4w",
+      "period": "holiday",
+      "test_mase": 1.1845,
+      "validation_mase": 0.9848
+    },
+    {
+      "breakdown": "day_type",
+      "method": "mean_4w",
+      "period": "normal weekday",
+      "test_mase": 1.006,
+      "validation_mase": 0.8648
+    },
+    {
+      "breakdown": "day_type",
+      "method": "mean_4w",
+      "period": "weekend",
+      "test_mase": 1.0279,
+      "validation_mase": 0.8438
+    },
+    {
+      "breakdown": "level",
+      "method": "sarimax_cal",
+      "period": "network",
+      "test_mase": 0.8568,
+      "validation_mase": 0.7759
+    },
+    {
+      "breakdown": "level",
+      "method": "sarimax_cal",
+      "period": "Tongxiang",
+      "test_mase": 0.8026,
+      "validation_mase": 0.7826
+    },
+    {
+      "breakdown": "level",
+      "method": "sarimax_cal",
+      "period": "Xiuzhou",
+      "test_mase": 0.9514,
+      "validation_mase": 0.8365
+    },
+    {
+      "breakdown": "level",
+      "method": "sarimax_cal",
+      "period": "Nanhu",
+      "test_mase": 0.8399,
+      "validation_mase": 0.6193
+    },
+    {
+      "breakdown": "day_type",
+      "method": "sarimax_cal",
+      "period": "adjusted working day",
+      "test_mase": 0.7714,
+      "validation_mase": 0.7535
+    },
+    {
+      "breakdown": "day_type",
+      "method": "sarimax_cal",
+      "period": "holiday",
+      "test_mase": 1.0548,
+      "validation_mase": 0.8597
+    },
+    {
+      "breakdown": "day_type",
+      "method": "sarimax_cal",
+      "period": "normal weekday",
+      "test_mase": 0.8499,
+      "validation_mase": 0.7441
+    },
+    {
+      "breakdown": "day_type",
+      "method": "sarimax_cal",
+      "period": "weekend",
+      "test_mase": 0.8422,
+      "validation_mase": 0.7493
+    },
+    {
+      "breakdown": "level",
+      "method": "ridge",
+      "period": "network",
+      "test_mase": 0.8515,
+      "validation_mase": 0.786
+    },
+    {
+      "breakdown": "level",
+      "method": "ridge",
+      "period": "Tongxiang",
+      "test_mase": 0.8129,
+      "validation_mase": 0.7898
+    },
+    {
+      "breakdown": "level",
+      "method": "ridge",
+      "period": "Xiuzhou",
+      "test_mase": 0.9478,
+      "validation_mase": 0.8437
+    },
+    {
+      "breakdown": "level",
+      "method": "ridge",
+      "period": "Nanhu",
+      "test_mase": 0.8446,
+      "validation_mase": 0.6161
+    },
+    {
+      "breakdown": "day_type",
+      "method": "ridge",
+      "period": "adjusted working day",
+      "test_mase": 0.86,
+      "validation_mase": 0.7684
+    },
+    {
+      "breakdown": "day_type",
+      "method": "ridge",
+      "period": "holiday",
+      "test_mase": 1.0415,
+      "validation_mase": 0.8819
+    },
+    {
+      "breakdown": "day_type",
+      "method": "ridge",
+      "period": "normal weekday",
+      "test_mase": 0.8485,
+      "validation_mase": 0.7514
+    },
+    {
+      "breakdown": "day_type",
+      "method": "ridge",
+      "period": "weekend",
+      "test_mase": 0.8521,
+      "validation_mase": 0.747
+    },
+    {
+      "breakdown": "level",
+      "method": "gru",
+      "period": "network",
+      "test_mase": 0.8932,
+      "validation_mase": 0.793
+    },
+    {
+      "breakdown": "level",
+      "method": "gru",
+      "period": "Tongxiang",
+      "test_mase": 0.8157,
+      "validation_mase": 0.7942
+    },
+    {
+      "breakdown": "level",
+      "method": "gru",
+      "period": "Xiuzhou",
+      "test_mase": 0.9639,
+      "validation_mase": 0.8473
+    },
+    {
+      "breakdown": "level",
+      "method": "gru",
+      "period": "Nanhu",
+      "test_mase": 0.8353,
+      "validation_mase": 0.6243
+    },
+    {
+      "breakdown": "day_type",
+      "method": "gru",
+      "period": "adjusted working day",
+      "test_mase": 0.8967,
+      "validation_mase": 0.7474
+    },
+    {
+      "breakdown": "day_type",
+      "method": "gru",
+      "period": "holiday",
+      "test_mase": 1.0719,
+      "validation_mase": 0.8701
+    },
+    {
+      "breakdown": "day_type",
+      "method": "gru",
+      "period": "normal weekday",
+      "test_mase": 0.8588,
+      "validation_mase": 0.7571
+    },
+    {
+      "breakdown": "day_type",
+      "method": "gru",
+      "period": "weekend",
+      "test_mase": 0.8652,
+      "validation_mase": 0.761
+    }
+  ],
+  "train_samples_per_fold": {
+    "1": 732,
+    "2": 1100,
+    "3": 1460,
+    "4": 1824
+  },
+  "variant": {
+    "beats_mean_4w_cells": 12,
+    "cells_beating_candidate": 0,
+    "gap": 0.0563,
+    "method": "gru_seq_only",
+    "params": 4680,
+    "primary_mase": 0.821
+  },
+  "zeroed_forecasts": {
+    "gru": 68,
+    "lstm": 24
+  }
+}

@@ -1,7 +1,7 @@
 # Project 2 — Day-Ahead Forecasting of EV Charging Demand
 
 Forecast the number of charging sessions starting in each of the next 24 hours, for the whole network and for each
-of the three districts. The latest statement is [TP2-MINDD2026_27-Task1+2+3.pdf](TP2-MINDD2026_27-Task1+2+3.pdf), and
+of the three districts. The latest statement is [TP2-MINDD2026_27-Task1+2+3+4.pdf](TP2-MINDD2026_27-Task1+2+3+4.pdf), and
 the latest version of the statement is the source of requirements.
 
 ## Layout
@@ -11,8 +11,9 @@ the latest version of the statement is the source of requirements.
 | `Task1.ipynb` | Task 1: checked read, test drop, audit, hourly series, exploration, forecasting formulation, evaluation protocol and baseline scores |
 | `Task2.ipynb` | Task 2: statistical models (ETS, SARIMA, SARIMAX with calendar inputs and with temperature, MSTL + ARIMA) scored under the Task 1 protocol |
 | `Task3.ipynb` | Task 3: machine learning models (Ridge, k-NN, decision tree, random forest, gradient boosting) on features known at midnight, compared with Task 2 and the baselines |
+| `Task4.ipynb` | Task 4: LSTM and GRU networks, the comparison of all paradigms against the baselines, the recommendation and the single scoring of the test quarter |
 | `prepared/` | Small files the notebooks save for one another. Never edited by hand |
-| `docs/` | Plan, memory, the LaTeX report (`docs/report/`) and the built reports `docs/TASK1_REPORT.pdf`, `docs/TASK2_REPORT.pdf` and `docs/TASK3_REPORT.pdf` |
+| `docs/` | Plan, memory, the LaTeX report (`docs/report/`) and the built reports `docs/TASK1_REPORT.pdf`, `docs/TASK2_REPORT.pdf`, `docs/TASK3_REPORT.pdf` and `docs/TASK4_REPORT.pdf` |
 | `requirements.txt` | Pinned dependencies for this project (Python 3.12) |
 | `Charging_Data.csv` | Dataset from Moodle, placed here and never committed |
 
@@ -25,12 +26,19 @@ cd project2
 ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 Task2.ipynb
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 Task3.ipynb
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 Task4.ipynb
 ```
+
+`requirements.txt` installs the CPU build of PyTorch 2.15.0 from the PyTorch package index, which it names with
+`--extra-index-url`; no GPU is needed.
 
 Run the notebooks in task order: later tasks read the files Task 1 saves. Task 1 needs less than ten seconds of
 computation; Task 2 needs about 25 minutes with 16 parallel workers, almost all of it in the 80 model fits of Section 6;
-Task 3 needs about one minute and reads the committed Task 2 score files, not its forecasts. Two runs give
-byte-identical files, except `task1_run_info.json`, `task2_run_info.json` and `task3_run_info.json`.
+Task 3 needs about one minute and reads the committed Task 2 score files, not its forecasts; Task 4 needs 25 to
+27 minutes with 16 parallel workers, most of it in the network runs and the test retrains. Two runs give
+byte-identical files, except the `run_info.json` file of each task and, for Task 4, the time columns of
+`task4_profiles.csv` and the figure drawn from them (`figures_task4/11_1_accuracy_cost.png`).
 
 ## Files saved by Task 1
 
@@ -100,6 +108,41 @@ files unchanged, checks their SHA-256 at the start and the end of the run, and d
 | `task3_run_info.json` | Run date, section times, fit and forecast times, core count and package versions |
 | `task3_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed |
 | `figures_task3/` | Notebook figures, partly copied into `docs/report/figures/` |
+
+## Task 4 notebook and files
+
+`Task4.ipynb` has 15 sections: setup; inputs from Tasks 1 to 3 and the scoring check; samples and inputs (with the
+leakage checks); network design; settings on fold 1's inner split; training and forecasting in the four folds; LSTM
+against GRU; the sequence-only variant; cross-paradigm comparison; consistency across periods and levels; complexity,
+cost and interpretability; recommendation and freeze record; test evaluation; saved files and integrity checks;
+synthesis and decision log. It reads the Task 1 to Task 3 files unchanged and checks their SHA-256 at the start and
+the end of the run. `Charging_Data.csv` is read once, in Section 13, after the freeze record is written. The first
+complete run, on 2026-12-03, is the test evaluation of record; later runs reproduce it.
+
+| File | Purpose |
+| --- | --- |
+| `task4_input_catalogue.csv` | Every input block of the networks with the hours it reads and its latest input |
+| `task4_grid.csv` | Every grid point on the inner split of fold 1, per seed and mean, with the chosen setting per architecture |
+| `task4_training.csv` | Sample counts, stop epoch, losses and size of every network run |
+| `task4_curves.csv` | Training and early-stopping loss per epoch of every fold run |
+| `task4_scores.csv` | MAE, RMSE and MASE of GRU and LSTM (mean over seeds) by level, fold and horizon, in the Task 1 layout |
+| `task4_scores_seed.csv` | The same errors for each of the five seeds |
+| `task4_scores_by_period.csv` | The same errors by month and by day type |
+| `task4_variant.csv` | The sequence-only GRU against the full GRU |
+| `task4_comparison.csv` | One row per method of Tasks 1 to 4: paradigm, primary MASE, per fold, per level, cells beating mean_4w and sarimax_cal |
+| `task4_consistency.csv` | Each candidate against mean_4w and the previous step, by fold, level, horizon, month and day type |
+| `task4_profiles.csv` | Fitted parameters, inputs, training and forecast seconds and interpretability of every method |
+| `task4_freeze.json` | Candidates, recommendation and test protocol with their SHA-256, written before the test is read |
+| `task4_test_hourly_series.csv` | Sessions per hour for the four levels, 2021-10-01 to 2021-12-31 |
+| `task4_test_scores.csv` | Test MAE, RMSE and MASE of the six retrained methods by level and horizon |
+| `task4_test_scores_by_period.csv` | The same test errors by level, day type and the National Day week |
+| `task4_results.json` | The numbers quoted in the notebook and the report |
+| `task4_decision_log.csv` | Decisions D40 to D53 with their evidence |
+| `task4_learned_operations_ledger.csv` | Scales, scalers, network fits and grid choices with their windows |
+| `task4_input_checksums.json` | SHA-256 of every Task 1 to Task 3 file read, at the start and the end of the run |
+| `task4_run_info.json` | Run date, section times, run times, core count and package versions |
+| `task4_forecasts.csv.gz`, `task4_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
+| `figures_task4/` | Notebook figures, partly copied into `docs/report/figures/` with a `t4_` prefix |
 
 ## Dataset
 

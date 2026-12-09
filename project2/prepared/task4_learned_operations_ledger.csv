@@ -1,0 +1,280 @@
+operation,fitted_on,level,fold,value
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,network,inner,6.830709
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Tongxiang,inner,4.046588
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Xiuzhou,inner,3.625656
+"MASE scale, inner split: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2020-08-05,Nanhu,inner,3.043635
+"early stopping, inner split, gru","2020-04-01 to 2020-06-10 (fit), 2020-06-11 to 2020-08-05 (monitored)",all,inner,5.67
+"grid choice, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""base"": ""ewm_7d"", ""lookback"": 336, ""units"": 16}"
+"early stopping, inner split, lstm","2020-04-01 to 2020-06-10 (fit), 2020-06-11 to 2020-08-05 (monitored)",all,inner,7.0
+"grid choice, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (scored)",all,inner,"{""base"": ""ewm_7d"", ""lookback"": 168, ""units"": 16}"
+"input scalers, gru",2020-04-01 to 2020-09-30,all,1 seed 0,177
+"target scaler, gru",2020-04-01 to 2020-09-30,all,1 seed 0,"mean 0.047700, sd 0.449529"
+"early stopping epoch, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 0,13
+fit gru,2020-04-01 to 2020-09-30,all,1 seed 0,732
+"input scalers, gru",2020-04-01 to 2020-09-30,all,1 seed 1,177
+"target scaler, gru",2020-04-01 to 2020-09-30,all,1 seed 1,"mean 0.047700, sd 0.449529"
+"early stopping epoch, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 1,10
+fit gru,2020-04-01 to 2020-09-30,all,1 seed 1,732
+"input scalers, gru",2020-04-01 to 2020-09-30,all,1 seed 2,177
+"target scaler, gru",2020-04-01 to 2020-09-30,all,1 seed 2,"mean 0.047700, sd 0.449529"
+"early stopping epoch, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 2,12
+fit gru,2020-04-01 to 2020-09-30,all,1 seed 2,732
+"input scalers, gru",2020-04-01 to 2020-09-30,all,1 seed 3,177
+"target scaler, gru",2020-04-01 to 2020-09-30,all,1 seed 3,"mean 0.047700, sd 0.449529"
+"early stopping epoch, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 3,11
+fit gru,2020-04-01 to 2020-09-30,all,1 seed 3,732
+"input scalers, gru",2020-04-01 to 2020-09-30,all,1 seed 4,177
+"target scaler, gru",2020-04-01 to 2020-09-30,all,1 seed 4,"mean 0.047700, sd 0.449529"
+"early stopping epoch, gru","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 4,9
+fit gru,2020-04-01 to 2020-09-30,all,1 seed 4,732
+"input scalers, gru",2020-04-01 to 2020-12-31,all,2 seed 0,177
+"target scaler, gru",2020-04-01 to 2020-12-31,all,2 seed 0,"mean 0.032064, sd 0.448427"
+"early stopping epoch, gru","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 0,7
+fit gru,2020-04-01 to 2020-12-31,all,2 seed 0,1100
+"input scalers, gru",2020-04-01 to 2020-12-31,all,2 seed 1,177
+"target scaler, gru",2020-04-01 to 2020-12-31,all,2 seed 1,"mean 0.032064, sd 0.448427"
+"early stopping epoch, gru","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 1,8
+fit gru,2020-04-01 to 2020-12-31,all,2 seed 1,1100
+"input scalers, gru",2020-04-01 to 2020-12-31,all,2 seed 2,177
+"target scaler, gru",2020-04-01 to 2020-12-31,all,2 seed 2,"mean 0.032064, sd 0.448427"
+"early stopping epoch, gru","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 2,8
+fit gru,2020-04-01 to 2020-12-31,all,2 seed 2,1100
+"input scalers, gru",2020-04-01 to 2020-12-31,all,2 seed 3,177
+"target scaler, gru",2020-04-01 to 2020-12-31,all,2 seed 3,"mean 0.032064, sd 0.448427"
+"early stopping epoch, gru","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 3,6
+fit gru,2020-04-01 to 2020-12-31,all,2 seed 3,1100
+"input scalers, gru",2020-04-01 to 2020-12-31,all,2 seed 4,177
+"target scaler, gru",2020-04-01 to 2020-12-31,all,2 seed 4,"mean 0.032064, sd 0.448427"
+"early stopping epoch, gru","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 4,7
+fit gru,2020-04-01 to 2020-12-31,all,2 seed 4,1100
+"input scalers, gru",2020-04-01 to 2021-03-31,all,3 seed 0,177
+"target scaler, gru",2020-04-01 to 2021-03-31,all,3 seed 0,"mean 0.014741, sd 0.456707"
+"early stopping epoch, gru","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 0,7
+fit gru,2020-04-01 to 2021-03-31,all,3 seed 0,1460
+"input scalers, gru",2020-04-01 to 2021-03-31,all,3 seed 1,177
+"target scaler, gru",2020-04-01 to 2021-03-31,all,3 seed 1,"mean 0.014741, sd 0.456707"
+"early stopping epoch, gru","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 1,5
+fit gru,2020-04-01 to 2021-03-31,all,3 seed 1,1460
+"input scalers, gru",2020-04-01 to 2021-03-31,all,3 seed 2,177
+"target scaler, gru",2020-04-01 to 2021-03-31,all,3 seed 2,"mean 0.014741, sd 0.456707"
+"early stopping epoch, gru","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 2,6
+fit gru,2020-04-01 to 2021-03-31,all,3 seed 2,1460
+"input scalers, gru",2020-04-01 to 2021-03-31,all,3 seed 3,177
+"target scaler, gru",2020-04-01 to 2021-03-31,all,3 seed 3,"mean 0.014741, sd 0.456707"
+"early stopping epoch, gru","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 3,3
+fit gru,2020-04-01 to 2021-03-31,all,3 seed 3,1460
+"input scalers, gru",2020-04-01 to 2021-03-31,all,3 seed 4,177
+"target scaler, gru",2020-04-01 to 2021-03-31,all,3 seed 4,"mean 0.014741, sd 0.456707"
+"early stopping epoch, gru","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 4,10
+fit gru,2020-04-01 to 2021-03-31,all,3 seed 4,1460
+"input scalers, gru",2020-04-01 to 2021-06-30,all,4 seed 0,177
+"target scaler, gru",2020-04-01 to 2021-06-30,all,4 seed 0,"mean 0.018367, sd 0.454088"
+"early stopping epoch, gru","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 0,10
+fit gru,2020-04-01 to 2021-06-30,all,4 seed 0,1824
+"input scalers, gru",2020-04-01 to 2021-06-30,all,4 seed 1,177
+"target scaler, gru",2020-04-01 to 2021-06-30,all,4 seed 1,"mean 0.018367, sd 0.454088"
+"early stopping epoch, gru","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 1,7
+fit gru,2020-04-01 to 2021-06-30,all,4 seed 1,1824
+"input scalers, gru",2020-04-01 to 2021-06-30,all,4 seed 2,177
+"target scaler, gru",2020-04-01 to 2021-06-30,all,4 seed 2,"mean 0.018367, sd 0.454088"
+"early stopping epoch, gru","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 2,9
+fit gru,2020-04-01 to 2021-06-30,all,4 seed 2,1824
+"input scalers, gru",2020-04-01 to 2021-06-30,all,4 seed 3,177
+"target scaler, gru",2020-04-01 to 2021-06-30,all,4 seed 3,"mean 0.018367, sd 0.454088"
+"early stopping epoch, gru","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 3,9
+fit gru,2020-04-01 to 2021-06-30,all,4 seed 3,1824
+"input scalers, gru",2020-04-01 to 2021-06-30,all,4 seed 4,177
+"target scaler, gru",2020-04-01 to 2021-06-30,all,4 seed 4,"mean 0.018367, sd 0.454088"
+"early stopping epoch, gru","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 4,10
+fit gru,2020-04-01 to 2021-06-30,all,4 seed 4,1824
+"input scalers, lstm",2020-04-01 to 2020-09-30,all,1 seed 0,177
+"target scaler, lstm",2020-04-01 to 2020-09-30,all,1 seed 0,"mean 0.047700, sd 0.449529"
+"early stopping epoch, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 0,13
+fit lstm,2020-04-01 to 2020-09-30,all,1 seed 0,732
+"input scalers, lstm",2020-04-01 to 2020-09-30,all,1 seed 1,177
+"target scaler, lstm",2020-04-01 to 2020-09-30,all,1 seed 1,"mean 0.047700, sd 0.449529"
+"early stopping epoch, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 1,10
+fit lstm,2020-04-01 to 2020-09-30,all,1 seed 1,732
+"input scalers, lstm",2020-04-01 to 2020-09-30,all,1 seed 2,177
+"target scaler, lstm",2020-04-01 to 2020-09-30,all,1 seed 2,"mean 0.047700, sd 0.449529"
+"early stopping epoch, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 2,13
+fit lstm,2020-04-01 to 2020-09-30,all,1 seed 2,732
+"input scalers, lstm",2020-04-01 to 2020-09-30,all,1 seed 3,177
+"target scaler, lstm",2020-04-01 to 2020-09-30,all,1 seed 3,"mean 0.047700, sd 0.449529"
+"early stopping epoch, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 3,11
+fit lstm,2020-04-01 to 2020-09-30,all,1 seed 3,732
+"input scalers, lstm",2020-04-01 to 2020-09-30,all,1 seed 4,177
+"target scaler, lstm",2020-04-01 to 2020-09-30,all,1 seed 4,"mean 0.047700, sd 0.449529"
+"early stopping epoch, lstm","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 4,9
+fit lstm,2020-04-01 to 2020-09-30,all,1 seed 4,732
+"input scalers, lstm",2020-04-01 to 2020-12-31,all,2 seed 0,177
+"target scaler, lstm",2020-04-01 to 2020-12-31,all,2 seed 0,"mean 0.032064, sd 0.448427"
+"early stopping epoch, lstm","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 0,6
+fit lstm,2020-04-01 to 2020-12-31,all,2 seed 0,1100
+"input scalers, lstm",2020-04-01 to 2020-12-31,all,2 seed 1,177
+"target scaler, lstm",2020-04-01 to 2020-12-31,all,2 seed 1,"mean 0.032064, sd 0.448427"
+"early stopping epoch, lstm","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 1,8
+fit lstm,2020-04-01 to 2020-12-31,all,2 seed 1,1100
+"input scalers, lstm",2020-04-01 to 2020-12-31,all,2 seed 2,177
+"target scaler, lstm",2020-04-01 to 2020-12-31,all,2 seed 2,"mean 0.032064, sd 0.448427"
+"early stopping epoch, lstm","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 2,6
+fit lstm,2020-04-01 to 2020-12-31,all,2 seed 2,1100
+"input scalers, lstm",2020-04-01 to 2020-12-31,all,2 seed 3,177
+"target scaler, lstm",2020-04-01 to 2020-12-31,all,2 seed 3,"mean 0.032064, sd 0.448427"
+"early stopping epoch, lstm","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 3,8
+fit lstm,2020-04-01 to 2020-12-31,all,2 seed 3,1100
+"input scalers, lstm",2020-04-01 to 2020-12-31,all,2 seed 4,177
+"target scaler, lstm",2020-04-01 to 2020-12-31,all,2 seed 4,"mean 0.032064, sd 0.448427"
+"early stopping epoch, lstm","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 4,8
+fit lstm,2020-04-01 to 2020-12-31,all,2 seed 4,1100
+"input scalers, lstm",2020-04-01 to 2021-03-31,all,3 seed 0,177
+"target scaler, lstm",2020-04-01 to 2021-03-31,all,3 seed 0,"mean 0.014741, sd 0.456707"
+"early stopping epoch, lstm","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 0,7
+fit lstm,2020-04-01 to 2021-03-31,all,3 seed 0,1460
+"input scalers, lstm",2020-04-01 to 2021-03-31,all,3 seed 1,177
+"target scaler, lstm",2020-04-01 to 2021-03-31,all,3 seed 1,"mean 0.014741, sd 0.456707"
+"early stopping epoch, lstm","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 1,4
+fit lstm,2020-04-01 to 2021-03-31,all,3 seed 1,1460
+"input scalers, lstm",2020-04-01 to 2021-03-31,all,3 seed 2,177
+"target scaler, lstm",2020-04-01 to 2021-03-31,all,3 seed 2,"mean 0.014741, sd 0.456707"
+"early stopping epoch, lstm","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 2,6
+fit lstm,2020-04-01 to 2021-03-31,all,3 seed 2,1460
+"input scalers, lstm",2020-04-01 to 2021-03-31,all,3 seed 3,177
+"target scaler, lstm",2020-04-01 to 2021-03-31,all,3 seed 3,"mean 0.014741, sd 0.456707"
+"early stopping epoch, lstm","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 3,8
+fit lstm,2020-04-01 to 2021-03-31,all,3 seed 3,1460
+"input scalers, lstm",2020-04-01 to 2021-03-31,all,3 seed 4,177
+"target scaler, lstm",2020-04-01 to 2021-03-31,all,3 seed 4,"mean 0.014741, sd 0.456707"
+"early stopping epoch, lstm","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 4,6
+fit lstm,2020-04-01 to 2021-03-31,all,3 seed 4,1460
+"input scalers, lstm",2020-04-01 to 2021-06-30,all,4 seed 0,177
+"target scaler, lstm",2020-04-01 to 2021-06-30,all,4 seed 0,"mean 0.018367, sd 0.454088"
+"early stopping epoch, lstm","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 0,5
+fit lstm,2020-04-01 to 2021-06-30,all,4 seed 0,1824
+"input scalers, lstm",2020-04-01 to 2021-06-30,all,4 seed 1,177
+"target scaler, lstm",2020-04-01 to 2021-06-30,all,4 seed 1,"mean 0.018367, sd 0.454088"
+"early stopping epoch, lstm","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 1,7
+fit lstm,2020-04-01 to 2021-06-30,all,4 seed 1,1824
+"input scalers, lstm",2020-04-01 to 2021-06-30,all,4 seed 2,177
+"target scaler, lstm",2020-04-01 to 2021-06-30,all,4 seed 2,"mean 0.018367, sd 0.454088"
+"early stopping epoch, lstm","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 2,6
+fit lstm,2020-04-01 to 2021-06-30,all,4 seed 2,1824
+"input scalers, lstm",2020-04-01 to 2021-06-30,all,4 seed 3,177
+"target scaler, lstm",2020-04-01 to 2021-06-30,all,4 seed 3,"mean 0.018367, sd 0.454088"
+"early stopping epoch, lstm","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 3,5
+fit lstm,2020-04-01 to 2021-06-30,all,4 seed 3,1824
+"input scalers, lstm",2020-04-01 to 2021-06-30,all,4 seed 4,177
+"target scaler, lstm",2020-04-01 to 2021-06-30,all,4 seed 4,"mean 0.018367, sd 0.454088"
+"early stopping epoch, lstm","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 4,7
+fit lstm,2020-04-01 to 2021-06-30,all,4 seed 4,1824
+"input scalers, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 0,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 0,"mean 2.172710, sd 0.993558"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 0,36
+fit gru_seq_only,2020-04-01 to 2020-09-30,all,1 seed 0,732
+"input scalers, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 1,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 1,"mean 2.172710, sd 0.993558"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 1,26
+fit gru_seq_only,2020-04-01 to 2020-09-30,all,1 seed 1,732
+"input scalers, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 2,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 2,"mean 2.172710, sd 0.993558"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 2,71
+fit gru_seq_only,2020-04-01 to 2020-09-30,all,1 seed 2,732
+"input scalers, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 3,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 3,"mean 2.172710, sd 0.993558"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 3,57
+fit gru_seq_only,2020-04-01 to 2020-09-30,all,1 seed 3,732
+"input scalers, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 4,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-09-30,all,1 seed 4,"mean 2.172710, sd 0.993558"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-08-05 (fit), 2020-08-06 to 2020-09-30 (monitored)",all,1 seed 4,28
+fit gru_seq_only,2020-04-01 to 2020-09-30,all,1 seed 4,732
+"input scalers, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 0,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 0,"mean 2.192336, sd 1.005383"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 0,22
+fit gru_seq_only,2020-04-01 to 2020-12-31,all,2 seed 0,1100
+"input scalers, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 1,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 1,"mean 2.192336, sd 1.005383"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 1,42
+fit gru_seq_only,2020-04-01 to 2020-12-31,all,2 seed 1,1100
+"input scalers, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 2,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 2,"mean 2.192336, sd 1.005383"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 2,95
+fit gru_seq_only,2020-04-01 to 2020-12-31,all,2 seed 2,1100
+"input scalers, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 3,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 3,"mean 2.192336, sd 1.005383"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 3,78
+fit gru_seq_only,2020-04-01 to 2020-12-31,all,2 seed 3,1100
+"input scalers, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 4,5
+"target scaler, gru_seq_only",2020-04-01 to 2020-12-31,all,2 seed 4,"mean 2.192336, sd 1.005383"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2020-11-05 (fit), 2020-11-06 to 2020-12-31 (monitored)",all,2 seed 4,34
+fit gru_seq_only,2020-04-01 to 2020-12-31,all,2 seed 4,1100
+"input scalers, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 0,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 0,"mean 2.117968, sd 1.021241"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 0,67
+fit gru_seq_only,2020-04-01 to 2021-03-31,all,3 seed 0,1460
+"input scalers, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 1,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 1,"mean 2.117968, sd 1.021241"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 1,71
+fit gru_seq_only,2020-04-01 to 2021-03-31,all,3 seed 1,1460
+"input scalers, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 2,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 2,"mean 2.117968, sd 1.021241"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 2,31
+fit gru_seq_only,2020-04-01 to 2021-03-31,all,3 seed 2,1460
+"input scalers, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 3,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 3,"mean 2.117968, sd 1.021241"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 3,123
+fit gru_seq_only,2020-04-01 to 2021-03-31,all,3 seed 3,1460
+"input scalers, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 4,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-03-31,all,3 seed 4,"mean 2.117968, sd 1.021241"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-02-03 (fit), 2021-02-04 to 2021-03-31 (monitored)",all,3 seed 4,87
+fit gru_seq_only,2020-04-01 to 2021-03-31,all,3 seed 4,1460
+"input scalers, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 0,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 0,"mean 2.126232, sd 1.032809"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 0,34
+fit gru_seq_only,2020-04-01 to 2021-06-30,all,4 seed 0,1824
+"input scalers, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 1,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 1,"mean 2.126232, sd 1.032809"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 1,22
+fit gru_seq_only,2020-04-01 to 2021-06-30,all,4 seed 1,1824
+"input scalers, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 2,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 2,"mean 2.126232, sd 1.032809"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 2,101
+fit gru_seq_only,2020-04-01 to 2021-06-30,all,4 seed 2,1824
+"input scalers, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 3,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 3,"mean 2.126232, sd 1.032809"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 3,56
+fit gru_seq_only,2020-04-01 to 2021-06-30,all,4 seed 3,1824
+"input scalers, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 4,5
+"target scaler, gru_seq_only",2020-04-01 to 2021-06-30,all,4 seed 4,"mean 2.126232, sd 1.032809"
+"early stopping epoch, gru_seq_only","2020-04-01 to 2021-05-05 (fit), 2021-05-06 to 2021-06-30 (monitored)",all,4 seed 4,79
+fit gru_seq_only,2020-04-01 to 2021-06-30,all,4 seed 4,1824
+"MASE scale, test: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2021-09-30,network,test,7.122567
+"MASE scale, test: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2021-09-30,Tongxiang,test,4.477646
+"MASE scale, test: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2021-09-30,Xiuzhou,test,4.189705
+"MASE scale, test: in-sample seasonal naive MAE, m = 24",2020-04-01 to 2021-09-30,Nanhu,test,2.528361
+"StandardScaler, ridge",2020-04-01 to 2021-09-30,all,test,11
+"OneHotEncoder, ridge",2020-04-01 to 2021-09-30,all,test,196
+fit ridge,2020-04-01 to 2021-09-30,all,test,52608
+coefficients of sarimax_cal,2020-04-01 to 2021-09-30,network,test,"{""dow_1"": -0.024589, ""dow_2"": -0.018223, ""dow_3"": 0.020461, ""dow_4"": 0.040626, ""dow_5"": 0.060253, ""dow_6"": 0.028022, ""is_holiday"": 0.078657, ""is_adjusted_workday"": -0.058672, ""ar.L1"": 1.086946, ""ar.L2"": -0.095011, ""ma.L1"": -0.949731, ""ma.S.L24"": -0.939757, ""sigma2"": 0.108044}"
+coefficients of sarimax_cal,2020-04-01 to 2021-09-30,Tongxiang,test,"{""dow_1"": -0.005728, ""dow_2"": -0.010282, ""dow_3"": 0.022653, ""dow_4"": 0.041131, ""dow_5"": 0.067256, ""dow_6"": 0.033855, ""is_holiday"": 0.049306, ""is_adjusted_workday"": -0.093215, ""ar.L1"": 1.064738, ""ar.L2"": -0.068743, ""ma.L1"": -0.963359, ""ma.S.L24"": -0.95424, ""sigma2"": 0.149018}"
+coefficients of sarimax_cal,2020-04-01 to 2021-09-30,Xiuzhou,test,"{""dow_1"": -0.023423, ""dow_2"": 0.014714, ""dow_3"": 0.015787, ""dow_4"": 0.057044, ""dow_5"": 0.058148, ""dow_6"": 0.014303, ""is_holiday"": 0.142795, ""is_adjusted_workday"": -0.030427, ""ar.L1"": 1.108263, ""ar.L2"": -0.111427, ""ma.L1"": -0.980139, ""ma.S.L24"": -0.958347, ""sigma2"": 0.246247}"
+coefficients of sarimax_cal,2020-04-01 to 2021-09-30,Nanhu,test,"{""dow_1"": -0.028818, ""dow_2"": -0.049974, ""dow_3"": 0.006274, ""dow_4"": 0.019476, ""dow_5"": 0.004257, ""dow_6"": 0.018381, ""is_holiday"": 0.05535, ""is_adjusted_workday"": -0.064914, ""ar.L1"": 1.072557, ""ar.L2"": -0.07737, ""ma.L1"": -0.981387, ""ma.S.L24"": -0.933494, ""sigma2"": 0.250301}"
+"input scalers, gru",2020-04-01 to 2021-09-30,all,test seed 0,177
+"target scaler, gru",2020-04-01 to 2021-09-30,all,test seed 0,"mean 0.023554, sd 0.447264"
+"early stopping epoch, gru","2020-04-01 to 2021-08-05 (fit), 2021-08-06 to 2021-09-30 (monitored)",all,test seed 0,6
+fit gru,2020-04-01 to 2021-09-30,all,test seed 0,2192
+"input scalers, gru",2020-04-01 to 2021-09-30,all,test seed 1,177
+"target scaler, gru",2020-04-01 to 2021-09-30,all,test seed 1,"mean 0.023554, sd 0.447264"
+"early stopping epoch, gru","2020-04-01 to 2021-08-05 (fit), 2021-08-06 to 2021-09-30 (monitored)",all,test seed 1,7
+fit gru,2020-04-01 to 2021-09-30,all,test seed 1,2192
+"input scalers, gru",2020-04-01 to 2021-09-30,all,test seed 2,177
+"target scaler, gru",2020-04-01 to 2021-09-30,all,test seed 2,"mean 0.023554, sd 0.447264"
+"early stopping epoch, gru","2020-04-01 to 2021-08-05 (fit), 2021-08-06 to 2021-09-30 (monitored)",all,test seed 2,5
+fit gru,2020-04-01 to 2021-09-30,all,test seed 2,2192
+"input scalers, gru",2020-04-01 to 2021-09-30,all,test seed 3,177
+"target scaler, gru",2020-04-01 to 2021-09-30,all,test seed 3,"mean 0.023554, sd 0.447264"
+"early stopping epoch, gru","2020-04-01 to 2021-08-05 (fit), 2021-08-06 to 2021-09-30 (monitored)",all,test seed 3,4
+fit gru,2020-04-01 to 2021-09-30,all,test seed 3,2192
+"input scalers, gru",2020-04-01 to 2021-09-30,all,test seed 4,177
+"target scaler, gru",2020-04-01 to 2021-09-30,all,test seed 4,"mean 0.023554, sd 0.447264"
+"early stopping epoch, gru","2020-04-01 to 2021-08-05 (fit), 2021-08-06 to 2021-09-30 (monitored)",all,test seed 4,2
+fit gru,2020-04-01 to 2021-09-30,all,test seed 4,2192

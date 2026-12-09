@@ -5,7 +5,7 @@ Data mining projects (MEI, ISEP) on the China EV Charging Dataset (Zhang et al.,
 | Folder | Project | Status |
 | --- | --- | --- |
 | [project1/](project1/README.md) | Project 1: classification of abnormal charging sessions at session start (Tasks 1 to 5) | Complete; notebooks, `prepared/` files and report kept as delivered |
-| [project2/](project2/README.md) | Project 2: day-ahead forecasting of hourly charging demand, network and district level | Tasks 1 to 3 complete (protocol and baselines; statistical models; machine learning models; report with the three tasks) |
+| [project2/](project2/README.md) | Project 2: day-ahead forecasting of hourly charging demand, network and district level | Tasks 1 to 4 complete (protocol and baselines; statistical models; machine learning models; recurrent networks, comparison and test; report with the four tasks) |
 
 Each project folder is self-contained: its notebooks run from that folder, read the dataset placed next to them and
 write only to that folder's `prepared/`. Each has its own `requirements.txt`, `docs/` and report.
@@ -20,6 +20,9 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 python -m pip install -r project1/requirements.txt
 python -m jupyterlab
 ```
+
+`project2/requirements.txt` also installs the CPU build of PyTorch, used by Task 4, from the PyTorch package index
+named in the file; it takes about 0.8 GB once installed and needs no GPU.
 
 Datasets come from the course channel and are never committed. Place each one in its project folder:
 

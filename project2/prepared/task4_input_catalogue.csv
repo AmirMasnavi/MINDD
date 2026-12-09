@@ -1,0 +1,26 @@
+name,block,source,kind,hours_read,last_input_offset,max_input_hour_ok,in_sequence_only_variant
+seq_log_count,sequence,task4,historical,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",D-1 23:00,True,True
+seq_hour_sin,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+seq_hour_cos,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+seq_weekday_sin,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+seq_weekday_cos,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+seq_is_holiday,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+seq_is_adjusted_workday,sequence,task4,known future,"the L hours before D 00:00 (D 00:00 - L h to D-1 23:00, L = 168 or 336)",,True,True
+lag_24,static,task3 final set,historical,target - 24 h,target - 24 h,True,False
+lag_48,static,task3 final set,historical,target - 48 h,target - 48 h,True,False
+lag_168,static,task3 final set,historical,target - 168 h,target - 168 h,True,False
+same_hour_mean_7d,static,task3 final set,historical,"target - 24 h ... target - 168 h, step 24 h",target - 24 h,True,False
+same_hour_mean_4w,static,task3 final set,historical,"target - 168 h ... target - 672 h, step 168 h",target - 168 h,True,False
+same_hour_ewm_2d,static,task3 final set,historical,"target clock hour on every day up to D-1, half-life 2 days",target - 24 h,True,False
+same_hour_ewm_7d,static,task3 final set,historical,"target clock hour on every day up to D-1, half-life 7 days",target - 24 h,True,False
+prev_day_total,static,task3 final set,historical,D-1 00:00 to D-1 23:00,D-1 23:00,True,False
+prev_7day_total,static,task3 final set,historical,D-7 00:00 to D-1 23:00,D-1 23:00,True,False
+prev_day_dev,static,task3 final set,historical,D-1 total against the mean daily total of D-8 to D-2,D-1 23:00,True,False
+last_6h_dev,static,task3 final set,historical,D-1 18:00 to 23:00 against the same hours of D-8 to D-2,D-1 23:00,True,False
+prev_day_is_holiday,static,task3 final set,known future,calendar of D-1,,True,False
+lag_168_day_is_holiday,static,task3 final set,known future,calendar of D-7,,True,False
+day_d_weekday,day_d,calendar,known future,"weekday of D, one-hot (7 values)",,True,True
+day_d_is_holiday,day_d,calendar,known future,calendar of D,,True,True
+day_d_is_adjusted_workday,day_d,calendar,known future,calendar of D,,True,True
+level,level,task4,known future,"level of the sample, one-hot (4 values)",,True,True
+output_base,output_base,task3 final set,historical,"target clock hour on every day up to D-1, half-life 7 days",target - 24 h,True,False

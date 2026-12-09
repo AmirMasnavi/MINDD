@@ -42,7 +42,7 @@
   \vspace*{2.5cm}
   {\LARGE Project 2 -- Day-Ahead Forecasting of EV Charging Demand\par}
   \vspace{0.3cm}
-  {\Large Report on Tasks 1 to 3: Forecasting Framework, Statistical and Machine Learning Models\par}
+  {\Large Report on Tasks 1 to 4: Forecasting Framework, Statistical, Machine Learning and Recurrent Models\par}
   \vspace{0.6cm}
   {\large MSc in Informatics Engineering\\
   Data Mining (MINDD)\par}
@@ -93,6 +93,13 @@ means and calendar interactions, and a feature-group ablation kept 16 features i
 four-week mean, but none beats the seasonal ARIMA with calendar inputs: the best, Ridge regression, reaches a MASE of
 0.759 against 0.754 and wins 6 of the 16 combinations, mostly in the smallest district. Ridge is carried forward as the
 machine learning candidate, at a cost of a fraction of a second per fit.
+The fourth task trained \ac{LSTM} and \ac{GRU} networks that read the last one or two weeks of hours together with the
+Task 3 features and forecast the 24 hours at once. Adding their output to a smoothed same-hour level was the decisive
+setting. They reach a MASE of 0.764 and 0.765, tied within the spread over seeds, beat the four-week mean everywhere,
+but rank behind Ridge and the statistical models at about 16,000 weights each. Comparing all paradigms, the gains over
+the baseline hold in every fold, level, horizon, month and day type, while extra complexity beyond the statistical
+models brings none. The seasonal ARIMA with calendar inputs is recommended. On the held-out last quarter of 2021 it
+reaches 0.863, Ridge 0.864, the GRU 0.877 and the four-week mean 1.026.
 
 \tableofcontents
 \listoffigures
@@ -106,7 +113,9 @@ machine learning candidate, at a cost of a fraction of a second per fit.
   \acro{ARIMA}{Autoregressive Integrated Moving Average}
   \acro{ETS}{Error, Trend, Seasonal (exponential smoothing)}
   \acro{EV}{Electric Vehicle}
+  \acro{GRU}{Gated Recurrent Unit}
   \acro{KPSS}{Kwiatkowski-Phillips-Schmidt-Shin test}
+  \acro{LSTM}{Long Short-Term Memory}
   \acro{MAE}{Mean Absolute Error}
   \acro{MASE}{Mean Absolute Scaled Error}
   \acro{MSTL}{Multiple Seasonal-Trend decomposition using Loess}
@@ -139,14 +148,16 @@ have to be turned into time series. Task 1 does that and then fixes the forecast
 made, what it may use, and how it is scored. No model is trained in Task 1. The protocol is saved to a file that the
 later tasks read unchanged, and three simple baselines set the bar the models must clear. Task 2 fits statistical
 time-series models under that protocol and compares them with the baselines. Task 3 trains machine learning models on
-features known at midnight and compares them with both.
+features known at midnight and compares them with both. Task 4 trains two recurrent neural networks, compares all
+paradigms against the baselines and scores the candidates once on the test quarter.
 
 Chapter~\ref{ch:data} describes the file, the test period, the audit and the hourly series. Chapter~\ref{ch:eda}
 explores the series. Chapter~\ref{ch:formulation} defines the forecasting problem and Chapter~\ref{ch:protocol} the
 evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2,
-Chapter~\ref{ch:ml} the machine learning models of Task 3, and Chapter~\ref{ch:synthesis} brings the results together.
-Every number comes from the notebooks of the three tasks (\texttt{project2/Task1.ipynb}, \texttt{Task2.ipynb} and
-\texttt{Task3.ipynb}), and every decision is in their decision logs.
+Chapter~\ref{ch:ml} the machine learning models of Task 3, Chapter~\ref{ch:rnn} the recurrent networks, the
+comparison of the paradigms and the test of Task 4, and Chapter~\ref{ch:synthesis} brings the results together.
+Every number comes from the notebooks of the four tasks (\texttt{project2/Task1.ipynb} to \texttt{Task4.ipynb}), and
+every decision is in their decision logs.
 
 %-------------------------------------------------------------- 2
 \chapter{Data and Hourly Series}\label{ch:data}
@@ -1073,6 +1084,286 @@ the rule fixed before the run, Ridge is carried forward as the machine learning 
 best model so far.
 
 %-------------------------------------------------------------- 8
+\chapter{Recurrent Neural Networks and Comparative Analysis}\label{ch:rnn}
+
+Task 4 asks for \ac{LSTM} and \ac{GRU} forecasters designed, trained and evaluated under the protocol of Task 1, and
+then for a comparison of all paradigms against the baselines that judges whether more complex models bring meaningful
+gains, consistently across periods and levels~\cite{brief}. The protocol and the scores of Tasks 1 to 3 are used
+unchanged. Before any network is trained, the scoring function recomputes the primary scores of the three baselines,
+\col{sarimax_cal} (0.7536) and Ridge (0.7589), and every row of the Task 3 comparison table. The test quarter is read
+only at the end, after a freeze record of every choice it can judge.
+
+\section{Design of the inputs and the networks}\label{sec:rnn-design}
+
+A recurrent network reads an ordered sequence, so the one-row-per-horizon layout of Task 3 is replaced by one sample
+per issuance day and level. The target is the 24 hourly counts of day D, and the network outputs all of them at once
+from what is known at 00:00. Nothing after the issuance is read and no forecast is fed back, as in
+Section~\ref{sec:strategy}. One network per architecture serves the four levels, with the level as an input: 2,192
+samples in all, and 732 to 1,824 in the training window of a fold. Each sample has four input blocks:
+\begin{itemize}
+  \item the sequence of the 168 or 336 hours before D 00:00, each hour with $\log(1 + \text{count})$, the sine and
+  cosine of its hour and weekday, and its holiday and adjusted-working-day flags;
+  \item the 16 final features of Task 3 as static inputs, 174 values in all (seven same-hour inputs with one value per
+  target hour, six daily values);
+  \item the weekday and the two calendar flags of day D;
+  \item the level as a one-hot vector.
+\end{itemize}
+The hour of day needs no input, because output $k$ is always hour $k - 1$. The Task 3 row builder was copied
+unchanged, so the static inputs equal the Task 3 features exactly. A structural check confirms that the latest hour
+any block reads is D-1 23:00 for all 2,192 samples, and after training no input and no forecast changed when the
+series was multiplied by ten from 2021-02-01 00:00 on.
+
+\ac{LSTM}~\cite{hochreiter1997} and \ac{GRU}~\cite{cho2014} are not covered in class and were found through research.
+Both carry a state from hour to hour and use gates to decide what to keep; the \ac{GRU} has two gates instead of
+three and about a quarter fewer weights at the same width. The two networks share one topology: one recurrent layer,
+whose last output after dropout~\cite{srivastava2014} is joined with the 187 static, day-D and level values, then a
+dense layer of 64 ReLU units, dropout and 24 linear outputs. This direct mapping to every hour of the forecast is the
+multi-input multi-output form recommended for recurrent forecasting by Hewamalage et al.~\cite{hewamalage2021}. A
+setting may add the output to a base, the same-hour exponentially weighted mean with a 7-day half-life, so that the
+network learns a correction to a smoothed seasonal level, as the same authors advise. Inputs and the target
+$\log(1 + \text{count})$ minus the base are standardised on the training samples of each run~\cite{mindd03}, and
+forecasts come back as $\max(e^{x} - 1, 0)$. Training uses mean squared error, Adam~\cite{kingma2015} with learning rate
+0.001 and weight decay 0.0001, and batches of 32, in PyTorch~\cite{paszke2019}. Early
+stopping~\cite{prechelt1998} monitors the last 56 days of the training window with a patience of 25 epochs, and the
+network is then retrained from the same seed on the whole window for the stopped number of epochs. Each run uses one
+thread and a fixed seed; every fold is trained with five seeds and scored as the mean of the per-seed scores.
+
+\section{Settings on the inner split}\label{sec:rnn-settings}
+
+The settings were chosen on the inner split of fold 1 used in Task 3: training issuances from 2020-04-01 to
+2020-08-05, scored on 2020-08-06 to 2020-09-30, with early stopping on 2020-06-11 to 2020-08-05. The grid crosses the
+base (none or the same-hour mean), the lookback (168 or 336 hours) and the width (16 or 32 units), eight points per
+architecture, each run with three seeds. The grid list was shaped by a scratch trial on the validation folds before the
+notebook was written; it made the base an axis and left out a 672-hour lookback, whose runs took three to five times
+longer and scored 0.7680 (\ac{GRU}) and 0.7674 (\ac{LSTM}) against 0.7655 and 0.7658 at 168 hours. Every setting used
+afterwards was chosen on the inner split only.
+
+The base is the decisive setting: averaged over the other points it lowers the inner \ac{MASE} by 0.0170 for \ac{GRU}
+and 0.0394 for \ac{LSTM}, stops training after five to seven epochs instead of 23 to 33, and narrows the spread between
+seeds. Lookback and width matter much less. \ac{GRU} chose the base with 336 hours and 16 units (0.9295), \ac{LSTM}
+the base with 168 hours and 16 units (0.9176). On the same split Ridge had reached 0.8610, so the networks started
+about 0.06 behind it.
+
+\section{LSTM against GRU}\label{sec:rnn-arch}
+
+All 40 fold runs completed. Both networks beat the four-week mean in all 16 combinations of level and fold
+(Table~\ref{tab:rnn-arch}). \ac{LSTM} reaches 0.7640 and \ac{GRU} 0.7647, a gap of 0.0007 that is smaller than the
+spread over seeds (0.7623 to 0.7671 for \ac{LSTM}, 0.7628 to 0.7658 for \ac{GRU}). The two are equal at Nanhu
+(0.6243) and differ by at most 0.0022 in any fold.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{The two architectures with their chosen settings: primary MASE, per fold, seed spread, size and training}
+  \label{tab:rnn-arch}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & \multicolumn{5}{c}{Primary MASE} & & & \multicolumn{2}{c}{Epochs} \\
+    \cmidrule(lr){2-6}\cmidrule(lr){9-10}
+    Network & F1 & F2 & F3 & F4 & All & Seed sd & Weights & Mean & Range \\
+    \midrule
+    \ac{GRU}, 336 h, 16 units  & 0.7754 & 0.6293 & 0.7553 & 0.8988 & 0.7647 & 0.0012 & 15,816 & 8.4 & 3--13 \\
+    \ac{LSTM}, 168 h, 16 units & 0.7752 & 0.6291 & 0.7531 & 0.8985 & 0.7640 & 0.0020 & 16,216 & 7.7 & 4--13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Training differs more than accuracy. In this PyTorch CPU build a \ac{GRU} run is much slower than an \ac{LSTM} run:
+at the same setting on the inner split it took 21.9 seconds against 2.6, and the 20 fold runs add up to 3,121 seconds
+against 171, also because the \ac{GRU} reads twice as many hours. Convergence is fast and stable for both
+(Figure~\ref{fig:rnn-conv}): the early-stopping loss is lowest after 5 to 10 epochs and then rises while the training
+loss keeps falling, and the five seeds follow nearly the same curves. Across horizons both networks track
+\col{sarimax_cal} closely (Figure~\ref{fig:rnn-horizon}). The gap is widest in the afternoon and evening at network
+level and smallest at Nanhu, and at the first horizon the networks remain slightly behind (0.627 against 0.615),
+although their sequence ends with the last hour before midnight.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t4_07_2_convergence.png}
+  \caption{Fold 4: training loss (solid) and early-stopping loss (dashed) of the five seeds; vertical lines mark the
+  epoch kept}
+  \label{fig:rnn-conv}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t4_07_1_horizon.png}
+  \caption{MASE by horizon of the two networks, \texttt{sarimax\_cal} and the four-week mean, mean over the four folds}
+  \label{fig:rnn-horizon}
+\end{figure}
+
+The rule fixed in the specification keeps \ac{GRU} as the candidate unless \ac{LSTM} has a lower primary \ac{MASE}
+and a lower \ac{MASE} in at least 9 of the 16 cells. \ac{LSTM} is lower in 8, so \ac{GRU} is the recurrent network
+candidate. The gap is small enough that the seeds alone could produce it, so it is not read as evidence that the \ac{LSTM} is better.
+
+\section{The sequence-only variant}\label{sec:rnn-variant}
+
+To see what the recurrent layer learns on its own, the \ac{GRU} was retrained without the static block and without
+the base, keeping only the hourly sequence, the calendar of day D and the level. It scores 0.8210, 0.0563 worse than
+the full network and worse in all 16 cells, although it still beats the four-week mean in 12 of them. It also needs
+more epochs (22 to 123) and its seeds spread more. The recurrent layer does learn the daily pattern from two weeks of
+hours, but most of the accuracy of the full networks comes from the hand-built Task 3 summaries and the same-hour base.
+
+\section{Comparison of the paradigms}\label{sec:rnn-comparison}
+
+Table~\ref{tab:rnn-comparison} and Figure~\ref{fig:rnn-primary} place the networks among all 15 methods. The
+statistical models lead, Ridge and the random forest follow, and the two networks come seventh and eighth, just ahead
+of gradient boosting. Each paradigm's candidate beats the four-week mean in all 16 cells; against \col{sarimax_cal},
+Ridge wins 6 cells, the \ac{GRU} 2 and the \ac{LSTM} 1. The networks read the same summaries as Ridge plus one or two
+weeks of hours, yet score worse, so the hourly sequence adds little that the summaries do not already carry.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Primary MASE of the 15 methods per fold and overall, cells (of 16) below the four-week mean and below
+  \texttt{sarimax\_cal}, and network MAE (sessions per hour)}
+  \label{tab:rnn-comparison}
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrrrr}
+    \toprule
+    & & \multicolumn{5}{c}{Primary MASE} & \multicolumn{2}{c}{Cells below} & \\
+    \cmidrule(lr){3-7}\cmidrule(lr){8-9}
+    Method & Paradigm & F1 & F2 & F3 & F4 & All & mean\_4w & sarimax & MAE \\
+    \midrule
+    \col{sarimax_cal}     & statistical & 0.7679 & 0.6189 & 0.7432 & 0.8843 & \textbf{0.7536} & 16 & -- & 5.42 \\
+    \col{sarima}          & statistical & 0.7682 & 0.6134 & 0.7543 & 0.8816 & 0.7544 & 16 & 9 & 5.43 \\
+    \col{ets}             & statistical & 0.7719 & 0.6194 & 0.7520 & 0.8793 & 0.7557 & 16 & 9 & 5.47 \\
+    Ridge                 & machine learning & 0.7642 & 0.6224 & 0.7504 & 0.8986 & 0.7589 & 16 & 6 & 5.49 \\
+    Random forest         & machine learning & 0.7727 & 0.6209 & 0.7584 & 0.8915 & 0.7609 & 16 & 3 & 5.48 \\
+    \col{sarimax_weather} & statistical & 0.7976 & 0.6190 & 0.7452 & 0.8845 & 0.7616 & 16 & 4 & 5.50 \\
+    \ac{LSTM}             & recurrent network & 0.7752 & 0.6291 & 0.7531 & 0.8985 & 0.7640 & 16 & 1 & 5.54 \\
+    \ac{GRU}              & recurrent network & 0.7754 & 0.6293 & 0.7553 & 0.8988 & 0.7647 & 16 & 2 & 5.54 \\
+    Gradient boosting     & machine learning & 0.7712 & 0.6336 & 0.7566 & 0.8999 & 0.7653 & 16 & 3 & 5.55 \\
+    Decision tree         & machine learning & 0.8008 & 0.6403 & 0.7803 & 0.9116 & 0.7832 & 16 & 0 & 5.72 \\
+    k-NN                  & machine learning & 0.7844 & 0.6448 & 0.7768 & 0.9462 & 0.7880 & 15 & 0 & 5.65 \\
+    Four-week mean        & baseline & 0.8539 & 0.7816 & 0.8287 & 1.0122 & 0.8691 & -- & 0 & 6.40 \\
+    \ac{MSTL} + \ac{ARIMA} & statistical & 0.8962 & 0.7426 & 0.8930 & 1.1067 & 0.9097 & 2 & 0 & 6.45 \\
+    Daily seasonal naive  & baseline & 1.0065 & 0.8274 & 0.9986 & 1.1670 & 0.9999 & 2 & 0 & 7.14 \\
+    Weekly seasonal naive & baseline & 1.0664 & 0.8598 & 1.0477 & 1.2158 & 1.0474 & 0 & 0 & 7.65 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{t4_09_1_primary.png}
+  \caption{Primary MASE of the 15 methods coloured by paradigm, with the four per-fold values}
+  \label{fig:rnn-primary}
+\end{figure}
+
+\section{Consistency across periods and levels}\label{sec:rnn-consistency}
+
+Each paradigm's candidate was compared with the four-week mean and with the previous step of the complexity order,
+by fold, level, horizon, month and day type. Against the four-week mean the gains hold everywhere: Ridge,
+\col{sarimax_cal} and the \ac{GRU} are each lower in all 4 folds, 4 levels, 24 horizons, 12 months and 4 day types.
+Between the stronger methods the counts are closer. \col{sarimax_cal} beats Ridge in 3 of 4 folds, 3 of 4 levels, 20
+of 24 horizons, 8 of 12 months and 3 of 4 day types; it loses the first fold, Nanhu (0.6193 against 0.6161), the
+winter months from November 2020 to January 2021 and March 2021, and weekends. The \ac{GRU} beats \col{sarimax_cal}
+almost nowhere: in no fold and no level, at one horizon by 0.0003, in November 2020 by 0.0009, and on adjusted
+working days (0.7474 against 0.7535).
+
+The levels differ in how much any model gains. Against the four-week mean the improvement is largest for the whole
+network (\col{sarimax_cal} 0.7759 against 0.9159) and smallest at Nanhu (0.6193 against 0.6947). The networks are
+furthest behind \col{sarimax_cal} at network level (0.7930) and closest at Nanhu (0.6243). The large aggregate series
+seems to reward a model of its own dynamics, while at the small and noisy district every method ends up close to the
+others.
+
+\section{Complexity, cost and interpretability}\label{sec:rnn-cost}
+
+Table~\ref{tab:rnn-cost} and Figure~\ref{fig:rnn-cost} set accuracy against size and training time. Ridge has 210
+coefficients, trains in 0.3 seconds over the four folds and comes within 0.0053 of \col{sarimax_cal}.
+\col{sarimax_cal} has 52 coefficients over its four levels but needs 6,785 seconds of fitting, because each level and
+fold is a separate state-space estimation on thousands of hours. The networks have about 16,000 weights each, 75 times
+as many as Ridge, and score worse than both. Ridge and \ac{SARIMAX} can be explained through their coefficients and
+equations, whereas a network can only be probed from outside, for example by permutation importance. The times come
+from the run information of three notebooks run on the same machine with 16 parallel workers, and the statistical and
+network times are sums over runs that went in parallel.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Fitted parameters for one fold, training seconds summed over the four folds (networks: all five seeds) and
+  primary MASE of the paradigm candidates and the two networks}
+  \label{tab:rnn-cost}
+  \begin{tabularx}{\textwidth}{lrrrL}
+    \toprule
+    Method & Parameters & Training (s) & MASE & How a forecast can be explained \\
+    \midrule
+    Four-week mean     & 0      & 0      & 0.8691 & read directly from four past values \\
+    Ridge              & 210    & 0.3    & 0.7589 & one coefficient per prepared input \\
+    \col{sarimax_cal}  & 52     & 6,785  & 0.7536 & coefficients and one equation per level \\
+    \ac{LSTM}          & 16,216 & 171    & 0.7640 & permutation importance only \\
+    \ac{GRU}           & 15,816 & 3,121  & 0.7647 & permutation importance only \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.75\textwidth]{t4_11_1_accuracy_cost.png}
+  \caption{Primary MASE against training seconds summed over the four folds (log scale), one point per method}
+  \label{fig:rnn-cost}
+\end{figure}
+
+\section{Recommendation}\label{sec:rnn-recommendation}
+
+The recommendation walks the paradigms in order of complexity, the four-week mean, Ridge, \col{sarimax_cal} and the
+\ac{GRU}, and steps up only when the next method has a lower primary \ac{MASE} and beats the current choice in at least
+9 of the 16 cells, the rule used since Task 3. It steps to Ridge (0.7589 against 0.8691, 16 cells) and to
+\col{sarimax_cal} (0.7536 against 0.7589, 10 cells), and stops there: the \ac{GRU} scores 0.7647 and wins only 2
+cells. The recommended model is \col{sarimax_cal}. Its validation score is slightly optimistic, because the same folds
+also served to choose between candidates, so the test quarter gives an estimate free of that selection. The candidates, the
+recommendation and the test protocol were saved with their SHA-256 before the transaction file was parsed for the test.
+
+\section{Test evaluation}\label{sec:rnn-test}
+
+The test quarter, 2021-10-01 to 2021-12-31, holds 80,081 sessions, and the series rebuilt with the Task 1 rules matches
+the development series exactly. Six methods were retrained on all development data, 2020-04-01 to 2021-09-30: the
+three baselines, Ridge, \col{sarimax_cal} (estimated on the development hours, then filtered through the quarter with
+fixed coefficients) and the \ac{GRU} with five seeds. All four \ac{SARIMAX} fits converged and all five seeds
+completed. The \ac{MASE} scale of each level is the seasonal naive error on the development period.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Test MASE of the six methods, overall, per level and in the National Day week, beside the validation score}
+  \label{tab:rnn-test}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Primary MASE} & \multicolumn{4}{c}{Test MASE per level} & \multicolumn{2}{c}{Test, period} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+    Method & Valid. & Test & Network & Tongx. & Xiuzh. & Nanhu & 1--7 Oct & Rest \\
+    \midrule
+    \col{sarimax_cal}     & 0.7536 & \textbf{0.8627} & 0.8568 & \textbf{0.8026} & 0.9514 & 0.8399 & 1.0548 & \textbf{0.8469} \\
+    Ridge                 & 0.7589 & 0.8642 & \textbf{0.8515} & 0.8129 & \textbf{0.9478} & 0.8446 & \textbf{1.0415} & 0.8496 \\
+    \ac{GRU}              & 0.7647 & 0.8770 & 0.8932 & 0.8157 & 0.9639 & \textbf{0.8353} & 1.0719 & 0.8610 \\
+    Four-week mean        & 0.8691 & 1.0260 & 1.0097 & 0.8932 & 1.0908 & 1.1103 & 1.1845 & 1.0129 \\
+    Daily seasonal naive  & 0.9999 & 1.1277 & 1.1139 & 1.0908 & 1.2826 & 1.0234 & 1.3564 & 1.1088 \\
+    Weekly seasonal naive & 1.0474 & 1.2317 & 1.2605 & 1.1496 & 1.3300 & 1.1865 & 1.4255 & 1.2157 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The validation ranking holds on the test (Table~\ref{tab:rnn-test} and Figure~\ref{fig:rnn-test}): \col{sarimax_cal}
+first at 0.8627, Ridge a close second at 0.8642, the \ac{GRU} third at 0.8770, then the four-week mean and the two
+seasonal naive forecasts. Every score is higher than on validation. The four-week mean rises from 0.8691 to 1.0260 and
+still scores 1.0129 outside the National Day week, so the last quarter of 2021 is harder for every method. The three
+candidates beat the four-week mean at all four levels. At the top the order is close and depends on the level: Ridge
+is lower than \col{sarimax_cal} for the network and Xiuzhou, and the \ac{GRU} is the best method at Nanhu. The gap
+between \col{sarimax_cal} and Ridge, 0.0015, is smaller than the 0.0053 between them on validation. The National Day
+week is the hardest stretch, where Ridge does best (1.0415 against 1.0548). The district forecasts of
+\col{sarimax_cal} are not reconciled with its network forecast: they differ by 1.42 sessions per hour on average, 4.0\%
+of the network forecast. This first complete run, on 2026-12-03, is the test evaluation of record; later runs only
+reproduce it, and no choice was changed after it.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t4_13_2_test_horizon.png}
+  \caption{Test MASE by horizon (solid) and the validation mean over the four folds (dashed) for the candidate of each
+  paradigm}
+  \label{fig:rnn-test}
+\end{figure}
+
+%-------------------------------------------------------------- 9
 \chapter{Synthesis}\label{ch:synthesis}
 
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
@@ -1101,39 +1392,64 @@ the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
 makes the last fold the hardest for every method.
 
-Other information has added little so far. Calendar inputs make \ac{SARIMAX} the best model by a margin of 0.0008
+Other information has added little. Calendar inputs make \ac{SARIMAX} the best model by a margin of 0.0008
 and remove the holiday bias from its residuals, but they do not lower the holiday error. The temperature of the day,
 even taken as a perfect forecast, makes the forecasts slightly worse (0.762 against 0.754), because a coefficient
 learnt on summer months is applied to a winter quarter, so weather is dropped. A decomposition with explicit daily
 and weekly parts does worse than the baseline (0.910). For the machine learning models, the most useful addition was
-a smoother summary of past demand: the exponentially weighted same-hour means. The calendar of the
-target day and the activity of the last evening were dropped by the ablation, because their small gains did not hold
-across folds. \ac{SARIMAX} with calendar inputs, at 0.754, remains the best model so far, and Ridge is carried forward
-as the machine learning candidate. The two families differ more in cost than in accuracy: one shared Ridge model fits
-in a fraction of a second for the four levels, where each statistical variant needs 16 fits of up to several
-minutes. The feature-based models still lack the direct use of the last hours before midnight, which shows at the
-first horizon.
+a smoother summary of past demand: the exponentially weighted same-hour means. The calendar of the target day and the
+activity of the last evening were dropped by the ablation, because their small gains did not hold across folds.
+
+More complex models did not go further. \ac{LSTM} and \ac{GRU} networks that read the last one or two weeks of hours
+together with the Task 3 features reach 0.764 and 0.765. They beat the four-week mean in every fold, level, horizon,
+month and day type, but rank behind Ridge and the three best statistical models, and beat \ac{SARIMAX} in only one or
+two of the 16 combinations. The same smoothed same-hour level that helped Ridge made them work: added to the
+network's output, it lowered the inner error and cut training to about eight epochs. Without it and without the
+hand-built features, the recurrent layer alone reaches 0.821. The two architectures are tied within the spread over
+five seeds; in this software the \ac{GRU} trains several times slower than the \ac{LSTM}. The networks have about 16,000
+weights against 210 coefficients for Ridge and 52 for \ac{SARIMAX}, and their forecasts cannot be read from the
+model. The improvement over the baseline is largest for the whole network and smallest at Nanhu, where every method
+ends up close to the others and the networks come nearest to \ac{SARIMAX}.
+
+The test quarter confirms this order. Retrained on all development data and scored once, \col{sarimax_cal} reaches
+0.863, Ridge 0.864, the \ac{GRU} 0.877 and the four-week mean 1.026. Every method does worse than on validation, because
+the last quarter of 2021 is harder: the four-week mean rises by 0.157, and the National Day week costs every method
+about 0.2. The three candidates still beat the baseline at every level, and the gap between the first two shrinks to
+0.0015, with Ridge ahead for the whole network and in the National Day week.
+
+For an operator, \ac{SARIMAX} with calendar inputs is the recommended model: it is the most accurate on validation
+and on the test, and its coefficients can be explained. Ridge is a close alternative when cost or simplicity matters,
+since one model fitted in under a second serves all four levels and all 24 hours, while \ac{SARIMAX} needs one fit of
+several minutes per level and quarter. The recurrent networks do not justify their training time, tuning and opacity
+on this data. As in the evaluation, the coefficients can be estimated again once a quarter on all past hours, while
+the forecasts are updated every day from the hours before midnight. The network and each district keep their own
+model, because the network gains most from a model of its own series; an operator who needs the districts to add up
+to the network has to reconcile them, since their sum differs from the network forecast by 4.0\% on average over the test quarter.
+Holidays remain the main weakness of every method, so forecasts for public holiday weeks need extra care.
 
 The weather test rests on treating the recorded temperature as a perfect forecast, because the file holds observed
-weather and no forecasts. Midnight issuance is one choice; an operator who needs the forecast
-earlier would lose the 24-hour lag. The holiday calendar was typed from the official notices. The seasonal period of
-\ac{MASE} was chosen on the whole development period, validation quarters included, although the evidence for $m =
-24$ holds at every level. \ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly cycle,
-which training windows of six to fifteen months cannot estimate. The structures were chosen on the first fold only,
-so the later folds keep a structure that \ac{AIC} might no longer prefer. The back-transform from the log
-scale gives a median-type forecast, slightly below the mean of the count. In Task 3 the feature groups and the model
-carried forward were chosen on the validation folds, and the new groups were proposed after a trial on the same folds,
-so the validation scores of the machine learning models are slightly optimistic; only the test quarter can settle the
-comparison with the statistical models. The ablation used gradient boosting as its reference, so the final features may
-suit Ridge less well than a set chosen for it. Every machine learning model chose the most regularised setting of a
-short grid, which leaves room for the optimisation of a later task.
+weather and no forecasts. Midnight issuance is one choice; an operator who needs the forecast earlier would lose the
+24-hour lag. The holiday calendar was typed from the official notices. The seasonal period of \ac{MASE} was chosen on
+the whole development period, validation quarters included, although the evidence for $m = 24$ holds at every level.
+\ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly cycle, which training windows of six to
+fifteen months cannot estimate. The structures were chosen on the first fold only, and the network settings on its
+inner split with three seeds, so the later folds keep settings that might no longer be preferred. The back-transform
+from the log scale gives a median-type forecast, slightly below the mean of the count. Feature groups, network grids
+and the candidates were chosen on the validation folds after trials on the same folds, so the validation scores are
+slightly optimistic; the test quarter, scored once after a freeze record, gives an estimate free of that selection.
+That estimate rests on a single quarter, which opens with the National Day week, and the close order of
+\col{sarimax_cal} and Ridge (0.0015 apart) could change on another quarter. No reconciliation of district and
+network forecasts was tried. The ablation used
+gradient boosting as its reference, so the final features may suit Ridge and the networks less well than a set chosen
+for them. The networks were trained on one CPU thread each and with short grids; a larger search might narrow the gap,
+although the sequence-only variant shows how little the hourly sequence adds to the features.
 
 %-------------------------------------------------------------- bibliography
 \phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
 \begin{thebibliography}{99}
 \bibitem{brief} Departamento de Engenharia Informática, ISEP (2026). \emph{Mineração de Dados, Second Project:
-  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 to 3). Assignment statement, 2026/2027, 1st semester.
+  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 to 4). Assignment statement, 2026/2027, 1st semester.
 \bibitem{zhang2025} Zhang, Y., Xu, T., Chen, T., et al. (2025). A high-resolution electric vehicle
   charging transaction dataset with multidimensional features in China. \emph{Scientific Data}, 12, 643.
   \url{https://doi.org/10.1038/s41597-025-04982-1}
@@ -1171,6 +1487,22 @@ short grid, which leaves room for the optimisation of a later task.
 \bibitem{ke2017} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., Liu, T.-Y. (2017). LightGBM: a
   highly efficient gradient boosting decision tree. \emph{Advances in Neural Information Processing Systems}, 30,
   3146--3154.
+\bibitem{hochreiter1997} Hochreiter, S., Schmidhuber, J. (1997). Long short-term memory. \emph{Neural Computation},
+  9(8), 1735--1780.
+\bibitem{cho2014} Cho, K., van Merri\"enboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., Bengio, Y.
+  (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. In
+  \emph{Proceedings of EMNLP 2014}, 1724--1734.
+\bibitem{kingma2015} Kingma, D.\,P., Ba, J. (2015). Adam: a method for stochastic optimization. In \emph{Proceedings
+  of the 3rd International Conference on Learning Representations (ICLR)}.
+\bibitem{srivastava2014} Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., Salakhutdinov, R. (2014).
+  Dropout: a simple way to prevent neural networks from overfitting. \emph{Journal of Machine Learning Research}, 15,
+  1929--1958.
+\bibitem{prechelt1998} Prechelt, L. (1998). Early stopping -- but when? In Orr, G.\,B., M\"uller, K.-R. (eds.),
+  \emph{Neural Networks: Tricks of the Trade}, Lecture Notes in Computer Science 1524, Springer, 55--69.
+\bibitem{hewamalage2021} Hewamalage, H., Bergmeir, C., Bandara, K. (2021). Recurrent neural networks for time series
+  forecasting: current status and future directions. \emph{International Journal of Forecasting}, 37(1), 388--427.
+\bibitem{paszke2019} Paszke, A., Gross, S., Massa, F., et al. (2019). PyTorch: an imperative style, high-performance
+  deep learning library. In \emph{Advances in Neural Information Processing Systems 32}, 8024--8035.
 \bibitem{holidays2020} General Office of the State Council of China (2019). Notice on the arrangement of some
   holidays in 2020 (Guobanfa Mingdian [2019] No.\,16), and the January 2020 notice extending the Spring Festival
   holiday to 2 February.

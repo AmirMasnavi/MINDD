@@ -1,0 +1,3 @@
+method,primary_mase,mase_fold1,mase_fold2,mase_fold3,mase_fold4,cells_beating_candidate,seed_sd
+gru_seq_only,0.821,0.8042,0.6715,0.8062,1.002,0.0,0.0022
+gru,0.7647,0.7754,0.6293,0.7553,0.8988,,0.0012

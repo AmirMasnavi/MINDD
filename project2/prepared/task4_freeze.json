@@ -1,0 +1,187 @@
+{
+  "candidates": {
+    "baseline": {
+      "method": "mean_4w",
+      "rule": "mean of the counts at target - 168, 336, 504 and 672 h"
+    },
+    "machine learning": {
+      "features": [
+        "hour_of_day",
+        "level_code",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "same_hour_mean_7d",
+        "same_hour_mean_4w",
+        "prev_day_total",
+        "prev_7day_total",
+        "prev_day_dev",
+        "last_6h_dev",
+        "same_hour_ewm_2d",
+        "same_hour_ewm_7d",
+        "dow_hour",
+        "prev_day_is_holiday",
+        "lag_168_day_is_holiday"
+      ],
+      "method": "ridge",
+      "preparation": "Task 3: counts and summaries standardised, hour, level and weekday x hour one-hot, flags passed through",
+      "setting": {
+        "alpha": 100.0
+      },
+      "target": "log(1 + count)"
+    },
+    "recurrent network": {
+      "fixed": {
+        "batch_size": 32,
+        "dropout": 0.2,
+        "head_units": 64,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "max_epochs": 300,
+        "patience": 25,
+        "weight_decay": 0.0001
+      },
+      "method": "gru",
+      "score": "mean of the per-seed scores",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "setting": {
+        "base": "ewm_7d",
+        "lookback": 336,
+        "units": 16
+      },
+      "training": "early stopping on the last 56 days of the training window, then a retrain from the same seed on the whole window for the stopped epoch count"
+    },
+    "statistical": {
+      "exog": [
+        "dow_1",
+        "dow_2",
+        "dow_3",
+        "dow_4",
+        "dow_5",
+        "dow_6",
+        "is_holiday",
+        "is_adjusted_workday"
+      ],
+      "forecast": "coefficients estimated once on the training hours, then a filter with fixed coefficients and a dynamic 24-hour prediction at each 00:00 (D17)",
+      "method": "sarimax_cal",
+      "structure": {
+        "Nanhu": {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            1,
+            1,
+            24
+          ]
+        },
+        "Tongxiang": {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            1,
+            1,
+            24
+          ]
+        },
+        "Xiuzhou": {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            1,
+            1,
+            24
+          ]
+        },
+        "network": {
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            1,
+            1,
+            24
+          ]
+        }
+      },
+      "target": "log(1 + count)"
+    }
+  },
+  "complexity_order": [
+    "mean_4w",
+    "ridge",
+    "sarimax_cal",
+    "gru"
+  ],
+  "created_at": "2026-12-03T12:33:42+00:00",
+  "recommendation": {
+    "method": "sarimax_cal",
+    "rule": "step up only on a lower primary MASE and at least 9 of 16 cells",
+    "steps": [
+      {
+        "cells_won_by_next": 16,
+        "from": "mean_4w",
+        "primary_from": 0.8691,
+        "primary_to": 0.7589,
+        "step_taken": true,
+        "to": "ridge"
+      },
+      {
+        "cells_won_by_next": 10,
+        "from": "ridge",
+        "primary_from": 0.7589,
+        "primary_to": 0.7536,
+        "step_taken": true,
+        "to": "sarimax_cal"
+      },
+      {
+        "cells_won_by_next": 2,
+        "from": "sarimax_cal",
+        "primary_from": 0.7536,
+        "primary_to": 0.7647,
+        "step_taken": false,
+        "to": "gru"
+      }
+    ]
+  },
+  "rnn_candidate": {
+    "lstm_cells_beating_gru": 8,
+    "method": "gru",
+    "primary_gru": 0.7647,
+    "primary_lstm": 0.764
+  },
+  "sha256": "46c8925926876920042c29cac12109991568dd422cab6d165c27d4217a553fa6",
+  "test": {
+    "methods": [
+      "snaive_day",
+      "snaive_week",
+      "mean_4w",
+      "sarimax_cal",
+      "ridge",
+      "gru"
+    ],
+    "period": "2021-10-01 to 2021-12-31",
+    "scale": "seasonal naive MAE (m = 24) on 2020-04-01 to 2021-09-30",
+    "training_window": "2020-04-01 to 2021-09-30"
+  }
+}

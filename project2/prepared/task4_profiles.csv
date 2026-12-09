@@ -1,0 +1,16 @@
+method,paradigm,fitted_parameters,inputs,train_seconds,forecast_seconds,hardware,interpretability
+sarimax_cal,statistical,52,hourly history + 8 calendar columns,6785.0,307.2,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","coefficients and one equation per level (ARIMA terms, seasonal terms, calendar effects)"
+sarima,statistical,20,hourly history through the model state,846.0,67.2,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","coefficients and one equation per level (ARIMA terms, seasonal terms, calendar effects)"
+ets,statistical,104,hourly history through the model state,231.0,43.1,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","coefficients and one equation per level (ARIMA terms, seasonal terms, calendar effects)"
+ridge,machine learning,210,"16 features per (level, hour) row",0.3,0.0,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","one coefficient per prepared input, readable as an effect on the log scale"
+random_forest,machine learning,,"16 features per (level, hour) row",3.7,0.6,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",tree ensembles or k-NN: permutation importance only (a single tree can be drawn)
+sarimax_weather,statistical,56,hourly history + 8 calendar columns + daily temperature,10215.4,224.1,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","coefficients and one equation per level (ARIMA terms, seasonal terms, calendar effects)"
+lstm,recurrent network,16216,168 h x 7 channels + 187 values,206.4,0.5,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",permutation importance only; thousands of weights with no closed form
+gru,recurrent network,15816,336 h x 7 channels + 187 values,3215.4,0.8,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",permutation importance only; thousands of weights with no closed form
+gradient_boosting,machine learning,,"16 features per (level, hour) row",1.3,0.1,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",tree ensembles or k-NN: permutation importance only (a single tree can be drawn)
+tree,machine learning,,"16 features per (level, hour) row",0.4,0.0,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",tree ensembles or k-NN: permutation importance only (a single tree can be drawn)
+knn,machine learning,,"16 features per (level, hour) row",0.0,3.1,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",tree ensembles or k-NN: permutation importance only (a single tree can be drawn)
+mean_4w,baseline,0,"4 past values per hour (target - 168, 336, 504, 672 h)",0.0,0.0,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",read directly: the forecast is a past value or a mean of four past values
+mstl_arima,statistical,20,hourly history (MSTL seasonal part removed),165.8,4.5,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers","coefficients and one equation per level (ARIMA terms, seasonal terms, calendar effects)"
+snaive_day,baseline,0,1 past value (target - 24 h),0.0,0.0,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",read directly: the forecast is a past value or a mean of four past values
+snaive_week,baseline,0,1 past value (target - 168 h),0.0,0.0,"Intel(R) Core(TM) Ultra 7 165H, 16 parallel workers",read directly: the forecast is a past value or a mean of four past values
