@@ -95,11 +95,11 @@ four-week mean, but none beats the seasonal ARIMA with calendar inputs: the best
 0.759 against 0.754 and wins 6 of the 16 combinations, mostly in the smallest district. Ridge is carried forward as the
 machine learning candidate, at a cost of a fraction of a second per fit.
 The fourth task trained \ac{LSTM} and \ac{GRU} networks that read the last one or two weeks of hours together with the
-Task 3 features and forecast the 24 hours at once. Adding their output to a smoothed same-hour level was the decisive
-setting. They reach a MASE of 0.764 and 0.765, tied within the spread over seeds, beat the four-week mean everywhere,
+Task 3 features and forecast the 24 hours at once. The setting that mattered most was to let the network predict the residual from an exponentially weighted
+same-hour mean. They reach a MASE of 0.764 and 0.765, tied within the spread over seeds, beat the four-week mean everywhere,
 but rank behind Ridge and the statistical models at about 16,000 weights each. Comparing all paradigms, the gains over
 the baseline hold in every fold, level, horizon, month and day type, while extra complexity beyond the statistical
-models brings none. The seasonal ARIMA with calendar inputs is recommended. On the held-out last quarter of 2021 it
+models brings no measurable gain. The seasonal ARIMA with calendar inputs is recommended. On the held-out last quarter of 2021 it
 reaches 0.863, Ridge 0.864, the GRU 0.877 and the four-week mean 1.026.
 
 The fifth task tuned the three candidates with a grid search nested in time, so that each fold chose its settings on
@@ -870,7 +870,7 @@ that adapts slowly~\cite[Chapter 8]{fpp3}. The calendar extensions give Ridge th
 cannot form alone, and tell every model when the lag of one day or one week falls on a holiday. Count features are
 stored on the $\log(1 + x)$ scale, like the target. The four new groups were proposed after a feasibility trial
 scored on the validation folds; the choice among them was left to the ablation of Section~\ref{sec:ml-ablation},
-whose rule was fixed in the specification before the run.
+whose rule was set before the run.
 
 \begin{table}[!htb]
   \centering\small
@@ -1204,7 +1204,7 @@ although their sequence ends with the last hour before midnight.
   \label{fig:rnn-horizon}
 \end{figure}
 
-The rule fixed in the specification keeps \ac{GRU} as the candidate unless \ac{LSTM} has a lower primary \ac{MASE}
+The rule set before the run keeps \ac{GRU} as the candidate unless \ac{LSTM} has a lower primary \ac{MASE}
 and a lower \ac{MASE} in at least 9 of the 16 cells. \ac{LSTM} is lower in 8, so \ac{GRU} is the recurrent network
 candidate. The gap is small enough that the seeds alone could produce it, so it is not read as evidence that the \ac{LSTM} is better.
 
@@ -1532,7 +1532,7 @@ The profile weighs what the walk does not measure (Table~\ref{tab:final-profile}
 a cell to the four-week mean. All three have their worst fold and month at the end of the development period, when
 demand grew fastest. Its 52 coefficients can be read as one equation per level. Its cost is the refit: about
 29 minutes of CPU per quarter for four levels against under a second for Ridge, and about 3.7 hours with 30
-districts, which still fits in a nightly batch. Ridge remains the low-cost alternative, 0.0053 behind on validation.
+districts, a cost paid once a quarter rather than at each daily forecast. Ridge remains the low-cost alternative, 0.0053 behind on validation.
 The winning validation score is slightly optimistic, because the same folds also served to choose between candidates.
 
 \begin{figure}[!htb]
@@ -1708,7 +1708,7 @@ followed.
 The observed network count equals the sum of the three district counts in every hour, but the final solution
 forecasts each level on its own log scale. Its network forecast is higher than the sum of its district forecasts in
 most hours: by 1.22 sessions per hour on average on the test (1.13 on validation), with a 95th percentile of the
-absolute gap of 2.80 sessions, and by 30.4 sessions per day, 3.5\% of the network forecast
+absolute gap of 2.80 sessions. Over a day the gap is 30.4 sessions, 3.5\% of the network forecast
 (Figure~\ref{fig:final-consistency}). The gap is systematic: each back-transformed forecast sits near the median of its
 level, and for right-skewed counts the sum of three medians falls below the median of their sum. Scored as a network
 forecast, the district sum is less accurate than the direct forecast, with a test \ac{MAE} of 6.26 against 6.10
@@ -1731,7 +1731,7 @@ reconciling the levels would need its own evaluation and was left out. The selec
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
 24 hours of charging sessions, for the network and for each district.
 
-The data support hourly forecasting well. The file is complete and clean: 17 sessions removed, no recording gap, and
+The data are fit for hourly forecasting. The file is complete and clean: 17 sessions removed, no recording gap, and
 flags that describe how the system records sessions rather than errors. The four series show a strong and stable
 daily cycle, a weak weekly one, and a level that changes from quarter to quarter and differs by district. The two
 clear breaks, the restrictions of February 2020 and the Spring Festival of 2021, fall respectively before training
@@ -1755,7 +1755,7 @@ the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
 makes the last fold the hardest for every method.
 
-Other information has added little. Calendar inputs make \ac{SARIMAX} the best model by a margin of 0.0008
+Other information has added little. Calendar inputs leave \ac{SARIMAX} level with \ac{SARIMA}, 0.0008 apart, a gap within noise,
 and remove the holiday bias from its residuals, but they do not lower the holiday error. The temperature of the day,
 even taken as a perfect forecast, makes the forecasts slightly worse (0.762 against 0.754), because a coefficient
 learnt on summer months is applied to a winter quarter, so weather is dropped. A decomposition with explicit daily
@@ -1793,8 +1793,10 @@ median-type and demand kept growing (870 sessions per day on the test against 63
 district hours and weeks meet the failure-mode rule, all with too low a forecast, and most of the largest daily misses
 fall on ordinary days in November.
 
-For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It is the most accurate on
-validation and on both readings of the test, the most stable across folds, and its coefficients can be explained.
+For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It has the lowest primary \ac{MASE} on
+validation and on both readings of the test, is the most stable across folds, and its coefficients can be explained.
+The margin over Ridge is too small to call it better: on the test, Ridge is slightly more accurate for the whole network
+and in the peak hours, and \ac{SARIMAX} leads through the districts.
 Ridge is a close alternative when cost or simplicity matters, since one model fitted in under a second serves all four
 levels and all 24 hours, while \ac{SARIMAX} needs about half an hour of CPU per quarterly refit of four levels, growing
 linearly with the number of districts. The recurrent networks, even tuned, do not justify their training time and
@@ -1802,8 +1804,9 @@ opacity on this data. As in the evaluation, the coefficients can be estimated ag
 while the forecasts are updated every day from the hours before midnight. Network-wide planning should use the direct
 network forecast, which is more accurate than the sum of the district forecasts; that sum falls short of it by about
 30 sessions a day (3.5\%), so district plans need scaling before they are added up. Peak-hour plans need a margin of
-about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Four changes would address
-the remaining weaknesses: a reconciliation step that makes the districts add up to the network, weather forecasts as
+about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Five changes would address
+the remaining weaknesses: a bias correction learnt on the development data for the systematic under-forecast, a
+reconciliation step that makes the districts add up to the network, weather forecasts as
 inputs once a source of forecasts is available, prediction intervals so that the margin comes from the model, and a
 monthly refit that follows growth sooner than a quarterly one. Extending the model to more districts is mainly a cost
 question for \ac{SARIMAX}, one fit per level, and a sample-size question for Ridge.
