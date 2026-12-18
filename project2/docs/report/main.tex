@@ -407,7 +407,8 @@ class and were found through research. A recursive forecaster predicts one hour 
 as an input for the next, so its errors pile up over the day. A direct forecaster with one model per horizon needs 24
 models, each trained on a 24th of the data. The direct strategy with one shared model is used: each target hour of an
 issuance is one row, all inputs of the row are known at 00:00, the hour of the day is one of the inputs, and no
-forecast is fed back. The development period gives 52,608 such rows (548 issuances, 4 levels, 24 horizons), and none
+forecast is fed back. The recurrent networks of Task 4 use the multi-input multi-output form of the direct strategy:
+one sample per issuance and level, with all 24 hours as outputs. The development period gives 52,608 such rows (548 issuances, 4 levels, 24 horizons), and none
 is lost to gaps.
 
 \section{Predictors and leakage}\label{sec:predictors}
@@ -603,7 +604,8 @@ training week are repeated forward, and an \ac{ARIMA} with a constant forecasts 
 
 Only \ac{MSTL} represents both cycles explicitly. \ac{ETS} and \ac{SARIMA} carry the weekly cycle only through what
 the last days left in their state, a limited loss given how weak the weekly pattern is (Section~\ref{sec:season}).
-None of the models has a yearly cycle.
+\ac{MSTL} was preferred to TBATS or Fourier terms in a regression because it fits in seconds and shows each cycle as a
+separate component that can be inspected. None of the models has a yearly cycle.
 
 \section{Transformation and daily forecasting}\label{sec:transform}
 
@@ -688,7 +690,10 @@ about $-0.25$ at lag 24 and $-0.15$ at lag 168 at every level. The seasonal part
 of single days and weeks, and subtracting them leaves an echo of opposite sign. The mean residuals are small, about
 2\% of the count at most. The holiday flags of \ac{SARIMAX} turn the $+0.021$ of \ac{SARIMA} on holidays into
 $-0.011$, and night and day residuals differ by less than 0.002 for every model. The distributions are close to
-normal, with a slightly longer left tail from hours with far fewer sessions than expected.
+normal, with a slightly longer left tail from hours with far fewer sessions than expected. With thousands of hours
+per window, the Ljung-Box test rejects even autocorrelations of 0.03, so the failed tests point to a small structure
+left in the residuals, mostly weekly and holiday effects, rather than to a misfit. That leftover structure is what the
+lag and calendar features of Task 3 were designed to capture.
 
 \begin{figure}[!htb]
   \centering
@@ -1386,11 +1391,15 @@ paradigm: Ridge, \col{sarimax_cal} and the \ac{GRU}, the candidates the Task 4 r
 can pick a setting, a version or the final solution was written into the decision log before the first Task 5 score
 was computed, and the notebook checks this order from its run record.
 
-The test quarter had already been scored once, in Task 4, and the data end on 2021-12-31, so no fresh period exists.
-The Task 5 test scoring is therefore a second look at the same quarter, disclosed as such. It follows four conditions
-added to the project constitution for this case: a new freeze record is written before the test is read, every
-selection rule is logged before any Task 5 score, the Task 4 test files are only hashed until that freeze and inform no
-choice, and the second look is stated in the notebook, in this chapter and in the limitations of the Synthesis.
+The statement was released one task at a time, and the Task 4 statement was the last part available when that task
+was done. Its recommendation was therefore checked on the test quarter at the end of Task 4. When Task 5 was released,
+the data still ended on 2021-12-31, so no fresh period existed and the Task 5 test scoring is a second look at the same
+quarter. Four rules, written before any Task 5 score, keep that second look from steering the result: a new freeze
+record is saved before the test is read, every selection rule is logged before tuning starts, the Task 4 test files
+are only hashed until that freeze and inform no choice, and every selection in this chapter uses the validation folds
+only. The outcome removes most of the concern: the selection on validation chose the same model, with the same
+settings, that Task 4 had recommended, so the final solution has exactly the test score it had in Task 4, and no
+choice could have been tuned towards it.
 
 \section{Search strategy and spaces}\label{sec:final-search}
 
@@ -1535,6 +1544,39 @@ demand grew fastest. Its 52 coefficients can be read as one equation per level. 
 districts, a cost paid once a quarter rather than at each daily forecast. Ridge remains the low-cost alternative, 0.0053 behind on validation.
 The winning validation score is slightly optimistic, because the same folds also served to choose between candidates.
 
+\paragraph{Paired comparison.} The gaps between the top models are small, so they were tested on the matched cells
+of the saved scores: 384 cells (4 levels, 4 folds, 24 horizons) on validation and 96 (4 levels, 24 horizons) on the
+test. Table~\ref{tab:final-paired} gives the mean MASE difference, the number of cells where the first model is
+lower, and the p-values of a sign test and of the Wilcoxon signed-rank test. Neighbouring horizons and levels are
+correlated, so the cells are not independent and the p-values are optimistic; they are read as a guide, not as a
+formal test. Every candidate beats the four-week mean beyond doubt. \col{sarimax_cal} is ahead of Ridge and the
+\ac{GRU} on validation, but its 0.0008 lead over \ac{SARIMA} is not significant, and on the test its 0.0015 lead over
+Ridge is not significant either (Wilcoxon $p = 0.22$). The choice between \col{sarimax_cal} and Ridge therefore rests
+on validation, stability and interpretability, not on a measurable accuracy gap. The \ac{LSTM} is lower than
+the \ac{GRU} in a borderline share of cells, a gap smaller than the spread over seeds (Section~\ref{sec:rnn-arch}).
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Paired comparison on matched cells (MASE of model A minus model B)}
+  \label{tab:final-paired}
+  \begin{tabular}{llllrrrr}
+    \toprule
+    Split & Model A & Model B & Cells & Mean diff. & A lower & Sign $p$ & Wilcoxon $p$ \\
+    \midrule
+    Validation & \col{sarimax_cal} & \col{sarima}   & 384 & $-0.0008$ & 212 & 0.046 & 0.297 \\
+    Validation & \col{sarimax_cal} & Ridge          & 384 & $-0.0053$ & 218 & 0.009 & $<$0.001 \\
+    Validation & \col{sarimax_cal} & \ac{GRU}       & 384 & $-0.0111$ & 283 & $<$0.001 & $<$0.001 \\
+    Validation & \ac{LSTM}         & \ac{GRU}       & 384 & $-0.0007$ & 211 & 0.059 & 0.017 \\
+    Validation & \col{sarimax_cal} & Four-week mean & 384 & $-0.1155$ & 373 & $<$0.001 & $<$0.001 \\
+    Validation & Ridge             & Four-week mean & 384 & $-0.1102$ & 378 & $<$0.001 & $<$0.001 \\
+    Validation & \ac{GRU}          & Four-week mean & 384 & $-0.1044$ & 374 & $<$0.001 & $<$0.001 \\
+    Test       & \col{sarimax_cal} & Ridge          &  96 & $-0.0015$ &  56 & 0.125 & 0.217 \\
+    Test       & \col{sarimax_cal} & \ac{GRU} (tuned) & 96 & $-0.0097$ & 70 & $<$0.001 & $<$0.001 \\
+    Test       & \col{sarimax_cal} & Four-week mean &  96 & $-0.1633$ &  95 & $<$0.001 & $<$0.001 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=0.75\textwidth]{t5_08_1_selection.png}
@@ -1657,6 +1699,35 @@ Ridge and 166 seconds per \ac{GRU} seed. \ac{SARIMAX} fits one model per level, 
 the number of districts, while Ridge and the \ac{GRU} grow with the number of samples of their one shared model. The
 times come from a run on an Intel Core Ultra 7 165H with 22 cores, 16 of them used as parallel workers with one thread each.
 
+The errors also give an approximate operating margin. Taking 1.28 times the test \ac{RMSE} of the final solution as
+an 80\% band, under a normal error assumption, gives about $\pm 6$ sessions per hour for the network in the night
+hours (horizons 1 to 6), $\pm 9$ in the morning, $\pm 13$ at midday and $\pm 11$ in the evening, and $\pm 3$ to $\pm 9$
+for the districts (Table~\ref{tab:final-margins}). These bands are a rough guide for reserve capacity, not calibrated
+intervals; proper prediction intervals are left for future work.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Approximate 80\% margin of the final solution on the test, $1.28 \times$ RMSE in sessions per hour, by
+  horizon block}
+  \label{tab:final-margins}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Level & 1--6 & 7--12 & 13--18 & 19--24 \\
+    \midrule
+    Network   & 6.24 & 9.16 & 12.99 & 11.21 \\
+    Tongxiang & 3.26 & 5.85 & 6.88 & 7.12 \\
+    Xiuzhou   & 3.89 & 5.65 & 9.23 & 7.60 \\
+    Nanhu     & 3.28 & 3.55 & 4.28 & 3.30 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Scalability follows from the same times. \col{sarimax_cal} costs about 464 seconds of CPU per level and refit. With
+30 districts a quarterly refit takes about four hours of CPU, and with 300 about 39 hours, or under three hours on the
+16 workers used here, since the levels are fitted independently; the daily update stays under a second per level.
+Ridge refits all levels in one model in a fraction of a second and grows only with the number of rows, so for a
+network with hundreds of districts it is the practical choice, at a test cost of 0.0015 in primary \ac{MASE}.
+
 \section{Diagnostic error analysis}\label{sec:final-errors}
 
 The signed errors of the final solution (forecast minus observed) were grouped by hour of day, which is also the
@@ -1715,7 +1786,11 @@ forecast, the district sum is less accurate than the direct forecast, with a tes
 (validation 5.55 against 5.42), so the direct network forecast is the figure to use for network-wide planning. District
 plans built from the district forecasts will fall about 30 sessions a day short of the network plan. The bottom-up
 comparison follows Hyndman and Athanasopoulos~\cite[chapter 11]{fpp3}, not covered in class and found through research;
-reconciling the levels would need its own evaluation and was left out. The selected solution does not change.
+reconciling the levels would need its own evaluation and was left out. The simplest remedy, scaling the three
+district forecasts in each hour so that they add up to the direct network forecast, would remove the gap by
+construction at no extra cost and would raise each district forecast by about 3.5\% on average, which also counters
+part of the under-forecast found in Section~\ref{sec:final-errors}; its effect on district accuracy was not
+evaluated. The selected solution does not change.
 
 \begin{figure}[!htb]
   \centering
@@ -1796,7 +1871,8 @@ fall on ordinary days in November.
 For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It has the lowest primary \ac{MASE} on
 validation and on both readings of the test, is the most stable across folds, and its coefficients can be explained.
 The margin over Ridge is too small to call it better: on the test, Ridge is slightly more accurate for the whole network
-and in the peak hours, and \ac{SARIMAX} leads through the districts.
+and in the peak hours, and \ac{SARIMAX} leads through the districts. A paired test on the matched cells finds no significant
+difference between the two on the test (Table~\ref{tab:final-paired}), while both are far ahead of the baseline.
 Ridge is a close alternative when cost or simplicity matters, since one model fitted in under a second serves all four
 levels and all 24 hours, while \ac{SARIMAX} needs about half an hour of CPU per quarterly refit of four levels, growing
 linearly with the number of districts. The recurrent networks, even tuned, do not justify their training time and

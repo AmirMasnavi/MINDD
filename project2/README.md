@@ -40,7 +40,9 @@ computation; Task 2 needs about 25 minutes with 16 parallel workers, almost all 
 Task 3 needs about one minute and reads the committed Task 2 score files, not its forecasts; Task 4 needs 25 to
 27 minutes with 16 parallel workers, most of it in the network runs and the test retrains. Two runs give
 byte-identical files, except the `run_info.json` file of each task and, for Task 4, the time columns of
-`task4_profiles.csv` and the figure drawn from them (`figures_task4/11_1_accuracy_cost.png`).
+`task4_profiles.csv` and the figure drawn from them (`figures_task4/11_1_accuracy_cost.png`). Task 5 needs about two
+hours with 16 parallel workers, most of it in the nested inner search (about 87 minutes), then the fold refits (about
+26 minutes) and the test retrain (about 9 minutes).
 
 ## Files saved by Task 1
 
@@ -154,7 +156,7 @@ solution; freeze record; test evaluation; temporal stability and demand regimes;
 diagnostic error analysis; network and district consistency; saved files and integrity checks; synthesis and decision
 log. It reads the Task 1 to Task 4 files unchanged and checks their SHA-256 at the start and the end of the run. The
 Task 4 test files and `Charging_Data.csv` are only hashed until the Task 5 freeze record is written; the test quarter
-was scored once in Task 4, so the Task 5 scoring is a disclosed second look under constitution 2.2.0. The first
+was scored once in Task 4, so the Task 5 scoring is a disclosed second look under rules written before any Task 5 score. The first
 complete run, on 2026-12-14, is the Task 5 test evaluation of record; later runs reproduce it, and a rerun with other
 choices stops before the test.
 
@@ -180,6 +182,7 @@ choices stops before the test.
 | `task5_input_checksums.json` | SHA-256 of every Task 1 to Task 4 file and of `Charging_Data.csv`, at the start and the end of the run |
 | `task5_run_info.json` | Run date, section times, search, fold and test run times, core count and package versions |
 | `task5_forecasts.csv.gz`, `task5_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
+| `task5_paired_tests.csv`, `task5_margins.csv` | Paired sign and Wilcoxon tests on matched score cells, and approximate 80% margins; written by `task5_paired_tests.py` from the saved score files in seconds |
 | `figures_task5/` | Notebook figures, copied into `docs/report/figures/` with a `t5_` prefix |
 
 ## Final submission
