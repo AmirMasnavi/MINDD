@@ -1,0 +1,31 @@
+model,window,level,setting,inner_mase,initial_setting,initial_inner_mase,same_as_initial,on_edge,unstable
+ridge,fold1,all,alpha 100,0.860977,alpha 100,0.860977,True,,
+ridge,fold2,all,alpha 30,0.774109,alpha 100,0.774326,False,,
+ridge,fold3,all,alpha 100,0.586583,alpha 100,0.586583,True,,
+ridge,fold4,all,alpha 100,0.773237,alpha 100,0.773237,True,,
+ridge,dev,all,alpha 300,0.921669,alpha 100,0.922422,False,,
+sarimax_cal,dev,network,"(2,0,1)(0,1,1)24",0.921353,"(2,0,1)(0,1,1)24",0.921353,True,,"p, q"
+sarimax_cal,dev,Tongxiang,"(3,0,2)(0,1,1)24",0.846299,"(2,0,1)(0,1,1)24",0.846304,False,"p, q","p, q"
+sarimax_cal,dev,Xiuzhou,"(2,0,2)(0,1,1)24",1.019373,"(2,0,1)(0,1,1)24",1.019652,False,q,"p, q"
+sarimax_cal,dev,Nanhu,"(2,0,2)(0,1,1)24",0.859306,"(2,0,1)(0,1,1)24",0.863104,False,q,"p, q"
+sarimax_cal,fold4,network,"(2,0,1)(0,1,1)24",0.80126,"(2,0,1)(0,1,1)24",0.80126,True,,"p, q"
+sarimax_cal,fold4,Tongxiang,"(3,0,2)(0,1,1)24",0.78188,"(2,0,1)(0,1,1)24",0.781947,False,"p, q","p, q"
+sarimax_cal,fold4,Xiuzhou,"(2,0,2)(0,1,1)24",0.921789,"(2,0,1)(0,1,1)24",0.922476,False,q,"p, q"
+sarimax_cal,fold4,Nanhu,"(2,0,1)(0,1,1)24",0.579815,"(2,0,1)(0,1,1)24",0.579815,True,,"p, q"
+gru,dev,all,"336 h, 8 units, dropout 0.4",0.920384,"336 h, 16 units, dropout 0.2",0.921011,False,"units, dropout","lookback, units"
+gru,fold4,all,"336 h, 16 units, dropout 0.4",0.781196,"336 h, 16 units, dropout 0.2",0.784048,False,dropout,"lookback, units"
+gru,fold3,all,"504 h, 16 units, dropout 0.4",0.588516,"336 h, 16 units, dropout 0.2",0.590024,False,"lookback, dropout","lookback, units"
+gru,fold2,all,"504 h, 8 units, dropout 0.4",0.782441,"336 h, 16 units, dropout 0.2",0.78304,False,"lookback, units, dropout","lookback, units"
+gru,fold1,all,"504 h, 8 units, dropout 0.4",0.922418,"336 h, 16 units, dropout 0.2",0.929528,False,"lookback, units, dropout","lookback, units"
+sarimax_cal,fold3,network,"(2,0,2)(0,1,1)24",0.596125,"(2,0,1)(0,1,1)24",0.596905,False,q,"p, q"
+sarimax_cal,fold3,Tongxiang,"(3,0,2)(0,1,1)24",0.607651,"(2,0,1)(0,1,1)24",0.607721,False,"p, q","p, q"
+sarimax_cal,fold3,Xiuzhou,"(2,0,1)(0,1,1)24",0.649558,"(2,0,1)(0,1,1)24",0.649558,True,,"p, q"
+sarimax_cal,fold3,Nanhu,"(2,0,2)(0,1,1)24",0.479873,"(2,0,1)(0,1,1)24",0.48006,False,q,"p, q"
+sarimax_cal,fold2,network,"(3,0,2)(0,1,1)24",0.806464,"(2,0,1)(0,1,1)24",0.80662,False,"p, q","p, q"
+sarimax_cal,fold2,Tongxiang,"(2,0,1)(0,1,1)24",0.867087,"(2,0,1)(0,1,1)24",0.867087,True,,"p, q"
+sarimax_cal,fold2,Xiuzhou,"(3,0,1)(0,1,1)24",0.75113,"(2,0,1)(0,1,1)24",0.751181,False,p,"p, q"
+sarimax_cal,fold2,Nanhu,"(2,0,1)(0,1,1)24",0.695376,"(2,0,1)(0,1,1)24",0.695376,True,,"p, q"
+sarimax_cal,fold1,network,"(3,0,1)(0,1,1)24",0.843306,"(2,0,1)(0,1,1)24",0.844404,False,p,"p, q"
+sarimax_cal,fold1,Tongxiang,"(2,0,1)(0,1,1)24",0.977717,"(2,0,1)(0,1,1)24",0.977717,True,,"p, q"
+sarimax_cal,fold1,Xiuzhou,"(2,0,2)(0,1,1)24",0.858543,"(2,0,1)(0,1,1)24",0.858677,False,q,"p, q"
+sarimax_cal,fold1,Nanhu,"(3,0,2)(0,1,1)24",0.721829,"(2,0,1)(0,1,1)24",0.721888,False,"p, q","p, q"

@@ -1,0 +1,5 @@
+current,challenger,mase_current,mase_challenger,cells_won,cells_tied,step_taken,worst_fold,worst_fold_mase,fold_sd,worst_month,worst_month_mase,cells_lost_vs_mean_4w
+mean_4w,ridge,0.8691,0.7589,16,0,True,,,,,,
+ridge,sarimax_cal,0.7589,0.7536,10,0,True,,,,,,
+sarimax_cal,gru,0.7536,0.7633,2,0,False,,,,,,
+sarimax_cal,profile,,,,,,4,0.8843,0.1089,2021-09,0.9755,0

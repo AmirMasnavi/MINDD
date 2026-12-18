@@ -1,0 +1,2572 @@
+{
+  "created_at": "2026-12-14T17:32:59+00:00",
+  "section_times_seconds": {
+    "1 Setup": 0.15,
+    "2 Inputs": 0.32,
+    "3 Rules": 0.07,
+    "4 Search spaces": 0.0,
+    "5 Inner search": 5241.33,
+    "6 Fold refits": 1551.42,
+    "7 Tuned against initial": 4.77,
+    "8 Selection": 2.06,
+    "9 Freeze": 0.0,
+    "10 Test evaluation": 516.7,
+    "11 Stability and regimes": 0.05,
+    "12 Computation": 0.02,
+    "13 Error diagnostics": 0.88,
+    "14 Consistency": 0.2
+  },
+  "section_started": {
+    "1 Setup": "2026-12-14T15:30:53+00:00",
+    "2 Inputs": "2026-12-14T15:30:53+00:00",
+    "3 Rules": "2026-12-14T15:30:53+00:00",
+    "4 Search spaces": "2026-12-14T15:30:54+00:00",
+    "5 Inner search": "2026-12-14T15:30:54+00:00",
+    "6 Fold refits": "2026-12-14T16:58:17+00:00",
+    "7 Tuned against initial": "2026-12-14T17:24:08+00:00",
+    "8 Selection": "2026-12-14T17:24:14+00:00",
+    "9 Freeze": "2026-12-14T17:24:18+00:00",
+    "10 Test evaluation": "2026-12-14T17:24:18+00:00",
+    "11 Stability and regimes": "2026-12-14T17:32:56+00:00",
+    "12 Computation": "2026-12-14T17:32:57+00:00",
+    "13 Error diagnostics": "2026-12-14T17:32:57+00:00",
+    "14 Consistency": "2026-12-14T17:32:59+00:00",
+    "15 Saved files": "2026-12-14T17:32:59+00:00"
+  },
+  "total_seconds": 7326.7,
+  "n_jobs": 16,
+  "cpu_count": 22,
+  "cpu_model": "Intel(R) Core(TM) Ultra 7 165H",
+  "torch_threads_per_run": 1,
+  "search_wall_seconds": 5231.7,
+  "search_seconds": [
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 0.1",
+      "fit_seconds": 0.084
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 0.3",
+      "fit_seconds": 0.066
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 1",
+      "fit_seconds": 0.056
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 3",
+      "fit_seconds": 0.056
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 10",
+      "fit_seconds": 0.054
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 30",
+      "fit_seconds": 0.056
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 100",
+      "fit_seconds": 0.055
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 300",
+      "fit_seconds": 0.06
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 1000",
+      "fit_seconds": 0.061
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 3000",
+      "fit_seconds": 0.057
+    },
+    {
+      "model": "ridge",
+      "window": "fold1",
+      "setting": "alpha 10000",
+      "fit_seconds": 0.056
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 0.1",
+      "fit_seconds": 0.097
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 0.3",
+      "fit_seconds": 0.098
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 1",
+      "fit_seconds": 0.097
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 3",
+      "fit_seconds": 0.126
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 10",
+      "fit_seconds": 0.101
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 30",
+      "fit_seconds": 0.109
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 100",
+      "fit_seconds": 0.096
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 300",
+      "fit_seconds": 0.098
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 1000",
+      "fit_seconds": 0.097
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 3000",
+      "fit_seconds": 0.11
+    },
+    {
+      "model": "ridge",
+      "window": "fold2",
+      "setting": "alpha 10000",
+      "fit_seconds": 0.099
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 0.1",
+      "fit_seconds": 0.127
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 0.3",
+      "fit_seconds": 0.129
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 1",
+      "fit_seconds": 0.132
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 3",
+      "fit_seconds": 0.129
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 10",
+      "fit_seconds": 0.129
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 30",
+      "fit_seconds": 0.129
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 100",
+      "fit_seconds": 0.134
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 300",
+      "fit_seconds": 0.152
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 1000",
+      "fit_seconds": 0.147
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 3000",
+      "fit_seconds": 0.128
+    },
+    {
+      "model": "ridge",
+      "window": "fold3",
+      "setting": "alpha 10000",
+      "fit_seconds": 0.128
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 0.1",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 0.3",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 1",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 3",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 10",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 30",
+      "fit_seconds": 0.184
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 100",
+      "fit_seconds": 0.2
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 300",
+      "fit_seconds": 0.186
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 1000",
+      "fit_seconds": 0.19
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 3000",
+      "fit_seconds": 0.185
+    },
+    {
+      "model": "ridge",
+      "window": "fold4",
+      "setting": "alpha 10000",
+      "fit_seconds": 0.183
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 0.1",
+      "fit_seconds": 0.222
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 0.3",
+      "fit_seconds": 0.24
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 1",
+      "fit_seconds": 0.219
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 3",
+      "fit_seconds": 0.221
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 10",
+      "fit_seconds": 0.22
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 30",
+      "fit_seconds": 0.255
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 100",
+      "fit_seconds": 0.231
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 300",
+      "fit_seconds": 0.26
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 1000",
+      "fit_seconds": 0.219
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 3000",
+      "fit_seconds": 0.22
+    },
+    {
+      "model": "ridge",
+      "window": "dev",
+      "setting": "alpha 10000",
+      "fit_seconds": 0.22
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "network",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 517.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "network",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 732.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "network",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 2786.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "network",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 3398.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Tongxiang",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 888.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Tongxiang",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 1520.3
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Tongxiang",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1831.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Tongxiang",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 1359.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Xiuzhou",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 798.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Xiuzhou",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 668.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Xiuzhou",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1610.5
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Xiuzhou",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 4407.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Nanhu",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 584.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Nanhu",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 1229.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Nanhu",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1122.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "dev",
+      "level": "Nanhu",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 714.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "network",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 475.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "network",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 471.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "network",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 897.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "network",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 701.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Tongxiang",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 325.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Tongxiang",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 630.4
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Tongxiang",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1706.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Tongxiang",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 333.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Xiuzhou",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 553.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Xiuzhou",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 775.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Xiuzhou",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 787.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Xiuzhou",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 3938.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Nanhu",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 645.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Nanhu",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 571.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Nanhu",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 528.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold4",
+      "level": "Nanhu",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 937.5
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 627.49
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 201.63
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 207.68
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 815.57
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 318.4
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 226.92
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 227.79
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 234.96
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 276.18
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 321.81
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 356.95
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 379.24
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 161.03
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 203.69
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 163.67
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 219.96
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 189.58
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 261.5
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 342.84
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 189.19
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 240.99
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 180.68
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 221.73
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 281.95
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 147.6
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 187.45
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 182.83
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 165.91
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 694.41
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 548.42
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 232.85
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 142.99
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 154.22
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 324.04
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 181.46
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 203.52
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 121.38
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 169.87
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 118.29
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 296.44
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 272.27
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 144.07
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 106.15
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 90.58
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 89.78
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 154.43
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 128.52
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 115.98
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 51.82
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 56.28
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 45.85
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 67.06
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 52.59
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 103.99
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 67.94
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 38.17
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 58.7
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 37.31
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 80.74
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "504 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 31.68
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 310.46
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 174.54
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 292.27
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 592.23
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 385.74
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 201.71
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 112.89
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 118.92
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 122.04
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 361.92
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 236.73
+    },
+    {
+      "model": "gru",
+      "window": "dev",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 379.01
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 114.07
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 172.39
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 149.16
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 129.84
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 273.21
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 549.76
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 137.37
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 103.11
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 289.77
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 121.74
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 140.71
+    },
+    {
+      "model": "gru",
+      "window": "fold4",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 120.24
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "network",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 348.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "network",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 421.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "network",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 809.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "network",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 303.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Tongxiang",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 373.5
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Tongxiang",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 408.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Tongxiang",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1470.3
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Tongxiang",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 235.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Xiuzhou",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 649.4
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Xiuzhou",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 751.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Xiuzhou",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 1096.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Xiuzhou",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 435.5
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Nanhu",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 197.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Nanhu",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 456.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Nanhu",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 508.4
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold3",
+      "level": "Nanhu",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 202.9
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 262.49
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 118.78
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 153.57
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 97.83
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 280.02
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 173.61
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 77.7
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 79.61
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 77.78
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 145.38
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 104.84
+    },
+    {
+      "model": "gru",
+      "window": "fold3",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 110.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "network",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 263.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "network",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 247.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "network",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 461.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "network",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 227.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Tongxiang",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 295.5
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Tongxiang",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 354.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Tongxiang",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 645.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Tongxiang",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 582.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Xiuzhou",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 220.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Xiuzhou",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 425.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Xiuzhou",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 208.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Xiuzhou",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 642.2
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Nanhu",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 108.1
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Nanhu",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 241.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Nanhu",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 246.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold2",
+      "level": "Nanhu",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 179.5
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 80.71
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 113.9
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 286.96
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 88.66
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 90.83
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 217.39
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 65.13
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 50.73
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 90.56
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 85.02
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 98.5
+    },
+    {
+      "model": "gru",
+      "window": "fold2",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 54.71
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "network",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 131.3
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "network",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 123.4
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "network",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 68.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "network",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 212.7
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Tongxiang",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 193.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Tongxiang",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 207.3
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Tongxiang",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 564.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Tongxiang",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 491.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Xiuzhou",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 125.8
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Xiuzhou",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 111.5
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Xiuzhou",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 156.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Xiuzhou",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 279.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Nanhu",
+      "setting": "(2,0,1)(0,1,1)24",
+      "fit_seconds": 127.0
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Nanhu",
+      "setting": "(3,0,1)(0,1,1)24",
+      "fit_seconds": 121.9
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Nanhu",
+      "setting": "(2,0,2)(0,1,1)24",
+      "fit_seconds": 173.6
+    },
+    {
+      "model": "sarimax_cal",
+      "window": "fold1",
+      "level": "Nanhu",
+      "setting": "(3,0,2)(0,1,1)24",
+      "fit_seconds": 189.0
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 29.33
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 28.34
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 24.83
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 44.48
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 91.92
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 16 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 29.21
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 0,
+      "fit_seconds": 24.06
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 1,
+      "fit_seconds": 38.5
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.2",
+      "seed": 2,
+      "fit_seconds": 20.94
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 0,
+      "fit_seconds": 25.44
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 1,
+      "fit_seconds": 26.76
+    },
+    {
+      "model": "gru",
+      "window": "fold1",
+      "setting": "336 h, 8 units, dropout 0.4",
+      "seed": 2,
+      "fit_seconds": 36.63
+    }
+  ],
+  "fold_wall_seconds": 1549.5,
+  "fold_seconds": [
+    {
+      "method": "ridge",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "all",
+      "fit_seconds": 0.095,
+      "forecast_seconds": 0.022,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "initial",
+      "fold": 1,
+      "unit": "all",
+      "fit_seconds": 0.095,
+      "forecast_seconds": 0.022,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "all",
+      "fit_seconds": 0.163,
+      "forecast_seconds": 0.02,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "initial",
+      "fold": 2,
+      "unit": "all",
+      "fit_seconds": 0.133,
+      "forecast_seconds": 0.017,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "all",
+      "fit_seconds": 0.168,
+      "forecast_seconds": 0.017,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "initial",
+      "fold": 3,
+      "unit": "all",
+      "fit_seconds": 0.168,
+      "forecast_seconds": 0.017,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "all",
+      "fit_seconds": 0.206,
+      "forecast_seconds": 0.016,
+      "n_params": null
+    },
+    {
+      "method": "ridge",
+      "version": "initial",
+      "fold": 4,
+      "unit": "all",
+      "fit_seconds": 0.206,
+      "forecast_seconds": 0.016,
+      "n_params": null
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "network",
+      "fit_seconds": 607.654,
+      "forecast_seconds": 16.35,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 4,
+      "unit": "network",
+      "fit_seconds": 607.654,
+      "forecast_seconds": 16.35,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "Tongxiang",
+      "fit_seconds": 1057.706,
+      "forecast_seconds": 49.578,
+      "n_params": 15.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 4,
+      "unit": "Tongxiang",
+      "fit_seconds": 565.627,
+      "forecast_seconds": 16.272,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "Xiuzhou",
+      "fit_seconds": 997.183,
+      "forecast_seconds": 39.985,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 4,
+      "unit": "Xiuzhou",
+      "fit_seconds": 806.199,
+      "forecast_seconds": 37.903,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "Nanhu",
+      "fit_seconds": 358.992,
+      "forecast_seconds": 32.254,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 4,
+      "unit": "Nanhu",
+      "fit_seconds": 358.992,
+      "forecast_seconds": 32.254,
+      "n_params": 13.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "seed 0",
+      "fit_seconds": 277.614,
+      "forecast_seconds": 0.101,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "seed 1",
+      "fit_seconds": 210.038,
+      "forecast_seconds": 0.044,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "seed 2",
+      "fit_seconds": 219.523,
+      "forecast_seconds": 0.047,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "seed 3",
+      "fit_seconds": 588.806,
+      "forecast_seconds": 0.047,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 4,
+      "unit": "seed 4",
+      "fit_seconds": 301.199,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 4,
+      "unit": "seed 0",
+      "fit_seconds": 663.226,
+      "forecast_seconds": 0.098,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 4,
+      "unit": "seed 1",
+      "fit_seconds": 588.341,
+      "forecast_seconds": 0.101,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 4,
+      "unit": "seed 2",
+      "fit_seconds": 506.416,
+      "forecast_seconds": 0.042,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 4,
+      "unit": "seed 3",
+      "fit_seconds": 246.428,
+      "forecast_seconds": 0.044,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 4,
+      "unit": "seed 4",
+      "fit_seconds": 339.103,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "network",
+      "fit_seconds": 777.3,
+      "forecast_seconds": 16.481,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 3,
+      "unit": "network",
+      "fit_seconds": 632.033,
+      "forecast_seconds": 13.763,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "Tongxiang",
+      "fit_seconds": 391.288,
+      "forecast_seconds": 28.324,
+      "n_params": 15.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 3,
+      "unit": "Tongxiang",
+      "fit_seconds": 585.004,
+      "forecast_seconds": 32.899,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "Xiuzhou",
+      "fit_seconds": 524.034,
+      "forecast_seconds": 13.688,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 3,
+      "unit": "Xiuzhou",
+      "fit_seconds": 524.034,
+      "forecast_seconds": 13.688,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "Nanhu",
+      "fit_seconds": 957.793,
+      "forecast_seconds": 24.318,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 3,
+      "unit": "Nanhu",
+      "fit_seconds": 707.423,
+      "forecast_seconds": 33.805,
+      "n_params": 13.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "seed 0",
+      "fit_seconds": 318.098,
+      "forecast_seconds": 0.175,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "seed 1",
+      "fit_seconds": 618.035,
+      "forecast_seconds": 0.16,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "seed 2",
+      "fit_seconds": 556.783,
+      "forecast_seconds": 0.143,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "seed 3",
+      "fit_seconds": 177.339,
+      "forecast_seconds": 0.068,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 3,
+      "unit": "seed 4",
+      "fit_seconds": 440.791,
+      "forecast_seconds": 0.067,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 3,
+      "unit": "seed 0",
+      "fit_seconds": 459.861,
+      "forecast_seconds": 0.045,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 3,
+      "unit": "seed 1",
+      "fit_seconds": 118.411,
+      "forecast_seconds": 0.047,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 3,
+      "unit": "seed 2",
+      "fit_seconds": 253.335,
+      "forecast_seconds": 0.042,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 3,
+      "unit": "seed 3",
+      "fit_seconds": 101.344,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 3,
+      "unit": "seed 4",
+      "fit_seconds": 265.924,
+      "forecast_seconds": 0.099,
+      "n_params": 15816.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "network",
+      "fit_seconds": 507.174,
+      "forecast_seconds": 32.998,
+      "n_params": 15.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 2,
+      "unit": "network",
+      "fit_seconds": 379.227,
+      "forecast_seconds": 10.995,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "Tongxiang",
+      "fit_seconds": 288.487,
+      "forecast_seconds": 26.937,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 2,
+      "unit": "Tongxiang",
+      "fit_seconds": 288.487,
+      "forecast_seconds": 26.937,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "Xiuzhou",
+      "fit_seconds": 360.238,
+      "forecast_seconds": 11.987,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 2,
+      "unit": "Xiuzhou",
+      "fit_seconds": 554.743,
+      "forecast_seconds": 12.71,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "Nanhu",
+      "fit_seconds": 239.653,
+      "forecast_seconds": 11.096,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 2,
+      "unit": "Nanhu",
+      "fit_seconds": 239.653,
+      "forecast_seconds": 11.096,
+      "n_params": 13.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "seed 0",
+      "fit_seconds": 97.698,
+      "forecast_seconds": 0.054,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "seed 1",
+      "fit_seconds": 110.44,
+      "forecast_seconds": 0.057,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "seed 2",
+      "fit_seconds": 231.467,
+      "forecast_seconds": 0.103,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "seed 3",
+      "fit_seconds": 109.656,
+      "forecast_seconds": 0.055,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 2,
+      "unit": "seed 4",
+      "fit_seconds": 307.863,
+      "forecast_seconds": 0.111,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 2,
+      "unit": "seed 0",
+      "fit_seconds": 96.721,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 2,
+      "unit": "seed 1",
+      "fit_seconds": 155.595,
+      "forecast_seconds": 0.127,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 2,
+      "unit": "seed 2",
+      "fit_seconds": 342.762,
+      "forecast_seconds": 0.046,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 2,
+      "unit": "seed 3",
+      "fit_seconds": 227.681,
+      "forecast_seconds": 0.099,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 2,
+      "unit": "seed 4",
+      "fit_seconds": 316.224,
+      "forecast_seconds": 0.045,
+      "n_params": 15816.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "network",
+      "fit_seconds": 346.709,
+      "forecast_seconds": 8.833,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 1,
+      "unit": "network",
+      "fit_seconds": 167.365,
+      "forecast_seconds": 8.523,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "Tongxiang",
+      "fit_seconds": 160.418,
+      "forecast_seconds": 8.603,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 1,
+      "unit": "Tongxiang",
+      "fit_seconds": 160.418,
+      "forecast_seconds": 8.603,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "Xiuzhou",
+      "fit_seconds": 111.9,
+      "forecast_seconds": 9.632,
+      "n_params": 14.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 1,
+      "unit": "Xiuzhou",
+      "fit_seconds": 202.761,
+      "forecast_seconds": 8.753,
+      "n_params": 13.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "Nanhu",
+      "fit_seconds": 280.093,
+      "forecast_seconds": 10.076,
+      "n_params": 15.0
+    },
+    {
+      "method": "sarimax_cal",
+      "version": "initial",
+      "fold": 1,
+      "unit": "Nanhu",
+      "fit_seconds": 86.614,
+      "forecast_seconds": 8.56,
+      "n_params": 13.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "seed 0",
+      "fit_seconds": 176.417,
+      "forecast_seconds": 0.055,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "seed 1",
+      "fit_seconds": 187.049,
+      "forecast_seconds": 0.06,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "seed 2",
+      "fit_seconds": 96.861,
+      "forecast_seconds": 0.057,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "seed 3",
+      "fit_seconds": 133.76,
+      "forecast_seconds": 0.056,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "tuned",
+      "fold": 1,
+      "unit": "seed 4",
+      "fit_seconds": 93.652,
+      "forecast_seconds": 0.057,
+      "n_params": 14512.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 1,
+      "unit": "seed 0",
+      "fit_seconds": 75.456,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 1,
+      "unit": "seed 1",
+      "fit_seconds": 64.549,
+      "forecast_seconds": 0.044,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 1,
+      "unit": "seed 2",
+      "fit_seconds": 82.414,
+      "forecast_seconds": 0.044,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 1,
+      "unit": "seed 3",
+      "fit_seconds": 118.111,
+      "forecast_seconds": 0.043,
+      "n_params": 15816.0
+    },
+    {
+      "method": "gru",
+      "version": "initial",
+      "fold": 1,
+      "unit": "seed 4",
+      "fit_seconds": 97.852,
+      "forecast_seconds": 0.041,
+      "n_params": 15816.0
+    }
+  ],
+  "test_wall_seconds": 508.6,
+  "test_seconds": [
+    {
+      "method": "sarimax_cal",
+      "unit": "network",
+      "fit_seconds": 488.8,
+      "forecast_seconds": 19.6
+    },
+    {
+      "method": "sarimax_cal",
+      "unit": "Tongxiang",
+      "fit_seconds": 437.2,
+      "forecast_seconds": 19.0
+    },
+    {
+      "method": "sarimax_cal",
+      "unit": "Xiuzhou",
+      "fit_seconds": 479.2,
+      "forecast_seconds": 19.0
+    },
+    {
+      "method": "sarimax_cal",
+      "unit": "Nanhu",
+      "fit_seconds": 451.2,
+      "forecast_seconds": 19.3
+    },
+    {
+      "method": "gru",
+      "unit": "seed 0",
+      "fit_seconds": 137.0,
+      "forecast_seconds": 0.0
+    },
+    {
+      "method": "gru",
+      "unit": "seed 1",
+      "fit_seconds": 203.0,
+      "forecast_seconds": 0.0
+    },
+    {
+      "method": "gru",
+      "unit": "seed 2",
+      "fit_seconds": 137.9,
+      "forecast_seconds": 0.0
+    },
+    {
+      "method": "gru",
+      "unit": "seed 3",
+      "fit_seconds": 220.5,
+      "forecast_seconds": 0.0
+    },
+    {
+      "method": "gru",
+      "unit": "seed 4",
+      "fit_seconds": 133.6,
+      "forecast_seconds": 0.0
+    }
+  ],
+  "ridge_test_fit_seconds": 0.248,
+  "test_retrain_seconds": {
+    "ridge": 0.25,
+    "sarimax_cal": 1856.4,
+    "gru": 166.4
+  },
+  "python": "3.12.3",
+  "packages": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "statsmodels": "0.15.0",
+    "torch": "2.15.0+cpu",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  }
+}

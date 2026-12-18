@@ -1,0 +1,11 @@
+rank,date,weekday,day_type,note,observed_total,forecast_total,error,abs_error
+1,2021-11-08,Monday,normal weekday,,976,746.3,-229.7,229.7
+2,2021-10-07,Thursday,holiday,National Day,806,988.8,182.8,182.8
+3,2021-11-22,Monday,normal weekday,,982,837.2,-144.8,144.8
+4,2021-12-01,Wednesday,normal weekday,,961,819.1,-141.9,141.9
+5,2021-12-26,Sunday,weekend,,972,833.9,-138.1,138.1
+6,2021-11-09,Tuesday,normal weekday,,981,847.3,-133.7,133.7
+7,2021-11-16,Tuesday,normal weekday,,920,787.8,-132.2,132.2
+8,2021-10-16,Saturday,weekend,,1055,924.0,-131.0,131.0
+9,2021-10-21,Thursday,normal weekday,,1029,900.7,-128.3,128.3
+10,2021-12-09,Thursday,normal weekday,,789,912.6,123.6,123.6

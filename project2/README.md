@@ -1,7 +1,7 @@
 # Project 2 — Day-Ahead Forecasting of EV Charging Demand
 
 Forecast the number of charging sessions starting in each of the next 24 hours, for the whole network and for each
-of the three districts. The latest statement is [TP2-MINDD2026_27-Task1+2+3+4.pdf](TP2-MINDD2026_27-Task1+2+3+4.pdf), and
+of the three districts. The latest statement is [TP2-MINDD2026_27-Task1+2+3+4+5.pdf](TP2-MINDD2026_27-Task1+2+3+4+5.pdf), and
 the latest version of the statement is the source of requirements.
 
 ## Layout
@@ -12,8 +12,9 @@ the latest version of the statement is the source of requirements.
 | `Task2.ipynb` | Task 2: statistical models (ETS, SARIMA, SARIMAX with calendar inputs and with temperature, MSTL + ARIMA) scored under the Task 1 protocol |
 | `Task3.ipynb` | Task 3: machine learning models (Ridge, k-NN, decision tree, random forest, gradient boosting) on features known at midnight, compared with Task 2 and the baselines |
 | `Task4.ipynb` | Task 4: LSTM and GRU networks, the comparison of all paradigms against the baselines, the recommendation and the single scoring of the test quarter |
+| `Task5.ipynb` | Task 5: tuning of ridge, sarimax_cal and GRU, selection of the final solution, its freeze record and the test evaluation (a disclosed second look at the test quarter), with stability, regime, cost, bias and consistency analyses |
 | `prepared/` | Small files the notebooks save for one another. Never edited by hand |
-| `docs/` | Plan, memory, the LaTeX report (`docs/report/`) and the built reports `docs/TASK1_REPORT.pdf`, `docs/TASK2_REPORT.pdf`, `docs/TASK3_REPORT.pdf` and `docs/TASK4_REPORT.pdf` |
+| `docs/` | Plan, memory, the LaTeX report (`docs/report/`) and the built reports `docs/TASK1_REPORT.pdf` to `docs/TASK4_REPORT.pdf`; `docs/TASK5_REPORT.pdf` is the final report |
 | `requirements.txt` | Pinned dependencies for this project (Python 3.12) |
 | `Charging_Data.csv` | Dataset from Moodle, placed here and never committed |
 
@@ -28,6 +29,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 Task3.ipynb
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=7200 Task4.ipynb
+../.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 Task5.ipynb
 ```
 
 `requirements.txt` installs the CPU build of PyTorch 2.15.0 from the PyTorch package index, which it names with
@@ -143,6 +145,47 @@ complete run, on 2026-12-03, is the test evaluation of record; later runs reprod
 | `task4_run_info.json` | Run date, section times, run times, core count and package versions |
 | `task4_forecasts.csv.gz`, `task4_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
 | `figures_task4/` | Notebook figures, partly copied into `docs/report/figures/` with a `t4_` prefix |
+
+## Task 5 notebook and files
+
+`Task5.ipynb` has 16 sections: setup; inputs from Tasks 1 to 4 and the scoring check; rules fixed before any score;
+search spaces; inner search in five windows; refits in the four folds; tuned against initial; selection of the final
+solution; freeze record; test evaluation; temporal stability and demand regimes; computation and operational impact;
+diagnostic error analysis; network and district consistency; saved files and integrity checks; synthesis and decision
+log. It reads the Task 1 to Task 4 files unchanged and checks their SHA-256 at the start and the end of the run. The
+Task 4 test files and `Charging_Data.csv` are only hashed until the Task 5 freeze record is written; the test quarter
+was scored once in Task 4, so the Task 5 scoring is a disclosed second look under constitution 2.2.0. The first
+complete run, on 2026-12-14, is the Task 5 test evaluation of record; later runs reproduce it, and a rerun with other
+choices stops before the test.
+
+| File | Purpose |
+| --- | --- |
+| `task5_search.csv` | Every searched point in the five windows (ridge 55, sarimax_cal 80, GRU 120 rows), with inner MASE, the chosen point and edge flags |
+| `task5_choices.csv` | The setting each window chose per model and level, beside the initial setting, with the unstable axes |
+| `task5_tuning.csv` | Tuned against initial on the four folds: primary MASE, per fold, cells and folds won, gain verdict, kept version |
+| `task5_scores.csv` | MAE, RMSE and MASE of the three tuned versions by level, fold and horizon (GRU as the seed mean) |
+| `task5_scores_seed.csv` | The same errors of the tuned GRU for each of the five seeds |
+| `task5_scores_by_period.csv` | Validation errors of the kept versions by month and by day type |
+| `task5_selection.csv` | Steps of the selection walk and the stability profile of the selected solution |
+| `task5_profiles.csv` | Fitted parameters, training and forecast seconds, refit plan, cost at 30 districts and interpretability |
+| `task5_freeze.json` | Final solution, competitors, verdicts, selection steps, regimes and rules with their SHA-256, written before the test is read |
+| `task5_test_scores.csv` | Test MAE, RMSE and MASE of the six retrained methods by level and horizon |
+| `task5_test_scores_by_period.csv` | The same test errors by week, month, day type, National Day week and demand regime |
+| `task5_bias.csv` | Signed errors of the final solution by group, on validation and test, with the failure-mode flags |
+| `task5_worst_days.csv` | The ten test days with the largest network error |
+| `task5_consistency.csv` | Network forecast against the sum of the district forecasts, by hour and daily total, and both scored |
+| `task5_results.json` | The numbers quoted in the notebook and the report |
+| `task5_decision_log.csv` | Decisions D54 to D72 with their evidence |
+| `task5_learned_operations_ledger.csv` | Scales, scalers, fits, stop epochs and inner-split choices with their windows |
+| `task5_input_checksums.json` | SHA-256 of every Task 1 to Task 4 file and of `Charging_Data.csv`, at the start and the end of the run |
+| `task5_run_info.json` | Run date, section times, search, fold and test run times, core count and package versions |
+| `task5_forecasts.csv.gz`, `task5_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
+| `figures_task5/` | Notebook figures, copied into `docs/report/figures/` with a `t5_` prefix |
+
+## Final submission
+
+The five notebooks (`Task1.ipynb` to `Task5.ipynb`), the final report `docs/TASK5_REPORT.pdf`, the `prepared/` folder
+and `requirements.txt`. The dataset is not included.
 
 ## Dataset
 

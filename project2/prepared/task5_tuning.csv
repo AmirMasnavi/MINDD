@@ -1,0 +1,4 @@
+model,primary_initial,primary_tuned,difference,mase_fold1_initial,mase_fold2_initial,mase_fold3_initial,mase_fold4_initial,mase_fold1_tuned,mase_fold2_tuned,mase_fold3_tuned,mase_fold4_tuned,cells_won,cells_tied,folds_won,seed_sd,gain_rule_met,kept_version
+ridge,0.758902,0.759304,0.000403,0.764215,0.622397,0.750414,0.89858,0.764215,0.624008,0.750414,0.89858,2,12,0,,False,initial
+sarimax_cal,0.753575,0.753913,0.000339,0.76794,0.618863,0.743199,0.884297,0.769307,0.618847,0.743237,0.884262,4,6,2,,False,initial
+gru,0.764716,0.763332,-0.001383,0.77536,0.629348,0.755315,0.89884,0.775327,0.629612,0.752527,0.895863,11,0,3,0.002421,True,tuned

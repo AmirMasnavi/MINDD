@@ -1,6 +1,6 @@
 # Work plan
 
-Project 2 asks (statement `TP2-MINDD2026_27-Task1.pdf`, Section 2):
+Project 2 asks (statement `TP2-MINDD2026_27-Task1+2+3+4+5.pdf`, Section 2):
 
 > To what extent can historical charging activity, temporal patterns, and other relevant information be used to
 > accurately forecast hourly electric-vehicle charging demand over the next 24 hours, at both network and district
@@ -113,6 +113,36 @@ These come from the Task 4 specification and its clarifications (2026-12-03). Th
   the RNN candidate) are retrained on 2020-04-01 to 2021-09-30 and scored once on 2021-10-01 to 2021-12-31.
 - PyTorch 2.15.0 (CPU build) is added to `requirements.txt` (D40).
 - Notebook and report use impersonal voice.
+
+## Task 5 deliverables
+
+| Deliverable | Content | Owner / reviewer | Status |
+| --- | --- | --- | --- |
+| `Task5.ipynb` | Inputs and scoring check, rules fixed before any score, search spaces, nested inner search in five windows, refits in the four folds, tuned against initial, selection, freeze record, test evaluation (second look), stability and demand regimes, computation and operational impact, error diagnostics, network and district consistency, saved files, synthesis | TBD / TBD | In progress |
+| `prepared/task5_*` | Search, choices, tuning, scores (also per seed and by period), selection, profiles, freeze record, test scores (also by period), bias, worst days, consistency, results, run information, decision log (D54 to D72), ledger, input checksums, figures; the two forecast files are regenerated and not committed | TBD / TBD | In progress |
+| Task 5 chapter in `docs/report/main.tex` and `docs/TASK5_REPORT.pdf` | Task 5 chapter, the final Synthesis and the declaration on the use of AI tools | TBD / TBD | In progress |
+
+## Decisions fixed before the Task 5 modelling
+
+These come from the Task 5 specification and its clarifications (2026-12-14). The notebook writes them into
+`prepared/task5_decision_log.csv` when it runs.
+
+- The Task 1 protocol and the Task 2 to 4 results are reused unchanged. Weather stays out of the inputs (D23).
+- Three models are tuned, one per paradigm: ridge, sarimax_cal and gru.
+- Grid search, nested in five windows (the four fold training windows and the development period), with the last 56
+  days of each window as inner validation and the inner MASE as criterion.
+- Search spaces: ridge alpha from 0.1 to 10,000 (11 points); sarimax_cal (p, q) in (2,1), (3,1), (2,2), (3,2) per
+  level; gru lookback 336 or 504 hours, 8 or 16 units, dropout 0.2 or 0.4, with three seeds per point.
+- Gain rule: a tuned model replaces its initial setting only with a lower primary MASE, at least 9 of 16 cells and at
+  least 3 of 4 folds.
+- Selection walk on the kept versions: mean_4w, ridge, sarimax_cal, gru, stepping up only on a lower primary MASE and
+  at least 9 of 16 cells.
+- Demand regimes from the development profile (peak 11:00 to 16:59, night 01:00 to 06:59) and a failure-mode rule
+  (10% relative bias, 60% of errors with the same sign, same sign in validation), both fixed before any score.
+- A Task 5 freeze record is written before the test quarter is read. The test quarter was scored once in Task 4, so the
+  Task 5 scoring is a disclosed second look under constitution 2.2.0; the Task 4 test files are not opened before the
+  freeze.
+- No new package. Notebook and report use impersonal voice.
 
 ## Source fingerprints (SHA-256)
 

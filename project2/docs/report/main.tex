@@ -42,7 +42,8 @@
   \vspace*{2.5cm}
   {\LARGE Project 2 -- Day-Ahead Forecasting of EV Charging Demand\par}
   \vspace{0.3cm}
-  {\Large Report on Tasks 1 to 4: Forecasting Framework, Statistical, Machine Learning and Recurrent Models\par}
+  {\Large Final Report on Tasks 1 to 5: Forecasting Framework, Statistical, Machine Learning and Recurrent Models,\\
+  Optimisation and Final Evaluation\par}
   \vspace{0.6cm}
   {\large MSc in Informatics Engineering\\
   Data Mining (MINDD)\par}
@@ -101,6 +102,14 @@ the baseline hold in every fold, level, horizon, month and day type, while extra
 models brings none. The seasonal ARIMA with calendar inputs is recommended. On the held-out last quarter of 2021 it
 reaches 0.863, Ridge 0.864, the GRU 0.877 and the four-week mean 1.026.
 
+The fifth task tuned the three candidates with a grid search nested in time, so that each fold chose its settings on
+its own training window. Ridge and the seasonal ARIMA kept their settings, and the GRU gained 0.0014 with more
+dropout, within its spread over seeds. The same selection rule chose the seasonal ARIMA with calendar inputs as the
+final solution. A second, disclosed look at the test quarter, made after a new freeze record, gives 0.863 for it,
+0.864 for Ridge and 0.872 for the tuned GRU. For the whole network the final solution misses by 6.1 sessions per hour
+and by 6.4\% of the daily total, tends to under-forecast as demand grows, and its network forecast exceeds the sum of
+its district forecasts by about 30 sessions a day.
+
 \tableofcontents
 \listoffigures
 \listoftables
@@ -149,15 +158,18 @@ made, what it may use, and how it is scored. No model is trained in Task 1. The 
 later tasks read unchanged, and three simple baselines set the bar the models must clear. Task 2 fits statistical
 time-series models under that protocol and compares them with the baselines. Task 3 trains machine learning models on
 features known at midnight and compares them with both. Task 4 trains two recurrent neural networks, compares all
-paradigms against the baselines and scores the candidates once on the test quarter.
+paradigms against the baselines and scores the candidates once on the test quarter. Task 5 tunes the candidate of
+each paradigm, selects the final solution by a rule fixed in advance and evaluates it on the test quarter, a second
+look at that quarter disclosed as such, with an analysis of its errors by period, demand regime and level.
 
 Chapter~\ref{ch:data} describes the file, the test period, the audit and the hourly series. Chapter~\ref{ch:eda}
 explores the series. Chapter~\ref{ch:formulation} defines the forecasting problem and Chapter~\ref{ch:protocol} the
 evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2,
 Chapter~\ref{ch:ml} the machine learning models of Task 3, Chapter~\ref{ch:rnn} the recurrent networks, the
-comparison of the paradigms and the test of Task 4, and Chapter~\ref{ch:synthesis} brings the results together.
-Every number comes from the notebooks of the four tasks (\texttt{project2/Task1.ipynb} to \texttt{Task4.ipynb}), and
-every decision is in their decision logs.
+comparison of the paradigms and the test of Task 4, Chapter~\ref{ch:final} the optimisation, selection and final
+evaluation of Task 5, and Chapter~\ref{ch:synthesis} brings the results together. Every number comes from the notebooks
+of the five tasks (\texttt{project2/Task1.ipynb} to \texttt{Task5.ipynb}), and every decision is in their decision
+logs.
 
 %-------------------------------------------------------------- 2
 \chapter{Data and Hourly Series}\label{ch:data}
@@ -1364,6 +1376,356 @@ reproduce it, and no choice was changed after it.
 \end{figure}
 
 %-------------------------------------------------------------- 9
+\chapter{Optimisation, Selection and Final Evaluation}\label{ch:final}
+
+Task 5 asks to refine the most promising models, select a final operational solution and evaluate it thoroughly on
+the unseen test period~\cite{brief}. The protocol of Task 1 and the results and settings of Tasks 2 to 4 are used
+unchanged; the saved score files reproduce the primary \ac{MASE} of the four-week mean (0.8691), \col{sarimax_cal}
+(0.7536), Ridge (0.7589) and the \ac{GRU} (0.7647) before any model is fitted. Three models are tuned, one per
+paradigm: Ridge, \col{sarimax_cal} and the \ac{GRU}, the candidates the Task 4 recommendation compared. Every rule that
+can pick a setting, a version or the final solution was written into the decision log before the first Task 5 score
+was computed, and the notebook checks this order from its run record.
+
+The test quarter had already been scored once, in Task 4, and the data end on 2021-12-31, so no fresh period exists.
+The Task 5 test scoring is therefore a second look at the same quarter, disclosed as such. It follows four conditions
+added to the project constitution for this case: a new freeze record is written before the test is read, every
+selection rule is logged before any Task 5 score, the Task 4 test files are only hashed until that freeze and inform no
+choice, and the second look is stated in the notebook, in this chapter and in the limitations of the Synthesis.
+
+\section{Search strategy and spaces}\label{sec:final-search}
+
+The settings are chosen by grid search with a held-out part, the form of model selection the course evaluation
+deck describes~\cite{mindd04}. The search is nested in time. Each of five windows, the four fold training windows and
+the whole development period, keeps its last 56 days as an inner validation part and trains on the days before them,
+from 2020-04-01. Networks stop early on the last 56 days of that inner training part and are then retrained on all
+of it, as in Task 4. Each window keeps the point with the lowest inner \ac{MASE}, the primary-score rule on its inner
+validation part with scales from its inner training hours. A fold's validation quarter therefore never steers the
+setting that is later scored on it, and the development window gives the setting of the test retrain. This nested
+rolling-origin form is not covered in class and was found through research~\cite{tashman2000,bergmeir2012}. For
+\ac{SARIMAX} the inner \ac{MASE} replaces \ac{AIC}, because the target is the 24-hour forecast from 00:00, and Task 2
+found \ac{AIC} gaps under 2 between neighbouring orders.
+
+Each space extends the earlier grid in the direction where the earlier choice sat on its edge and keeps the initial
+setting as one of its points. Ridge takes alpha from 0.1 to 10,000 in half-decade steps (11 points), since the Task 3
+inner \ac{MASE} fell all the way to alpha 100. \col{sarimax_cal} takes $(p, q)$ in (2,1), (3,1), (2,2) and (3,2) with
+the seasonal part $(0,1,1)_{24}$ and the eight calendar columns kept, chosen per level. The \ac{GRU} keeps the
+same-hour base and crosses lookback 336 or 504 hours, 16 or 8 units and dropout 0.2 or 0.4, with three seeds per
+point; with about 15,800 weights against 732 to 1,824 training samples, the narrower layer and higher dropout probe
+the overfitting side. A larger random search~\cite{bergstra2012} pays off in larger spaces than these 4 to 11 points.
+The search has 255 fits and runs; all completed.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Setting chosen by each window of the nested search; SARIMAX orders are $(p, 0, q)(0,1,1)_{24}$, written
+  $(p, q)$, and GRU settings as lookback / units / dropout}
+  \label{tab:final-choices}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    Model & Level & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Development \\
+    \midrule
+    Ridge (alpha)        & all       & 100 & 30 & 100 & 100 & 300 \\
+    \col{sarimax_cal}    & network   & (3,1) & (3,2) & (2,2) & (2,1) & (2,1) \\
+                         & Tongxiang & (2,1) & (2,1) & (3,2) & (3,2) & (3,2) \\
+                         & Xiuzhou   & (2,2) & (3,1) & (2,1) & (2,2) & (2,2) \\
+                         & Nanhu     & (3,2) & (2,1) & (2,2) & (2,1) & (2,2) \\
+    \ac{GRU}             & all       & 504/8/0.4 & 504/8/0.4 & 504/16/0.4 & 336/16/0.4 & 336/8/0.4 \\
+    \midrule
+    \multicolumn{2}{l}{Initial setting} & \multicolumn{5}{l}{Ridge alpha 100; (2,1) at every level; \ac{GRU} 336/16/0.2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The windows do not agree on one setting (Table~\ref{tab:final-choices} and Figure~\ref{fig:final-search}). Ridge's
+inner \ac{MASE} is U-shaped in every window, lowest between alpha 30 and 300, so the old edge at 100 was already close
+to the minimum, and 10,000 is far worse (0.9107 against 0.8610 in fold 1). The \ac{SARIMAX} order changes with window
+and level: 13 of the 20 choices differ from (2,0,1), and both $p$ and $q$ take both of their values across the four
+fold windows at every level. The gaps behind these choices are small, at most 0.019 in inner \ac{MASE} between the
+four orders of one window and level and mostly under 0.003. Every window chose dropout 0.4 for the \ac{GRU}, while
+lookback and width go either way, and the chosen point beats the initial one by 0.0006 to 0.0071, about the size of
+the mean seed standard deviation inside a point (0.002 to 0.005). Fold 3's inner validation holds the 2021 Spring
+Festival. Chosen points on the outer edge of a space are reported and the spaces were not extended, since a second
+extension would be steered by results already seen.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_05_1_search.png}
+  \caption{Inner MASE of the search in the five windows: Ridge against $\log_{10}$ alpha, SARIMAX orders relative to
+  (2,0,1) per level, and GRU points relative to the initial point with the range over three seeds}
+  \label{fig:final-search}
+\end{figure}
+
+\section{Tuned against initial}\label{sec:final-gain}
+
+Each tuned model is refitted in each fold with the setting its own fold window chose, and where that setting differs
+from the initial one, the initial setting is refitted too. Every refit at an initial setting reproduces the earlier
+score of its cell to six decimals (2,688 score rows), so the code is the same as in Tasks 2 to 4 and any difference
+comes from the setting. The gain rule, fixed before the search, keeps a tuned version only if its primary \ac{MASE}
+is lower, it is lower in at least 9 of the 16 (level, fold) cells and in at least 3 of the 4 folds. The last condition
+adds the stability the statement asks for, since a gain in one quarter could fill the cell count alone.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Tuned against initial on the four validation quarters: primary MASE, MASE per fold, cells and folds where
+  the tuned version is lower, and the gain verdict (GRU: means over five seeds)}
+  \label{tab:final-gain}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llrrrrrrrl}
+    \toprule
+    Model & Version & Primary & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Cells & Folds & Kept \\
+    \midrule
+    Ridge             & initial & 0.7589 & 0.7642 & 0.6224 & 0.7504 & 0.8986 &    &   &  \\
+                      & tuned   & 0.7593 & 0.7642 & 0.6240 & 0.7504 & 0.8986 & 2 (12 tied) & 0 & initial \\
+    \col{sarimax_cal} & initial & 0.7536 & 0.7679 & 0.6189 & 0.7432 & 0.8843 &    &   &  \\
+                      & tuned   & 0.7539 & 0.7693 & 0.6188 & 0.7432 & 0.8843 & 4 (6 tied) & 2 & initial \\
+    \ac{GRU}          & initial & 0.7647 & 0.7754 & 0.6293 & 0.7553 & 0.8988 &    &   &  \\
+                      & tuned   & 0.7633 & 0.7753 & 0.6296 & 0.7525 & 0.8959 & 11 & 3 & tuned \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Tuning brought no gain for Ridge or \col{sarimax_cal} (Table~\ref{tab:final-gain}). Ridge kept alpha 100 in three
+fold windows, so 12 of its cells are unchanged, and alpha 30 makes fold 2 slightly worse; the per-level
+\ac{SARIMAX} orders win 4 cells and lose 6. Both keep their initial settings, and their scores stay those of Tasks 2
+and 3. The \ac{GRU} gains 0.0014, in 11 cells and 3 folds, so the tuned version is kept. The gain is about the size of
+the seed standard deviation of its primary score (0.0024 tuned, 0.0012 initial), comes mostly from folds 3 and 4, and
+appears at every level (0.0008 to 0.0022). Optimisation therefore gave no meaningful gain for two of the three models
+and a small, mostly stable one for the third: the earlier settings were already close to the best points of these
+grids (Figure~\ref{fig:final-gain}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_07_1_tuned_vs_initial.png}
+  \caption{MASE per fold of the initial and tuned versions of each model, with the range over five seeds for the GRU}
+  \label{fig:final-gain}
+\end{figure}
+
+\section{Selection of the final solution}\label{sec:final-selection}
+
+The final solution is chosen by the walk of Task 4 on the kept versions: from the four-week mean through Ridge and
+\col{sarimax_cal} to the \ac{GRU}, the measured order of cost and complexity, stepping up only with a lower primary
+\ac{MASE} and a lower \ac{MASE} in at least 9 of the 16 cells. The walk steps to Ridge (0.7589 against 0.8691, 16
+cells) and to \col{sarimax_cal} (0.7536 against 0.7589, 10 cells) and stops there: the tuned \ac{GRU} reaches 0.7633
+but is lower than \col{sarimax_cal} in only 2 cells. The final solution is \col{sarimax_cal} at its initial order,
+$(2,0,1)(0,1,1)_{24}$ with calendar inputs at every level, refitted once per quarter on all data from 2020-04-01 and
+updated every day from the hours before midnight. Ridge and the tuned \ac{GRU} go to the test as its competitors.
+
+\begin{table}[!htb]
+  \centering\footnotesize
+  \caption{Profile of the kept candidates on the four validation quarters and their cost in seconds (one refit of all four levels,
+  one seed for the GRU; 30 districts estimated linearly in the number of levels or samples)}
+  \label{tab:final-profile}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Method & Primary & Worst fold & Fold sd & Worst month & Parameters & Refit (s) & 30 districts (s) \\
+    \midrule
+    Ridge             & 0.7589 & 4: 0.8986 & 0.1129 & 2021-09: 0.9899 & 210    & 0.15 & 1.2 \\
+    \col{sarimax_cal} & 0.7536 & 4: 0.8843 & 0.1089 & 2021-09: 0.9755 & 52     & 1,717 & 13,303 \\
+    \ac{GRU} (tuned)  & 0.7633 & 4: 0.8959 & 0.1091 & 2021-09: 0.9838 & 14,512 & 263 & 2,036 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The profile weighs what the walk does not measure (Table~\ref{tab:final-profile}, Figure~\ref{fig:final-selection}).
+\col{sarimax_cal} is the most stable of the three, with the lowest fold standard deviation, and none of the three loses
+a cell to the four-week mean. All three have their worst fold and month at the end of the development period, when
+demand grew fastest. Its 52 coefficients can be read as one equation per level. Its cost is the refit: about
+29 minutes of CPU per quarter for four levels against under a second for Ridge, and about 3.7 hours with 30
+districts, which still fits in a nightly batch. Ridge remains the low-cost alternative, 0.0053 behind on validation.
+The winning validation score is slightly optimistic, because the same folds also served to choose between candidates.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.75\textwidth]{t5_08_1_selection.png}
+  \caption{Validation primary MASE against training seconds per refit (log scale), with the steps of the selection
+  walk}
+  \label{fig:final-selection}
+\end{figure}
+
+Every choice above, together with the regime bands and the diagnostic rules of the next sections, was saved in a
+freeze record with its SHA-256 before the transaction file was parsed for the test.
+
+\section{Test evaluation by level and horizon}\label{sec:final-test}
+
+The series rebuilt from the transaction file to 2021-12-31 matches the Task 1 development series and the Task 4 test
+series exactly. Six methods were retrained on 2020-04-01 to 2021-09-30 with the frozen settings: the three baselines,
+Ridge (alpha 100), \col{sarimax_cal} at $(2,0,1)(0,1,1)_{24}$ and the tuned \ac{GRU} (336 hours, 8 units, dropout 0.4)
+with five seeds. All four \ac{SARIMAX} fits converged and all five seeds completed. The scales are the seasonal naive
+error on the development period, as in Task 4. The five methods kept at their Task 4 settings reproduce their Task 4
+test scores to six decimals; those Task 4 numbers were opened only after the freeze record.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Test MASE of the six methods, overall, per level and in the National Day week, beside the validation score
+  (second look at the test quarter)}
+  \label{tab:final-test}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Primary MASE} & \multicolumn{4}{c}{Test MASE per level} & \multicolumn{2}{c}{Test, period} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+    Method & Valid. & Test & Network & Tongx. & Xiuzh. & Nanhu & 1--7 Oct & Rest \\
+    \midrule
+    \col{sarimax_cal}     & 0.7536 & \textbf{0.8627} & 0.8568 & \textbf{0.8026} & 0.9514 & 0.8399 & 1.0548 & \textbf{0.8469} \\
+    Ridge                 & 0.7589 & 0.8642 & \textbf{0.8515} & 0.8129 & \textbf{0.9478} & 0.8446 & \textbf{1.0415} & 0.8496 \\
+    \ac{GRU} (tuned)      & 0.7633 & 0.8724 & 0.8899 & 0.8108 & 0.9607 & \textbf{0.8282} & 1.0627 & 0.8567 \\
+    Four-week mean        & 0.8691 & 1.0260 & 1.0097 & 0.8932 & 1.0908 & 1.1103 & 1.1845 & 1.0129 \\
+    Daily seasonal naive  & 0.9999 & 1.1277 & 1.1139 & 1.0908 & 1.2826 & 1.0234 & 1.3564 & 1.1088 \\
+    Weekly seasonal naive & 1.0474 & 1.2317 & 1.2605 & 1.1496 & 1.3300 & 1.1865 & 1.4255 & 1.2157 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The second look gives the same order as the first (Table~\ref{tab:final-test}). \col{sarimax_cal} has the lowest test
+primary \ac{MASE}, 0.8627, Ridge follows at 0.8642 and the tuned \ac{GRU} at 0.8724, and the validation ranking of the
+six methods holds. The tuned \ac{GRU} improves on the Task 4 \ac{GRU} (0.8770), so its small validation gain carried
+over. The three candidates beat the four-week mean at every level, while the leader changes with the level by a few
+thousandths: \col{sarimax_cal} for Tongxiang, Ridge for the network and Xiuzhou, and the \ac{GRU} for Nanhu. Every
+method is worse than on validation, because the quarter is harder: the four-week mean rises from 0.8691 to 1.0260.
+
+The error does not grow steadily with the horizon (Figure~\ref{fig:final-horizon}). Every forecast starts at 00:00, so
+horizon $h$ is clock hour $h - 1$, and the \ac{MASE} follows the daily cycle of demand. For \col{sarimax_cal} it
+averages 0.564 over horizons 1 to 6, 0.816 over 7 to 12, 1.118 over 13 to 18 and 0.953 over 19 to 24; the four-week
+mean has the same shape at a higher level, from 0.683 to 1.332. The midday hours, when demand peaks, are the hardest
+for every method.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_10_1_test_horizon.png}
+  \caption{Test MASE by horizon (solid) and the validation mean over the four folds (dashed) for the final solution,
+  its two competitors and the four-week mean}
+  \label{fig:final-horizon}
+\end{figure}
+
+\section{Temporal stability and demand regimes}\label{sec:final-regimes}
+
+Three demand regimes were fixed from the network's mean hourly profile on the development period, before any score:
+peak hours 11 to 16 (above the 75th percentile of the 24 hourly means, 38.35 sessions), night hours 1 to 6 (below the
+25th percentile, 9.75 sessions) and off-peak the other 12 hours. The peak band is the same in every fold window, and
+the night band moves by one hour, because hours 1 and 7 lie within 0.04 sessions of the threshold. In the night
+regime counts are small, so the error is read in sessions.
+
+\begin{table}[!htb]
+  \centering\footnotesize
+  \caption{Test MAE in sessions per hour at network level by demand regime, and test MASE (mean over levels) by month
+  and day type}
+  \label{tab:final-regimes}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Network MAE by regime} & \multicolumn{3}{c}{MASE by month} & \multicolumn{3}{c}{MASE by day type} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Method & Night & Off-peak & Peak & Oct & Nov & Dec & Weekday & Weekend & Holiday \\
+    \midrule
+    \col{sarimax_cal} & \textbf{3.47} & \textbf{6.27} & 8.40 & \textbf{0.9174} & 0.8497 & 0.8205 & 0.8499 & \textbf{0.8422} & 1.0548 \\
+    Ridge             & 3.51 & 6.28 & \textbf{8.18} & 0.9253 & \textbf{0.8496} & \textbf{0.8173} & \textbf{0.8485} & 0.8521 & \textbf{1.0415} \\
+    \ac{GRU} (tuned)  & 3.57 & 6.56 & 8.67 & 0.9287 & 0.8552 & 0.8328 & 0.8547 & 0.8612 & 1.0627 \\
+    Four-week mean    & 4.04 & 7.41 & 9.90 & 1.0892 & 0.9497 & 1.0366 & 1.0060 & 1.0279 & 1.1845 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The candidates beat the four-week mean in every regime at every level, and in every month and day type
+(Table~\ref{tab:final-regimes}, Figure~\ref{fig:final-regimes}). The error in sessions follows the demand: at network
+level \col{sarimax_cal} misses by 3.47 sessions per hour at night, 6.27 off-peak and 8.40 at peak, where Ridge is lower.
+The National Day week is the hardest stretch for every method (1.0548 against 0.8469 for \col{sarimax_cal} in the rest
+of the quarter) and October the hardest month; December is the easiest for the three candidates. Week by week, Ridge
+has the lowest network \ac{MAE} in 11 of the 14 test weeks and \col{sarimax_cal} in the other 3, which matches Ridge's
+lower network \ac{MASE}. On the one adjusted working day of the quarter, \col{sarimax_cal} does better than Ridge
+(0.7714 against 0.8600), but that rests on a single day.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_11_2_regimes.png}
+  \caption{Test MAE in sessions per hour by demand regime and level for the six methods}
+  \label{fig:final-regimes}
+\end{figure}
+
+\section{Computation and operational impact}\label{sec:final-operations}
+
+\ac{MASE} is scale-free and hard to read for an operator, so the errors of the final solution are also given in
+sessions. At network level \col{sarimax_cal} misses the observed count by 6.1 sessions per hour on average over the
+test quarter, and by 8.4 in the peak hours, whose mean demand is 58.9 sessions. The daily total is off by 56.4
+sessions on a mean of 870.4, or 6.4\% of the day, and 25\% of the peak hours have an error above 20\% of the observed
+count. The forecast can thus set the level of staff and charging capacity for a day, but a peak-hour plan needs a
+margin of about 8 sessions per hour, and in one peak hour out of four the error exceeds a fifth of the demand.
+
+Computation does not limit daily use: a forecast day takes under a second for every method. The cost lies in the
+quarterly refit, 1,856 seconds for the four \ac{SARIMAX} levels in the test retrain against 0.25 seconds for
+Ridge and 166 seconds per \ac{GRU} seed. \ac{SARIMAX} fits one model per level, so the refit grows linearly with
+the number of districts, while Ridge and the \ac{GRU} grow with the number of samples of their one shared model. The
+times come from a run on an Intel Core Ultra 7 165H with 22 cores, 16 of them used as parallel workers with one thread each.
+
+\section{Diagnostic error analysis}\label{sec:final-errors}
+
+The signed errors of the final solution (forecast minus observed) were grouped by hour of day, which is also the
+horizon, by day of week, day type, month, level, demand regime and test week, at every level. A test group counts as a
+systematic failure mode under a rule fixed before the test: a mean signed error of at least 10\% of the group's mean
+demand, at least 60\% of its errors with that sign, and the same sign in the same group of the validation forecasts.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Test groups of the final solution that meet the failure-mode rule (224 groups checked)}
+  \label{tab:final-bias}
+  \begin{tabular}{llrrr}
+    \toprule
+    Group & Level & Mean signed error & Relative bias & Share over-forecast \\
+    \midrule
+    Hour 2        & Xiuzhou   & $-1.13$ & $-26.4\%$ & 36\% \\
+    Week 2021-W41 & Nanhu     & $-1.31$ & $-23.8\%$ & 40\% \\
+    Week 2021-W46 & Nanhu     & $-0.96$ & $-16.6\%$ & 40\% \\
+    Week 2021-W51 & Xiuzhou   & $-1.79$ & $-13.0\%$ & 39\% \\
+    Hour 11       & Nanhu     & $-2.21$ & $-13.0\%$ & 36\% \\
+    Hour 8        & Tongxiang & $-1.48$ & $-11.9\%$ & 37\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Six groups meet the rule, all of them under-forecasts at district level (Table~\ref{tab:final-bias},
+Figure~\ref{fig:final-bias}); no network group is flagged. The mean signed error is negative at every level on both
+validation and test, $-0.69$ sessions per hour at network level on the test ($-1.9\%$) and $-10.5\%$ at Nanhu. Two
+reasons fit this. The back-transform from logs gives a median-type forecast, below the mean of a count, and demand kept
+growing: the test quarter averages 870 sessions per day against 633 over the development period. Most groups fail the
+60\% condition. At Nanhu, for instance, half of the errors are positive, so a few large misses pull the mean. The
+largest relative bias, $+52.2\%$ in week 2021-W50 at Nanhu, is not flagged because the validation sign differs.
+
+Eight of the ten test days with the largest network error are under-forecasts, six of them ordinary weekdays and four
+in November; the largest is 2021-11-08, 230 sessions below the observed 976. The two over-forecasts are 2021-10-07,
+the last day of the National Day break, 183 sessions above the observed count, and 2021-12-09, 124 above. Holidays
+remain a weak point, but most of the largest daily misses come from a demand level that rose faster than the model
+followed.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_13_1_bias.png}
+  \caption{Test relative bias of the final solution by hour of day and level; framed cells meet the failure-mode rule}
+  \label{fig:final-bias}
+\end{figure}
+
+\section{Consistency between network and districts}\label{sec:final-consistency}
+
+The observed network count equals the sum of the three district counts in every hour, but the final solution
+forecasts each level on its own log scale. Its network forecast is higher than the sum of its district forecasts in
+most hours: by 1.22 sessions per hour on average on the test (1.13 on validation), with a 95th percentile of the
+absolute gap of 2.80 sessions, and by 30.4 sessions per day, 3.5\% of the network forecast
+(Figure~\ref{fig:final-consistency}). The gap is systematic: each back-transformed forecast sits near the median of its
+level, and for right-skewed counts the sum of three medians falls below the median of their sum. Scored as a network
+forecast, the district sum is less accurate than the direct forecast, with a test \ac{MAE} of 6.26 against 6.10
+(validation 5.55 against 5.42), so the direct network forecast is the figure to use for network-wide planning. District
+plans built from the district forecasts will fall about 30 sessions a day short of the network plan. The bottom-up
+comparison follows Hyndman and Athanasopoulos~\cite[chapter 11]{fpp3}, not covered in class and found through research;
+reconciling the levels would need its own evaluation and was left out. The selected solution does not change.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.8\textwidth]{t5_14_1_consistency.png}
+  \caption{Network forecast minus the sum of the district forecasts of the final solution, by hour of day: mean and
+  mean absolute, on validation and test}
+  \label{fig:final-consistency}
+\end{figure}
+
+%-------------------------------------------------------------- 10
 \chapter{Synthesis}\label{ch:synthesis}
 
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
@@ -1377,7 +1739,8 @@ starts and inside the second validation quarter.
 
 A forecast is issued every day at 00:00 for the 24 hours of that day, using only what is known at midnight. Models
 are compared on the four Project 1 folds by \ac{MASE} with a daily period, averaged over horizons, levels and folds,
-with \ac{MAE} and \ac{RMSE} per level beside it. The final test, the last quarter of 2021, stays untouched. Repeating
+with \ac{MAE} and \ac{RMSE} per level beside it. The final test, the last quarter of 2021, is held out until the
+candidates are frozen. Repeating
 yesterday's value gives a primary \ac{MASE} of 1.000, and the four-week same-hour mean lowers it to 0.869.
 
 Past demand alone goes further than these averages. Statistical models fitted to the log of the counts, and updated
@@ -1411,45 +1774,78 @@ weights against 210 coefficients for Ridge and 52 for \ac{SARIMAX}, and their fo
 model. The improvement over the baseline is largest for the whole network and smallest at Nanhu, where every method
 ends up close to the others and the networks come nearest to \ac{SARIMAX}.
 
-The test quarter confirms this order. Retrained on all development data and scored once, \col{sarimax_cal} reaches
-0.863, Ridge 0.864, the \ac{GRU} 0.877 and the four-week mean 1.026. Every method does worse than on validation, because
+Tuning inside each training window did not change this picture. A nested grid search, in which every fold chose its
+own setting on the last 56 days of its training window, left Ridge and \col{sarimax_cal} at their earlier settings,
+because the tuned versions were no better on the four validation quarters (0.0004 and 0.0003 higher). The \ac{GRU}
+gained 0.0014 with more dropout, enough for the gain rule but about the size of its spread over seeds. The earlier
+settings were already close to the best points of these grids, and the selection walk again stopped at
+\col{sarimax_cal}.
+
+The test quarter confirms this order. It was scored in Task 4 and a second time in Task 5, after a new freeze record
+and with the earlier test numbers kept closed until then. \col{sarimax_cal} reaches 0.863, Ridge 0.864, the tuned
+\ac{GRU} 0.872 (0.877 before tuning) and the four-week mean 1.026. Every method does worse than on validation, because
 the last quarter of 2021 is harder: the four-week mean rises by 0.157, and the National Day week costs every method
-about 0.2. The three candidates still beat the baseline at every level, and the gap between the first two shrinks to
-0.0015, with Ridge ahead for the whole network and in the National Day week.
+about 0.2. The three candidates still beat the baseline at every level and in every demand regime, and the leader at a
+given level changes by a few thousandths. In sessions, the network forecast of \col{sarimax_cal} misses by 6.1 per
+hour, 8.4 in the peak hours and 6.4\% of the daily total, and in a quarter of the peak hours the error exceeds a fifth
+of the demand. Its errors lean towards under-forecasting at every level, since a forecast made on the log scale is
+median-type and demand kept growing (870 sessions per day on the test against 633 on the development period). Six
+district hours and weeks meet the failure-mode rule, all with too low a forecast, and most of the largest daily misses
+fall on ordinary days in November.
 
-For an operator, \ac{SARIMAX} with calendar inputs is the recommended model: it is the most accurate on validation
-and on the test, and its coefficients can be explained. Ridge is a close alternative when cost or simplicity matters,
-since one model fitted in under a second serves all four levels and all 24 hours, while \ac{SARIMAX} needs one fit of
-several minutes per level and quarter. The recurrent networks do not justify their training time, tuning and opacity
-on this data. As in the evaluation, the coefficients can be estimated again once a quarter on all past hours, while
-the forecasts are updated every day from the hours before midnight. The network and each district keep their own
-model, because the network gains most from a model of its own series; an operator who needs the districts to add up
-to the network has to reconcile them, since their sum differs from the network forecast by 4.0\% on average over the test quarter.
-Holidays remain the main weakness of every method, so forecasts for public holiday weeks need extra care.
+For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It is the most accurate on
+validation and on both readings of the test, the most stable across folds, and its coefficients can be explained.
+Ridge is a close alternative when cost or simplicity matters, since one model fitted in under a second serves all four
+levels and all 24 hours, while \ac{SARIMAX} needs about half an hour of CPU per quarterly refit of four levels, growing
+linearly with the number of districts. The recurrent networks, even tuned, do not justify their training time and
+opacity on this data. As in the evaluation, the coefficients can be estimated again once a quarter on all past hours,
+while the forecasts are updated every day from the hours before midnight. Network-wide planning should use the direct
+network forecast, which is more accurate than the sum of the district forecasts; that sum falls short of it by about
+30 sessions a day (3.5\%), so district plans need scaling before they are added up. Peak-hour plans need a margin of
+about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Four changes would address
+the remaining weaknesses: a reconciliation step that makes the districts add up to the network, weather forecasts as
+inputs once a source of forecasts is available, prediction intervals so that the margin comes from the model, and a
+monthly refit that follows growth sooner than a quarterly one. Extending the model to more districts is mainly a cost
+question for \ac{SARIMAX}, one fit per level, and a sample-size question for Ridge.
 
-The weather test rests on treating the recorded temperature as a perfect forecast, because the file holds observed
-weather and no forecasts. Midnight issuance is one choice; an operator who needs the forecast earlier would lose the
-24-hour lag. The holiday calendar was typed from the official notices. The seasonal period of \ac{MASE} was chosen on
-the whole development period, validation quarters included, although the evidence for $m = 24$ holds at every level.
-\ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly cycle, which training windows of six to
-fifteen months cannot estimate. The structures were chosen on the first fold only, and the network settings on its
-inner split with three seeds, so the later folds keep settings that might no longer be preferred. The back-transform
-from the log scale gives a median-type forecast, slightly below the mean of the count. Feature groups, network grids
-and the candidates were chosen on the validation folds after trials on the same folds, so the validation scores are
-slightly optimistic; the test quarter, scored once after a freeze record, gives an estimate free of that selection.
-That estimate rests on a single quarter, which opens with the National Day week, and the close order of
-\col{sarimax_cal} and Ridge (0.0015 apart) could change on another quarter. No reconciliation of district and
-network forecasts was tried. The ablation used
-gradient boosting as its reference, so the final features may suit Ridge and the networks less well than a set chosen
-for them. The networks were trained on one CPU thread each and with short grids; a larger search might narrow the gap,
-although the sequence-only variant shows how little the hourly sequence adds to the features.
+The test quarter was read twice. The second reading followed a new freeze record, every Task 5 rule was logged before
+any score, and the Task 4 test numbers stayed closed until the freeze. The Task 5 plan was still made by a team that knew
+the Task 4 results, so the second reading is not fully independent of the first. Both readings rest on a single
+quarter, which opens with the National Day week, and the close order of \col{sarimax_cal} and Ridge (0.0015 apart)
+could change on another quarter. The weather test rests on treating the recorded temperature as a perfect forecast,
+because the file holds observed weather and no forecasts. Midnight issuance is one choice; an operator who needs the
+forecast earlier would lose the 24-hour lag. The holiday calendar was typed from the official notices. The seasonal
+period of \ac{MASE} was chosen on the whole development period, validation quarters included, although the evidence
+for $m = 24$ holds at every level. \ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly
+cycle, which training windows of six to fifteen months cannot estimate. The Task 5 settings were chosen on inner
+splits of 56 days, short enough for one holiday to weigh on a window's choice, as the Spring Festival did in fold 3.
+The back-transform from the log scale gives a median-type forecast, slightly below the mean of the count. Feature
+groups, network grids, gain verdicts and the final solution were chosen on the validation folds, so the validation
+scores are slightly optimistic. No reconciliation of district and network forecasts was tried, and every forecast is
+a single number without an interval. The ablation used gradient boosting as its reference, so the final features may
+suit Ridge and the networks less well than a set chosen for them. The networks were trained on one CPU thread each,
+and the sequence-only variant of Task 4 shows how little the hourly sequence adds to the features.
+
+%-------------------------------------------------------------- AI declaration
+\phantomsection
+\addcontentsline{toc}{chapter}{Declaration on the use of AI tools}
+\chapter*{Declaration on the use of AI tools}
+
+The statement allows Artificial Intelligence tools as support for code development and report drafting, provided
+their use is declared~\cite{brief}. Claude Code, a coding assistant built on the Claude Opus models of Anthropic, was
+used in this project in two ways. In the notebooks it supported code development: it drafted and revised data
+preparation, model, evaluation and checking code from the decisions and specifications the team wrote. In the report it
+supported the drafting and revision of text, which was then checked against the saved outputs. The team reviewed every
+piece of code, ran every notebook, checked every result and number against the saved files, and made the
+methodological decisions recorded in the decision logs. The team is responsible for the whole content of the notebooks
+and of this report.
 
 %-------------------------------------------------------------- bibliography
 \phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
 \begin{thebibliography}{99}
 \bibitem{brief} Departamento de Engenharia Informática, ISEP (2026). \emph{Mineração de Dados, Second Project:
-  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 to 4). Assignment statement, 2026/2027, 1st semester.
+  Day-Ahead Forecasting of EV Charging Demand} (Tasks 1 to 5). Assignment statement, 2026/2027, 1st semester.
 \bibitem{zhang2025} Zhang, Y., Xu, T., Chen, T., et al. (2025). A high-resolution electric vehicle
   charging transaction dataset with multidimensional features in China. \emph{Scientific Data}, 12, 643.
   \url{https://doi.org/10.1038/s41597-025-04982-1}
@@ -1462,7 +1858,8 @@ although the sequence-only variant shows how little the hourly sequence adds to 
 \bibitem{fpp3} Hyndman, R.\,J., Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice}, 3rd ed.
   OTexts, Melbourne. Section 5.2, Some simple forecasting methods; Section 5.4, Residual diagnostics; Section
   5.8, Evaluating point forecast accuracy; Chapter 8, Exponential smoothing; Chapter 9, ARIMA models; Chapter 10,
-  Dynamic regression models; Section 12.1, Complex seasonality. \url{https://otexts.com/fpp3/}
+  Dynamic regression models; Chapter 11, Forecasting hierarchical and grouped time series; Section 12.1, Complex
+  seasonality. \url{https://otexts.com/fpp3/}
 \bibitem{hyndman2006} Hyndman, R.\,J., Koehler, A.\,B. (2006). Another look at measures of forecast accuracy.
   \emph{International Journal of Forecasting}, 22(4), 679--688.
 \bibitem{bentaieb2012} Ben Taieb, S., Bontempi, G., Atiya, A.\,F., Sorjamaa, A. (2012). A review and comparison
@@ -1503,6 +1900,12 @@ although the sequence-only variant shows how little the hourly sequence adds to 
   forecasting: current status and future directions. \emph{International Journal of Forecasting}, 37(1), 388--427.
 \bibitem{paszke2019} Paszke, A., Gross, S., Massa, F., et al. (2019). PyTorch: an imperative style, high-performance
   deep learning library. In \emph{Advances in Neural Information Processing Systems 32}, 8024--8035.
+\bibitem{tashman2000} Tashman, L.\,J. (2000). Out-of-sample tests of forecasting accuracy: an analysis and review.
+  \emph{International Journal of Forecasting}, 16(4), 437--450.
+\bibitem{bergmeir2012} Bergmeir, C., Ben\'itez, J.\,M. (2012). On the use of cross-validation for time series
+  predictor evaluation. \emph{Information Sciences}, 191, 192--213.
+\bibitem{bergstra2012} Bergstra, J., Bengio, Y. (2012). Random search for hyper-parameter optimization.
+  \emph{Journal of Machine Learning Research}, 13, 281--305.
 \bibitem{holidays2020} General Office of the State Council of China (2019). Notice on the arrangement of some
   holidays in 2020 (Guobanfa Mingdian [2019] No.\,16), and the January 2020 notice extending the Spring Festival
   holiday to 2 February.

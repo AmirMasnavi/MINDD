@@ -1,0 +1,204 @@
+{
+  "baselines": [
+    "snaive_day",
+    "snaive_week",
+    "mean_4w"
+  ],
+  "competitors": [
+    {
+      "inputs": [
+        "hour_of_day",
+        "level_code",
+        "lag_24",
+        "lag_48",
+        "lag_168",
+        "same_hour_mean_7d",
+        "same_hour_mean_4w",
+        "prev_day_total",
+        "prev_7day_total",
+        "prev_day_dev",
+        "last_6h_dev",
+        "same_hour_ewm_2d",
+        "same_hour_ewm_7d",
+        "dow_hour",
+        "prev_day_is_holiday",
+        "lag_168_day_is_holiday"
+      ],
+      "method": "ridge",
+      "setting": {
+        "alpha": 100.0
+      },
+      "training": "Task 3 preparation and pipeline fitted once on the 52,608 development rows (2020-04-01 to 2021-09-30)",
+      "version": "initial"
+    },
+    {
+      "inputs": "sequence, 174 Task 3 summaries, day-D calendar, level; EWM base",
+      "method": "gru",
+      "setting": {
+        "base": "ewm_7d",
+        "dropout": 0.4,
+        "lookback": 336,
+        "units": 8
+      },
+      "training": "five seeds; early stopping on 2021-08-06 to 2021-09-30, then a retrain from the same seed on 2020-04-01 to 2021-09-30 for the stopped epoch count; the forecast is scored per seed and averaged",
+      "version": "tuned"
+    }
+  ],
+  "consistency_rule": "network forecast minus the sum of the district forecasts, by hour and daily total; the district sum scored as a network forecast as a diagnostic",
+  "constitution_version": "2.2.0",
+  "created_at": "2026-12-14T15:17:06+00:00",
+  "failure_mode_rule": {
+    "relative_bias": 0.1,
+    "same_sign_share": 0.6,
+    "validation_same_sign": true
+  },
+  "final": {
+    "inputs": "hourly log(1 + count) + 8 calendar columns",
+    "method": "sarimax_cal",
+    "setting": {
+      "Nanhu": {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          24
+        ]
+      },
+      "Tongxiang": {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          24
+        ]
+      },
+      "Xiuzhou": {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          24
+        ]
+      },
+      "network": {
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "seasonal_order": [
+          0,
+          1,
+          1,
+          24
+        ]
+      }
+    },
+    "training": "coefficients estimated once per level on the development hours, then a filter with fixed coefficients and a dynamic 24-hour prediction at each 00:00 (D17)",
+    "version": "initial"
+  },
+  "gain_verdicts": {
+    "gru": {
+      "kept": "tuned",
+      "met": true
+    },
+    "ridge": {
+      "kept": "initial",
+      "met": false
+    },
+    "sarimax_cal": {
+      "kept": "initial",
+      "met": false
+    }
+  },
+  "regimes": {
+    "night": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "off_peak": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "peak": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "selection_order": [
+    "mean_4w",
+    "ridge",
+    "sarimax_cal",
+    "gru"
+  ],
+  "selection_steps": [
+    {
+      "cells_tied": 0,
+      "cells_won": 16,
+      "challenger": "ridge",
+      "current": "mean_4w",
+      "mase_challenger": 0.7589,
+      "mase_current": 0.8691,
+      "step_taken": true
+    },
+    {
+      "cells_tied": 0,
+      "cells_won": 10,
+      "challenger": "sarimax_cal",
+      "current": "ridge",
+      "mase_challenger": 0.7536,
+      "mase_current": 0.7589,
+      "step_taken": true
+    },
+    {
+      "cells_tied": 0,
+      "cells_won": 2,
+      "challenger": "gru",
+      "current": "sarimax_cal",
+      "mase_challenger": 0.7633,
+      "mase_current": 0.7536,
+      "step_taken": false
+    }
+  ],
+  "sha256": "a8132511e261eeca7c514a8dc732f0e88c84ebd76bdb2beca078fc63278a994f",
+  "task4_freeze_sha256": "46c8925926876920042c29cac12109991568dd422cab6d165c27d4217a553fa6",
+  "test": {
+    "period": "2021-10-01 to 2021-12-31",
+    "scale": "seasonal naive MAE (m = 24) on 2020-04-01 to 2021-09-30",
+    "second_look": true,
+    "training_window": "2020-04-01 to 2021-09-30"
+  }
+}
