@@ -1380,15 +1380,18 @@ reproduce it, and no choice was changed after it.
 
 Task 5 asks to refine the most promising models, select a final operational solution and evaluate it thoroughly on
 the unseen test period~\cite{brief}. The protocol of Task 1 and the results and settings of Tasks 2 to 4 are used
-unchanged; the saved score files reproduce the primary \ac{MASE} of the four-week mean (0.8691), \col{sarimax_cal}
-(0.7536), Ridge (0.7589) and the \ac{GRU} (0.7647) before any model is fitted. Three models are tuned, one per
-paradigm: Ridge, \col{sarimax_cal} and the \ac{GRU}, the candidates the Task 4 recommendation compared. Every rule that
+unchanged. Before any model is fitted, the saved score files reproduce the primary \ac{MASE} of the four-week mean
+(0.8691), \col{sarimax_cal} (0.7536), Ridge (0.7589) and the \ac{GRU} (0.7647). Three models are tuned, one per
+paradigm: Ridge, \col{sarimax_cal} and the \ac{GRU}, the candidates the Task 4 recommendation compared. The settings
+of all three were chosen once, on the first fold, so it was still open whether a setting chosen inside each training
+window would change their order. Every rule that
 can pick a setting, a version or the final solution was written into the decision log before the first Task 5 score
 was computed, and the notebook checks this order from its run record.
 
 The test quarter had already been scored once, in Task 4, and the data end on 2021-12-31, so no fresh period exists.
-The Task 5 test scoring is therefore a second look at the same quarter, disclosed as such. It follows four conditions
-added to the project constitution for this case: a new freeze record is written before the test is read, every
+The Task 5 test scoring is therefore a second look at the same quarter, disclosed as such. Before any Task 5 work, the
+team added four conditions for this case to the project's working rules. A new freeze record is written before the
+test is read, every
 selection rule is logged before any Task 5 score, the Task 4 test files are only hashed until that freeze and inform no
 choice, and the second look is stated in the notebook, in this chapter and in the limitations of the Synthesis.
 
@@ -1502,9 +1505,9 @@ grids (Figure~\ref{fig:final-gain}).
 
 \section{Selection of the final solution}\label{sec:final-selection}
 
-The final solution is chosen by the walk of Task 4 on the kept versions: from the four-week mean through Ridge and
-\col{sarimax_cal} to the \ac{GRU}, the measured order of cost and complexity, stepping up only with a lower primary
-\ac{MASE} and a lower \ac{MASE} in at least 9 of the 16 cells. The walk steps to Ridge (0.7589 against 0.8691, 16
+The final solution is chosen by the walk of Task 4 (Section~\ref{sec:rnn-recommendation}) on the kept versions. It
+goes from the four-week mean through Ridge and \col{sarimax_cal} to the \ac{GRU}, the measured order of cost and
+complexity, and steps up only with a lower primary \ac{MASE} and a lower \ac{MASE} in at least 9 of the 16 cells. The walk steps to Ridge (0.7589 against 0.8691, 16
 cells) and to \col{sarimax_cal} (0.7536 against 0.7589, 10 cells) and stops there: the tuned \ac{GRU} reaches 0.7633
 but is lower than \col{sarimax_cal} in only 2 cells. The final solution is \col{sarimax_cal} at its initial order,
 $(2,0,1)(0,1,1)_{24}$ with calendar inputs at every level, refitted once per quarter on all data from 2020-04-01 and
@@ -1533,7 +1536,7 @@ a cell to the four-week mean. All three have their worst fold and month at the e
 demand grew fastest. Its 52 coefficients can be read as one equation per level. Its cost is the refit: about
 29 minutes of CPU per quarter for four levels against under a second for Ridge, and about 3.7 hours with 30
 districts, which still fits in a nightly batch. Ridge remains the low-cost alternative, 0.0053 behind on validation.
-The winning validation score is slightly optimistic, because the same folds also served to choose between candidates.
+As in Task 4, the winning validation score is slightly optimistic, because the same folds served to choose it.
 
 \begin{figure}[!htb]
   \centering
@@ -1581,8 +1584,8 @@ The second look gives the same order as the first (Table~\ref{tab:final-test}). 
 primary \ac{MASE}, 0.8627, Ridge follows at 0.8642 and the tuned \ac{GRU} at 0.8724, and the validation ranking of the
 six methods holds. The tuned \ac{GRU} improves on the Task 4 \ac{GRU} (0.8770), so its small validation gain carried
 over. The three candidates beat the four-week mean at every level, while the leader changes with the level by a few
-thousandths: \col{sarimax_cal} for Tongxiang, Ridge for the network and Xiuzhou, and the \ac{GRU} for Nanhu. Every
-method is worse than on validation, because the quarter is harder: the four-week mean rises from 0.8691 to 1.0260.
+thousandths: \col{sarimax_cal} for Tongxiang, Ridge for the network and Xiuzhou, and the \ac{GRU} for Nanhu. As in
+Task 4, every method is worse than on validation, because the quarter is harder: the four-week mean rises from 0.8691 to 1.0260.
 
 The error does not grow steadily with the horizon (Figure~\ref{fig:final-horizon}). Every forecast starts at 00:00, so
 horizon $h$ is clock hour $h - 1$, and the \ac{MASE} follows the daily cycle of demand. For \col{sarimax_cal} it
@@ -1707,9 +1710,10 @@ followed.
 
 The observed network count equals the sum of the three district counts in every hour, but the final solution
 forecasts each level on its own log scale. Its network forecast is higher than the sum of its district forecasts in
-most hours: by 1.22 sessions per hour on average on the test (1.13 on validation), with a 95th percentile of the
-absolute gap of 2.80 sessions, and by 30.4 sessions per day, 3.5\% of the network forecast
-(Figure~\ref{fig:final-consistency}). The gap is systematic: each back-transformed forecast sits near the median of its
+most hours, by 1.22 sessions per hour on average on the test (1.13 on validation). In absolute value the gap
+averages 1.42 sessions per hour, the figure Section~\ref{sec:rnn-test} reported, with a 95th percentile of 2.80
+sessions. Over a day the network forecast exceeds the district sum by 29.3 sessions on average, and the absolute gap
+of 30.4 sessions is 3.5\% of the network forecast (Figure~\ref{fig:final-consistency}). The gap is systematic: each back-transformed forecast sits near the median of its
 level, and for right-skewed counts the sum of three medians falls below the median of their sum. Scored as a network
 forecast, the district sum is less accurate than the direct forecast, with a test \ac{MAE} of 6.26 against 6.10
 (validation 5.55 against 5.42), so the direct network forecast is the figure to use for network-wide planning. District
@@ -1729,7 +1733,9 @@ reconciling the levels would need its own evaluation and was left out. The selec
 \chapter{Synthesis}\label{ch:synthesis}
 
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
-24 hours of charging sessions, for the network and for each district.
+24 hours of charging sessions, for the network and for each district. Most of the accuracy comes from past demand
+and its daily cycle: the models built on them beat the four-week mean at every level, on validation and on the test
+quarter, while calendar inputs, weather and more complex models add little or nothing.
 
 The data support hourly forecasting well. The file is complete and clean: 17 sessions removed, no recording gap, and
 flags that describe how the system records sessions rather than errors. The four series show a strong and stable
@@ -1749,7 +1755,7 @@ four-week mean, in every fold and at every level. They miss the network by about
 and Nanhu by 1.7 against 1.9. The largest gains come in the midday hours and around the 2021 Spring Festival, where a
 daily update follows a change that a four-week average carries for weeks. Machine learning models that see the past
 only through features known at midnight come close but do not pass them. With a smoothed same-hour level among its
-inputs, Ridge regression reaches 0.759 and the random forest 0.761; both beat the four-week mean in all 16
+inputs, Ridge regression reaches 0.759 and the random forest 0.761. Both beat the four-week mean in all 16
 combinations of level and fold, and Ridge beats the best statistical model in 6 of them, mostly at Nanhu, where it has
 the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
@@ -1781,8 +1787,8 @@ gained 0.0014 with more dropout, enough for the gain rule but about the size of 
 settings were already close to the best points of these grids, and the selection walk again stopped at
 \col{sarimax_cal}.
 
-The test quarter confirms this order. It was scored in Task 4 and a second time in Task 5, after a new freeze record
-and with the earlier test numbers kept closed until then. \col{sarimax_cal} reaches 0.863, Ridge 0.864, the tuned
+The test quarter confirms this order. It was scored in Task 4 and a second time in Task 5
+(Chapter~\ref{ch:final}). \col{sarimax_cal} reaches 0.863, Ridge 0.864, the tuned
 \ac{GRU} 0.872 (0.877 before tuning) and the four-week mean 1.026. Every method does worse than on validation, because
 the last quarter of 2021 is harder: the four-week mean rises by 0.157, and the National Day week costs every method
 about 0.2. The three candidates still beat the baseline at every level and in every demand regime, and the leader at a
@@ -1802,10 +1808,7 @@ opacity on this data. As in the evaluation, the coefficients can be estimated ag
 while the forecasts are updated every day from the hours before midnight. Network-wide planning should use the direct
 network forecast, which is more accurate than the sum of the district forecasts; that sum falls short of it by about
 30 sessions a day (3.5\%), so district plans need scaling before they are added up. Peak-hour plans need a margin of
-about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Four changes would address
-the remaining weaknesses: a reconciliation step that makes the districts add up to the network, weather forecasts as
-inputs once a source of forecasts is available, prediction intervals so that the margin comes from the model, and a
-monthly refit that follows growth sooner than a quarterly one. Extending the model to more districts is mainly a cost
+about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Extending the model to more districts is mainly a cost
 question for \ac{SARIMAX}, one fit per level, and a sample-size question for Ridge.
 
 The test quarter was read twice. The second reading followed a new freeze record, every Task 5 rule was logged before
@@ -1825,6 +1828,10 @@ scores are slightly optimistic. No reconciliation of district and network foreca
 a single number without an interval. The ablation used gradient boosting as its reference, so the final features may
 suit Ridge and the networks less well than a set chosen for them. The networks were trained on one CPU thread each,
 and the sequence-only variant of Task 4 shows how little the hourly sequence adds to the features.
+
+Four changes would address the remaining weaknesses: a reconciliation step that makes the districts add up to the
+network, weather forecasts as inputs once a source of forecasts is available, prediction intervals so that the margin
+comes from the model, and a monthly refit that follows growth sooner than a quarterly one.
 
 %-------------------------------------------------------------- AI declaration
 \phantomsection
