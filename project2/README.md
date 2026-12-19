@@ -188,11 +188,12 @@ choices stops before the test.
 | `task5_run_info.json` | Run date, section times, search, fold and test run times, core count and package versions |
 | `task5_forecasts.csv.gz`, `task5_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
 | `task5_paired_tests.csv`, `task5_margins.csv` | Paired sign and Wilcoxon tests on matched score cells, and approximate 80% margins; written by `task5_paired_tests.py` from the saved score files in seconds |
+| `task5_final_test_forecasts.csv` | Hourly test forecasts of the final solution, written by `task5_forecast_plot.py`, which refits it on the saved hourly series (about 10 minutes), checks its errors against `task5_test_scores.csv` and draws the forecast-against-observed figure |
 | `figures_task5/` | Notebook figures, copied into `docs/report/figures/` with a `t5_` prefix |
 
 ## Final submission
 
-The five notebooks (`Task1.ipynb` to `Task5.ipynb`), the final report `docs/TASK5_REPORT.pdf`, the `prepared/` folder
+The five notebooks (`Task1.ipynb` to `Task5.ipynb`), the scripts `task5_paired_tests.py` and `task5_forecast_plot.py`, the final report `docs/TASK5_REPORT.pdf`, the `prepared/` folder
 and `requirements.txt`. The dataset is not included.
 
 ## Dataset
