@@ -167,8 +167,9 @@ explores the series. Chapter~\ref{ch:formulation} defines the forecasting proble
 evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2,
 Chapter~\ref{ch:ml} the machine learning models of Task 3, Chapter~\ref{ch:rnn} the recurrent networks, the
 comparison of the paradigms and the test of Task 4, Chapter~\ref{ch:final} the optimisation, selection and final
-evaluation of Task 5, and Chapter~\ref{ch:synthesis} brings the results together. Every number comes from the notebooks
-of the five tasks (\texttt{project2/Task1.ipynb} to \texttt{Task5.ipynb}), and every decision is in their decision
+evaluation of Task 5, and Chapter~\ref{ch:synthesis} brings the results together. The numbers come from the notebooks of the five tasks (\texttt{project2/Task1.ipynb} to \texttt{Task5.ipynb}) and from
+two short scripts that work on their saved files (\texttt{task5\_paired\_tests.py} and
+\texttt{task5\_forecast\_plot.py}), and every decision is in their decision
 logs.
 
 %-------------------------------------------------------------- 2
@@ -1622,11 +1623,20 @@ updated every day from the hours before midnight. Ridge and the tuned \ac{GRU} g
 \end{table}
 
 The profile weighs what the walk does not measure (Table~\ref{tab:final-profile}, Figure~\ref{fig:final-selection}).
-\col{sarimax_cal} is the most stable of the three, with the lowest fold standard deviation, and none of the three loses
+\col{sarimax_cal} has the lowest fold standard deviation of the three, very close to the \ac{GRU}, and none of the three loses
 a cell to the four-week mean. All three have their worst fold and month at the end of the development period, when
 demand grew fastest. Its 52 coefficients can be read as one equation per level. Its cost is the refit: about
 29 minutes of CPU per quarter for four levels against under a second for Ridge, and about 3.7 hours with 30
 districts, a cost paid once a quarter rather than at each daily forecast. Ridge remains the low-cost alternative, 0.0053 behind on validation.
+
+The walk takes one candidate per paradigm, so \ac{SARIMA} is not one of its steps, although it is the closest
+competitor: 0.7544 against 0.7536 on validation, at about one eighth of the fitting time. \col{sarimax_cal} was kept
+because the rule of Task 2, fixed before its scores, carries forward the lowest primary \ac{MASE}, because the refit
+runs once a quarter and half an hour of CPU does not limit daily use, and because its calendar inputs are known months
+ahead. The evidence does not show that it is more accurate than \ac{SARIMA}: the bootstrap interval of their difference
+includes zero. An operator with many districts could use \ac{SARIMA} at almost no loss on validation; it was not scored
+on the test quarter.
+
 As in Task 4, the winning validation score is slightly optimistic, because the same folds served to choose it.
 
 \begin{sloppypar}
@@ -1707,9 +1717,55 @@ test scores to six decimals; those Task 4 numbers were opened only after the fre
 The second look gives the same order as the first (Table~\ref{tab:final-test}). \col{sarimax_cal} has the lowest test
 primary \ac{MASE}, 0.8627, Ridge follows at 0.8642 and the tuned \ac{GRU} at 0.8724, and the validation ranking of the
 six methods holds. The tuned \ac{GRU} improves on the Task 4 \ac{GRU} (0.8770), so its small validation gain carried
-over. The three candidates beat the four-week mean at every level, while the leader changes with the level by a few
-thousandths: \col{sarimax_cal} for Tongxiang, Ridge for the network and Xiuzhou, and the \ac{GRU} for Nanhu. As in
-Task 4, every method is worse than on validation, because the quarter is harder: the four-week mean rises from 0.8691 to 1.0260.
+over. The three candidates beat the four-week mean at every level, while the leader changes with the level, by 0.004 to 0.012 in \ac{MASE}: \col{sarimax_cal} for Tongxiang, Ridge for the network and Xiuzhou, and the \ac{GRU} for Nanhu. As in Task 4, every method has a higher primary score than on validation, because the quarter is harder: the four-week
+mean rises from 0.8691 to 1.0260.
+
+Table~\ref{tab:final-test-sessions} gives the same errors in sessions. Against the four-week mean, \col{sarimax_cal}
+lowers the \ac{MAE} by 15\% for the network (6.10 against 7.19), 10\% for Tongxiang, 13\% for Xiuzhou and 24\% for
+Nanhu. The three candidates also lead on \ac{RMSE} at every level, so the gain does not come from small errors only.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Test MAE and RMSE in sessions per hour, per level (mean over the 24 horizons)}
+  \label{tab:final-test-sessions}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+    & \multicolumn{4}{c}{MAE} & \multicolumn{4}{c}{RMSE} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    Method & Network & Tongx. & Xiuzh. & Nanhu & Network & Tongx. & Xiuzh. & Nanhu \\
+    \midrule
+    \col{sarimax_cal} & 6.10 & \textbf{3.59} & 3.99 & 2.12 & 7.72 & \textbf{4.51} & 5.14 & 2.81 \\
+    Ridge & \textbf{6.07} & 3.64 & \textbf{3.97} & 2.14 & \textbf{7.70} & 4.58 & \textbf{5.14} & 2.83 \\
+    \ac{GRU} (tuned) & 6.34 & 3.63 & 4.02 & \textbf{2.09} & 8.02 & 4.56 & 5.16 & \textbf{2.75} \\
+    Four-week mean & 7.19 & 4.00 & 4.57 & 2.81 & 9.00 & 5.06 & 5.79 & 3.47 \\
+    Daily seasonal naive & 7.93 & 4.88 & 5.37 & 2.59 & 10.02 & 6.15 & 6.87 & 3.54 \\
+    Weekly seasonal naive & 8.98 & 5.15 & 5.57 & 3.00 & 11.29 & 6.44 & 7.16 & 3.96 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Nanhu loses the most from validation to test: the \ac{MASE} of \col{sarimax_cal} goes from 0.619 to 0.840 and that of
+the four-week mean from 0.695 to 1.110. Two changes in the district explain why its past was a poorer guide. Its daily
+profile moved: sessions at 11:00 rose from 9.1 per hour in the third quarter to 17.0 in the fourth, while those at 18:00
+and 19:00 fell from 4.6 and 5.8 to 2.1 and 1.9. Its level then dropped in the middle of December, from 128 sessions a
+day between 8 and 13 December to 39 between 14 and 29 December. The file does not say what caused either change. A model
+updated every day adapts sooner than an average over four weeks, which fits the large gain over the four-week mean here; even yesterday's value does better than that mean (2.59 against 2.81 sessions per hour).
+
+Figure~\ref{fig:final-observed} shows the forecasts behind these scores in two test weeks. In the typical week, chosen
+as the one with the median network error, the forecast follows the daily rise and fall closely but smooths single-hour
+peaks: on Saturday 16 October the network reached 95 sessions in one hour against a highest forecast of 65. In the
+National Day week the shape still holds, but the model misses the peak of 125 sessions on 2 October and forecasts 989
+sessions for 7 October, when only 806 came. The smaller the district, the more the hourly counts jump around the
+forecast; at Nanhu the model gives the usual level of an hour rather than its individual peaks.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{t5_10_2_forecast_observed.png}
+  \caption{Observed sessions and the forecasts of the final solution, issued each day at 00:00, in the National Day week
+  and in a typical test week, with the MAE of each week}
+  \label{fig:final-observed}
+\end{figure}
 
 The error does not grow steadily with the horizon (Figure~\ref{fig:final-horizon}). Every forecast starts at 00:00, so
 horizon $h$ is clock hour $h - 1$, and the \ac{MASE} follows the daily cycle of demand. For \col{sarimax_cal} it
@@ -1775,8 +1831,8 @@ lower network \ac{MASE}. On the one adjusted working day of the quarter, \col{sa
 sessions. At network level \col{sarimax_cal} misses the observed count by 6.1 sessions per hour on average over the
 test quarter, and by 8.4 in the peak hours, whose mean demand is 58.9 sessions. The daily total is off by 56.4
 sessions on a mean of 870.4, or 6.4\% of the day, and 25\% of the peak hours have an error above 20\% of the observed
-count. The forecast can thus set the level of staff and charging capacity for a day, but a peak-hour plan needs a
-margin of about 8 sessions per hour, and in one peak hour out of four the error exceeds a fifth of the demand.
+count. The forecast can thus set the level of staff and charging capacity for a day, but a peak-hour plan needs a margin. The 8.4 sessions are an average miss, often exceeded, so the margin should be about
+13 sessions per hour (Table~\ref{tab:final-margins}).
 
 Computation does not limit daily use: a forecast day takes under a second for every method. The cost lies in the
 quarterly refit, 1,856 seconds for the four \ac{SARIMAX} levels in the test retrain against 0.25 seconds for
@@ -1787,8 +1843,8 @@ times come from a run on an Intel Core Ultra 7 165H with 22 cores, 16 of them us
 The errors also give an approximate operating margin. Taking 1.28 times the test \ac{RMSE} of the final solution as
 an 80\% band, under a normal error assumption, gives about $\pm 6$ sessions per hour for the network in the night
 hours (horizons 1 to 6), $\pm 9$ in the morning, $\pm 13$ at midday and $\pm 11$ in the evening, and $\pm 3$ to $\pm 9$
-for the districts (Table~\ref{tab:final-margins}). These bands are a rough guide for reserve capacity, not calibrated
-intervals; proper prediction intervals are left for future work.
+for the districts (Table~\ref{tab:final-margins}). These bands come from the errors of the same test quarter and their coverage was not checked, so they are a rough guide
+for reserve capacity, not calibrated intervals; proper prediction intervals are left for future work.
 
 \begin{table}[!htb]
   \centering\small
@@ -1840,17 +1896,15 @@ demand, at least 60\% of its errors with that sign, and the same sign in the sam
 
 Six groups meet the rule, all of them under-forecasts at district level (Table~\ref{tab:final-bias},
 Figure~\ref{fig:final-bias}); no network group is flagged. The mean signed error is negative at every level on both
-validation and test, $-0.69$ sessions per hour at network level on the test ($-1.9\%$) and $-10.5\%$ at Nanhu. Two
-reasons fit this. The back-transform from logs gives a median-type forecast, below the mean of a count, and demand kept
-growing: the test quarter averages 870 sessions per day against 633 over the development period. Most groups fail the
+validation and test, $-0.69$ sessions per hour at network level on the test ($-1.9\%$) and $-10.5\%$ at Nanhu. The likely reason is the back-transform from logs, which gives a median-type forecast, below the mean of a count. Growth
+does not explain it on the test: network demand fell from 912 sessions per day in September to 897 in October, 856 in
+November and 859 in December. Most groups fail the
 60\% condition. At Nanhu, for instance, half of the errors are positive, so a few large misses pull the mean. The
 largest relative bias, $+52.2\%$ in week 2021-W50 at Nanhu, is not flagged because the validation sign differs.
 
 Eight of the ten test days with the largest network error are under-forecasts, six of them ordinary weekdays and four
 in November; the largest is 2021-11-08, 230 sessions below the observed 976. The two over-forecasts are 2021-10-07,
-the last day of the National Day break, 183 sessions above the observed count, and 2021-12-09, 124 above. Holidays
-remain a weak point, but most of the largest daily misses come from a demand level that rose faster than the model
-followed.
+the last day of the National Day break, 183 sessions above the observed count, and 2021-12-09, 124 above. Holidays remain a weak point, but most of the largest misses are under-forecasts of ordinary days with above-average demand.
 
 \begin{figure}[!htb]
   \centering
