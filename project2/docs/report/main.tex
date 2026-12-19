@@ -1264,13 +1264,19 @@ spread over seeds (0.7623 to 0.7671 for \ac{LSTM}, 0.7628 to 0.7658 for \ac{GRU}
 \end{table}
 
 Training differs more than accuracy. In this PyTorch CPU build a \ac{GRU} run is much slower than an \ac{LSTM} run:
-at the same setting on the inner split it took 21.9 seconds against 2.6, and the 20 fold runs add up to 3,121 seconds
-against 171, also because the \ac{GRU} reads twice as many hours. Convergence is fast and stable for both
+at the same setting on the inner split it took 16.3 seconds against 2.0, and the 20 fold runs add up to 3,215 seconds
+against 206, also because the \ac{GRU} reads twice as many hours. Convergence is fast and stable for both
 (Figure~\ref{fig:rnn-conv}): the early-stopping loss is lowest after 5 to 10 epochs and then rises while the training
 loss keeps falling, and the five seeds follow nearly the same curves. Across horizons both networks track
 \col{sarimax_cal} closely (Figure~\ref{fig:rnn-horizon}). The gap is widest in the afternoon and evening at network
 level and smallest at Nanhu, and at the first horizon the networks remain slightly behind (0.627 against 0.615),
 although their sequence ends with the last hour before midnight.
+
+The \ac{GRU} goes on as the network candidate. It was set as the default before the runs, to be replaced only if the
+\ac{LSTM} had a lower primary \ac{MASE} and won at least 9 of the 16 cells, and the \ac{LSTM} won 8. This is a
+convention for breaking a tie, not evidence that the \ac{GRU} is better: the \ac{LSTM} is as accurate and about 15 times
+cheaper to train here, so it would be the better choice if a network were put into operation. The choice does not affect
+the recommendation, because both networks rank behind Ridge and the best statistical models.
 
 \begin{figure}[!htb]
   \centering
@@ -1357,10 +1363,9 @@ winter months from November 2020 to January 2021 and March 2021, and weekends. T
 almost nowhere: in no fold and no level, at one horizon by 0.0003, in November 2020 by 0.0009, and on adjusted
 working days (0.7474 against 0.7535).
 
-The levels differ in how much any model gains. Against the four-week mean the improvement is largest for the whole
-network (\col{sarimax_cal} 0.7759 against 0.9159) and smallest at Nanhu (0.6193 against 0.6947). The networks are
-furthest behind \col{sarimax_cal} at network level (0.7930) and closest at Nanhu (0.6243). The large aggregate series
-seems to reward a model of its own dynamics, while at the small and noisy district every method ends up close to the
+The levels differ in how much any model gains. Against the four-week mean the improvement of \col{sarimax_cal} is largest for Tongxiang (0.7826 against 0.9261, 15.5\%)
+and the whole network (0.7759 against 0.9159, 15.3\%), and smallest at Nanhu (0.6193 against 0.6947, 10.8\%). The networks are
+furthest behind \col{sarimax_cal} at network level (0.7930) and closest at Nanhu (0.6243). The larger series seem to reward a model of their own dynamics, while at the small and noisy district every method ends up close to the
 others.
 
 \section{Complexity, cost and interpretability}\label{sec:rnn-cost}
@@ -1386,8 +1391,8 @@ network times are sums over runs that went in parallel.
     Four-week mean     & 0      & 0      & 0.8691 & read directly from four past values \\
     Ridge              & 210    & 0.3    & 0.7589 & one coefficient per prepared input \\
     \col{sarimax_cal}  & 52     & 6,785  & 0.7536 & coefficients and one equation per level \\
-    \ac{LSTM}          & 16,216 & 171    & 0.7640 & permutation importance only \\
-    \ac{GRU}           & 15,816 & 3,121  & 0.7647 & permutation importance only \\
+    \ac{LSTM}          & 16,216 & 206    & 0.7640 & permutation importance only \\
+    \ac{GRU}           & 15,816 & 3,215  & 0.7647 & permutation importance only \\
     \bottomrule
   \end{tabularx}
 \end{table}
