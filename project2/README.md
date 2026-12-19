@@ -40,7 +40,9 @@ computation; Task 2 needs about 25 minutes with 16 parallel workers, almost all 
 Task 3 needs about one minute and reads the committed Task 2 score files, not its forecasts; Task 4 needs 25 to
 27 minutes with 16 parallel workers, most of it in the network runs and the test retrains. Two runs give
 byte-identical files, except the `run_info.json` file of each task and, for Task 4, the time columns of
-`task4_profiles.csv` and the figure drawn from them (`figures_task4/11_1_accuracy_cost.png`).
+`task4_profiles.csv` and the figure drawn from them (`figures_task4/11_1_accuracy_cost.png`). Task 5 needs about two
+hours with 16 parallel workers, most of it in the nested inner search (about 87 minutes), then the fold refits (about
+26 minutes) and the test retrain (about 9 minutes).
 
 ## Files saved by Task 1
 
@@ -87,11 +89,11 @@ Task 1 files unchanged and checks their SHA-256 at the start and the end of the 
 
 ## Task 3 notebook and files
 
-`Task3.ipynb` has 13 sections: setup; inputs from Tasks 1 and 2 and the scoring check; feature space (eight groups,
+`Task3.ipynb` has 14 sections: setup; inputs from Tasks 1 and 2 and the scoring check; feature space (eight groups,
 catalogue, leakage checks); models and input preparation; inner split on fold 1 and gradient boosting settings;
 feature-group ablation and the final set; settings of the five models on the final set; training and forecasting in
 the four folds; comparison with the statistical models and the baselines; stability and input ranking; cost and
-operational suitability; saved files and integrity checks; synthesis and decision log. It reads the Task 1 and Task 2
+operational suitability; saved files and integrity checks; synthesis and decision log; robustness checks. It reads the Task 1 and Task 2
 files unchanged, checks their SHA-256 at the start and the end of the run, and does not read `Charging_Data.csv`.
 
 | File | Purpose |
@@ -107,6 +109,11 @@ files unchanged, checks their SHA-256 at the start and the end of the run, and d
 | `task3_decision_log.csv` | Decisions D26 to D39 with their evidence |
 | `task3_learned_operations_ledger.csv` | Inner-split MASE scales, fitted scalers and encoders, model fits and grid choices with their windows |
 | `task3_input_checksums.json` | SHA-256 of every Task 1 and Task 2 file read, at the start and the end of the run |
+| `task3_bootstrap.csv` | Paired block bootstrap of the primary MASE differences (Section 14.1) |
+| `task3_grid_extension.csv` | Every point of the extended grids on the inner split of fold 1 (Section 14.2) |
+| `task3_weather_test.csv` | Ridge and gradient boosting with and without the temperature of the previous day (Section 14.3) |
+| `task3_robustness.json` | Settings and results of the three checks, with the SHA-256 of their inputs |
+| `task3_input_task2_forecasts.csv.gz` | ETS, SARIMA and SARIMAX validation forecasts read by Section 14.1; not committed, so it must be placed in `prepared/` before the notebook is run |
 | `task3_run_info.json` | Run date, section times, fit and forecast times, core count and package versions |
 | `task3_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed |
 | `figures_task3/` | Notebook figures, partly copied into `docs/report/figures/` |
@@ -154,7 +161,7 @@ solution; freeze record; test evaluation; temporal stability and demand regimes;
 diagnostic error analysis; network and district consistency; saved files and integrity checks; synthesis and decision
 log. It reads the Task 1 to Task 4 files unchanged and checks their SHA-256 at the start and the end of the run. The
 Task 4 test files and `Charging_Data.csv` are only hashed until the Task 5 freeze record is written; the test quarter
-was scored once in Task 4, so the Task 5 scoring is a disclosed second look under constitution 2.2.0. The first
+was scored once in Task 4, so the Task 5 scoring is a disclosed second look under rules written before any Task 5 score. The first
 complete run, on 2026-12-14, is the Task 5 test evaluation of record; later runs reproduce it, and a rerun with other
 choices stops before the test.
 
@@ -180,6 +187,7 @@ choices stops before the test.
 | `task5_input_checksums.json` | SHA-256 of every Task 1 to Task 4 file and of `Charging_Data.csv`, at the start and the end of the run |
 | `task5_run_info.json` | Run date, section times, search, fold and test run times, core count and package versions |
 | `task5_forecasts.csv.gz`, `task5_test_forecasts.csv.gz` | Every validation and test forecast; rebuilt by the run and not committed |
+| `task5_paired_tests.csv`, `task5_margins.csv` | Paired sign and Wilcoxon tests on matched score cells, and approximate 80% margins; written by `task5_paired_tests.py` from the saved score files in seconds |
 | `figures_task5/` | Notebook figures, copied into `docs/report/figures/` with a `t5_` prefix |
 
 ## Final submission
