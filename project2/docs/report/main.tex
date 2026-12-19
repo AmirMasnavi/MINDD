@@ -1052,15 +1052,14 @@ lowest \ac{MAE} and \ac{RMSE} of every method at Nanhu (1.715 and 2.293 sessions
 
 The feature groups and the model carried forward were chosen on the validation folds, as the weather question was in
 Task 2. These are choices between candidates under rules fixed before the run, but the winning validation score was
-also used to choose, so it is slightly optimistic for the machine learning models. The test quarter, still unread,
-will give the honest comparison.
+also used to choose, so it is slightly optimistic for the machine learning models. The test quarter had not been read when these choices were made, and its scores in Section~\ref{sec:rnn-test} give a
+comparison free of that selection.
 
 \section{Stability over horizons, time and levels}\label{sec:ml-stability}
 
 By horizon, Ridge follows \col{sarimax_cal} closely (Figure~\ref{fig:ml-horizon}). Averaged over the levels it is
 worse by 0.009 at horizon 1, where the statistical model uses the last observed hours most directly, level at
-horizons 3 and 4, and better at horizons 12, 13 and 24. The largest losses fall in the late afternoon, 0.015 to 0.024
-at horizons 17 to 19, when demand peaks. The gap is therefore spread over the day rather than concentrated after
+horizons 3 and 4, and better at horizons 12, 13 and 24. The largest losses fall in the late afternoon, 0.015 to 0.024 at horizons 17 to 19. The gap is therefore spread over the day rather than concentrated after
 midnight.
 
 \begin{figure}[!htb]
@@ -1106,8 +1105,8 @@ group, seems to cost the linear model more than the trees.
 The inputs of Ridge were ranked by permutation importance, not covered in class and found through
 research~\cite{breiman2001}: on each fold's validation rows one input is shuffled five times and the rise in \ac{MAE}
 is recorded. The 7-day same-hour weighted mean dominates, raising the \ac{MAE} by 4.30 sessions per hour when shuffled,
-against 1.26 for the 2-day version and 0.38 for hour of day; the same-hour lags, the daily totals and level add about
-0.1 each. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
+against 1.26 for the 2-day version and 0.38 for hour of day; the plain same-hour means, the daily and weekly totals and level add about 0.1 each, and the single lags 0.03 or
+less. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
 understates the lags of Task 1, which are correlated with the weighted means, so the model still finds most of their
 information when one of them is shuffled.
 
@@ -1121,8 +1120,7 @@ bootstrap~\cite{kunsch1989} resamples blocks of seven validation days, the same 
 the primary \ac{MASE} 5,000 times (Table~\ref{tab:ml-bootstrap}). Every machine learning model is better than the
 four-week mean and worse than \col{sarimax_cal}, with intervals that exclude zero. For Ridge the gap to
 \col{sarimax_cal} is small, 0.0053, and Ridge is better in 0.6\% of the draws. Ridge and the random forest cannot be
-told apart, so the choice of Ridge rests on cost and readability as much as on accuracy. The same holds for
-\ac{SARIMA} and \ac{ETS} against \col{sarimax_cal}. The intervals do not correct for having chosen features and
+told apart, so the choice of Ridge rests on cost and readability as much as on accuracy. \ac{SARIMA} and \ac{ETS} cannot be told apart from \col{sarimax_cal} either. The intervals do not correct for having chosen features and
 candidates on these same folds.
 
 \begin{table}[!htb]
@@ -1169,7 +1167,7 @@ gradient boosting on one thread and 0.59 to 1.49 seconds for the random forest o
 3.1 seconds to forecast the four quarters. The whole notebook, grids and ablation included, runs in about a minute,
 against 23 minutes for Task 2, where one \col{sarimax_cal} fit takes up to 706 seconds. In daily operation one model
 serves the four levels and the 24 hours and is retrained once per quarter in under two seconds, while each
-statistical variant needs 16 separate fits.
+statistical variant needs one fit per level.
 
 Ridge is the most accurate of the five, the cheapest and the easiest to read, but it is linear in its log features and
 reacts slowly to a holiday drop. The random forest is nearly as accurate and closer on holidays and around the Spring
