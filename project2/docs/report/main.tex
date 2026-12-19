@@ -444,7 +444,7 @@ previous week's (3,216) are the same for all 24 rows, because they depend only o
 \section{Folds}\label{sec:folds}
 
 The four expanding-window folds of Project 1 are reused (Table~\ref{tab:folds}). Every fold trains from 2020-04-01 up
-to the start of one validation quarter and validates on that quarter. Time order is kept, as data that change over time require, and each validation day is one issuance, so every model
+to the start of one validation quarter and validates on that quarter. Time order is kept, because demand changes over time, and each validation day is one issuance, so every model
 is scored on the same 365 issuances. Project 1 purged a few sessions at each boundary; here demand is counted by
 start hour, nothing crosses a boundary, and no gap is needed. In every fold the training sessions equal those of
 Project 1 plus the sessions it purged, which confirms that both projects use the same data and periods.
@@ -571,7 +571,7 @@ little, and the level moves over time and differently in each district.
 Task 2 asks which statistical time-series methods suit the problem and how they compare with the
 baselines~\cite{brief}. The models were chosen from what Task 1 found in the series: a strong daily cycle, a weak
 weekly one, a level that changes from quarter to quarter, and holidays that break the pattern. \ac{ETS}, \ac{ARIMA},
-\ac{SARIMAX} and \ac{MSTL} are fitted as described in~\cite{fpp3,bandara2021}.
+\ac{SARIMAX} and \ac{MSTL} follow Hyndman and Athanasopoulos~\cite{fpp3} and Bandara et al.~\cite{bandara2021}.
 
 \section{Protocol}\label{sec:stat-protocol}
 
@@ -623,7 +623,7 @@ TBATS and Fourier terms in a regression, two other ways to represent both cycles
 
 Hourly counts are small and their spread grows with their level. On the training hours of the first fold, the
 largest standard deviation of a clock hour is 4.5 to 5.4 times the smallest on the count scale, and 1.5 to 2.0 times
-on the log scale. Every model is therefore fitted to $\log(1 + \text{count})$, the log transform, which keeps the zeros. A forecast comes back as $\max(e^{x} - 1, 0)$. The clip acts
+on the log scale. Every model is therefore fitted to $\log(1 + \text{count})$, which keeps the zeros. A forecast comes back as $\max(e^{x} - 1, 0)$. The clip acts
 only when $x < 0$, so it removes less than one session each time. It acted at most 4 times in 35,040 forecasts for
 \ac{ETS}, \ac{SARIMA} and \ac{SARIMAX}, always in Nanhu, and 392 times for \ac{MSTL} + \ac{ARIMA}. Taken back from
 the log scale, a forecast is a median-type value, slightly below the mean of the count, which weighs more on
@@ -878,8 +878,8 @@ autoregressive terms and the daily season. Lags of 1 to 23 hours stay excluded, 
 for the longer horizons, but their information can enter through windows that end with the hour starting at 23:00 of
 the previous day.
 
-The 23 candidate features form eight groups (Table~\ref{tab:ml-groups}). Two come from the layout, four from the
-predictor catalogue of Task 1 (Section~\ref{sec:predictors}), and four are new. The deviation features state the last
+The 23 candidate features form eight groups (Table~\ref{tab:ml-groups}). One holds the two layout inputs, three come
+from the predictor catalogue of Task 1 (Section~\ref{sec:predictors}), and four are new. The deviation features state the last
 day and the last evening as a departure from their usual level, which a tree cannot easily form from two raw counts.
 The same-hour exponentially weighted means mimic the seasonal moving-average term of \ac{SARIMA}: a same-hour level
 that adapts slowly~\cite[Chapter 8]{fpp3}. The calendar extensions give Ridge the weekday $\times$ hour interaction it
@@ -1177,8 +1177,9 @@ samples in all, and 732 to 1,824 in the training window of a fold. Each sample h
 \begin{itemize}
   \item the sequence of the 168 or 336 hours before D 00:00, each hour with $\log(1 + \text{count})$, the sine and
   cosine of its hour and weekday, and its holiday and adjusted-working-day flags;
-  \item the 16 final features of Task 3 as static inputs, 174 values in all (seven same-hour inputs with one value per
-  target hour, six daily values);
+  \item 13 of the 16 final features of Task 3 as static inputs, 174 values in all (seven same-hour inputs with one value
+  per target hour, six daily values); the other three, hour, level and the weekday $\times$ hour cell, are covered by
+  the output position and the two blocks below;
   \item the weekday and the two calendar flags of day D;
   \item the level as a one-hot vector.
 \end{itemize}
@@ -1469,7 +1470,7 @@ from 2020-04-01. Networks stop early on the last 56 days of that inner training 
 of it, as in Task 4. Each window keeps the point with the lowest inner \ac{MASE}, the primary-score rule on its inner
 validation part with scales from its inner training hours. A fold's validation quarter therefore never steers the
 setting that is later scored on it, and the development window gives the setting of the test retrain. This nested
-rolling-origin form follows~\cite{tashman2000,bergmeir2012}. For
+rolling-origin form follows Tashman~\cite{tashman2000} and Bergmeir and Ben\'itez~\cite{bergmeir2012}. For
 \ac{SARIMAX} the inner \ac{MASE} replaces \ac{AIC}, because the target is the 24-hour forecast from 00:00, and Task 2
 found \ac{AIC} gaps under 2 between neighbouring orders.
 
