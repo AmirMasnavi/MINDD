@@ -118,9 +118,9 @@ These come from the Task 4 specification and its clarifications (2026-12-03). Th
 
 | Deliverable | Content | Owner / reviewer | Status |
 | --- | --- | --- | --- |
-| `Task5.ipynb` | Inputs and scoring check, rules fixed before any score, search spaces, nested inner search in five windows, refits in the four folds, tuned against initial, selection, freeze record, test evaluation (second look), stability and demand regimes, computation and operational impact, error diagnostics, network and district consistency, saved files, synthesis | TBD / TBD | In progress |
-| `prepared/task5_*` | Search, choices, tuning, scores (also per seed and by period), selection, profiles, freeze record, test scores (also by period), bias, worst days, consistency, results, run information, decision log (D54 to D72), ledger, input checksums, figures; the two forecast files are regenerated and not committed | TBD / TBD | In progress |
-| Task 5 chapter in `docs/report/main.tex` and `docs/TASK5_REPORT.pdf` | Task 5 chapter, the final Synthesis and the declaration on the use of AI tools | TBD / TBD | In progress |
+| `Task5.ipynb` | Inputs and scoring check, rules fixed before any score, search spaces, nested inner search in five windows, refits in the four folds, tuned against initial, selection, freeze record, test evaluation (second look), stability and demand regimes, computation and operational impact, error diagnostics, network and district consistency, saved files, synthesis | TBD / TBD | Complete |
+| `prepared/task5_*` | Search, choices, tuning, scores (also per seed and by period), selection, profiles, freeze record, test scores (also by period), bias, worst days, consistency, results, run information, decision log (D54 to D72), ledger, input checksums, figures; the two forecast files are regenerated and not committed | TBD / TBD | Complete |
+| Task 5 chapter in `docs/report/main.tex` and `docs/TASK5_REPORT.pdf` | Task 5 chapter, the final Synthesis and the declaration on the use of AI tools | TBD / TBD | Complete |
 
 ## Decisions fixed before the Task 5 modelling
 
