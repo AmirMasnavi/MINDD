@@ -407,9 +407,9 @@ class and were found through research. A recursive forecaster predicts one hour 
 as an input for the next, so its errors pile up over the day. A direct forecaster with one model per horizon needs 24
 models, each trained on a 24th of the data. The direct strategy with one shared model is used: each target hour of an
 issuance is one row, all inputs of the row are known at 00:00, the hour of the day is one of the inputs, and no
-forecast is fed back. The recurrent networks of Task 4 use the multi-input multi-output form of the direct strategy:
-one sample per issuance and level, with all 24 hours as outputs. The development period gives 52,608 such rows (548 issuances, 4 levels, 24 horizons), and none
-is lost to gaps.
+forecast is fed back. The development period gives 52,608 such rows (548 issuances, 4 levels, 24 horizons), and none is lost
+to gaps. The recurrent networks of Task 4 use the multi-input multi-output form of the direct strategy: one sample per
+issuance and level, with all 24 hours as outputs.
 
 \section{Predictors and leakage}\label{sec:predictors}
 
@@ -500,7 +500,8 @@ recorded in the ledger; every scale is positive, the smallest being 2.54 session
 Choosing between forecasters requires one number. The primary score averages \ac{MASE} over the 24 horizons, then
 over the four levels with equal weight, then over the four folds, and the four fold values are always reported
 beside it. Because \ac{MASE} has no unit, Nanhu counts as much as the network. \ac{MAE} and \ac{RMSE} per level
-remain secondary scores, since they say how many sessions a forecast misses. Results can also be broken down by
+remain secondary scores, since they say how many sessions a forecast misses. \ac{RMSE} is computed for each horizon
+and fold and then averaged, like \ac{MASE}, so it is slightly lower than one pooled over all hours. Results can also be broken down by
 horizon, by month and by day type.
 
 \section{Baselines}\label{sec:baselines}
@@ -551,6 +552,36 @@ folds, the predictors with the leakage rule, the metrics, the breakdowns and the
 is enough to rebuild the folds and recompute any baseline score; this was checked in a fresh session for one score
 (fold 2, Xiuzhou, horizon 9). Two runs of the notebook give identical files apart from the run date and times, and a
 full run needs less than ten seconds of computation.
+
+\section{Summary of Task 1}\label{sec:task1-summary}
+
+Table~\ref{tab:task1-summary} brings together what the exploration showed and what it fixed for the models. Demand can
+be forecast mostly from its own recent past: the same hour of the day before is the strongest signal, the week adds
+little, and the level moves over time and differently in each district.
+
+\begin{table}[!htb]
+  \centering\small
+  \caption{Main findings of Task 1 and the decision each one led to}
+  \label{tab:task1-summary}
+  \begin{tabularx}{\textwidth}{LL}
+    \toprule
+    Finding & Decision \\
+    \midrule
+    The file is complete, with 17 sessions removed and no recording gap & Hours without sessions are true zeros; no
+    value is imputed \\
+    The daily cycle is strong (network autocorrelation 0.848 at 24 hours) and the weekly one weak & Forecasts are issued
+    at 00:00 for 24 hours, and \ac{MASE} uses $m = 24$ \\
+    The level changes over time, $+60\%$ in Xiuzhou and $-30\%$ in Nanhu in a year & Expanding folds, and inputs that
+    follow the recent level \\
+    The districts differ in size and profile & Every score is reported per level, with equal weight in the primary
+    score \\
+    Weather is known only after the day, and temperature mostly follows the season & Weather is left out of the
+    predictors and tested in Task 2 as an assumption \\
+    The four-week mean is the best baseline in every fold & A model is useful only below a primary \ac{MASE} of
+    0.869 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 %-------------------------------------------------------------- 6
 \chapter{Statistical Forecasting Models}\label{ch:stat}
