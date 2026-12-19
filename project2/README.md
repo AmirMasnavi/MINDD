@@ -89,11 +89,11 @@ Task 1 files unchanged and checks their SHA-256 at the start and the end of the 
 
 ## Task 3 notebook and files
 
-`Task3.ipynb` has 13 sections: setup; inputs from Tasks 1 and 2 and the scoring check; feature space (eight groups,
+`Task3.ipynb` has 14 sections: setup; inputs from Tasks 1 and 2 and the scoring check; feature space (eight groups,
 catalogue, leakage checks); models and input preparation; inner split on fold 1 and gradient boosting settings;
 feature-group ablation and the final set; settings of the five models on the final set; training and forecasting in
 the four folds; comparison with the statistical models and the baselines; stability and input ranking; cost and
-operational suitability; saved files and integrity checks; synthesis and decision log. It reads the Task 1 and Task 2
+operational suitability; saved files and integrity checks; synthesis and decision log; robustness checks. It reads the Task 1 and Task 2
 files unchanged, checks their SHA-256 at the start and the end of the run, and does not read `Charging_Data.csv`.
 
 | File | Purpose |
@@ -109,6 +109,11 @@ files unchanged, checks their SHA-256 at the start and the end of the run, and d
 | `task3_decision_log.csv` | Decisions D26 to D39 with their evidence |
 | `task3_learned_operations_ledger.csv` | Inner-split MASE scales, fitted scalers and encoders, model fits and grid choices with their windows |
 | `task3_input_checksums.json` | SHA-256 of every Task 1 and Task 2 file read, at the start and the end of the run |
+| `task3_bootstrap.csv` | Paired block bootstrap of the primary MASE differences (Section 14.1) |
+| `task3_grid_extension.csv` | Every point of the extended grids on the inner split of fold 1 (Section 14.2) |
+| `task3_weather_test.csv` | Ridge and gradient boosting with and without the temperature of the previous day (Section 14.3) |
+| `task3_robustness.json` | Settings and results of the three checks, with the SHA-256 of their inputs |
+| `task3_input_task2_forecasts.csv.gz` | ETS, SARIMA and SARIMAX validation forecasts read by Section 14.1; not committed, so it must be placed in `prepared/` before the notebook is run |
 | `task3_run_info.json` | Run date, section times, fit and forecast times, core count and package versions |
 | `task3_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed |
 | `figures_task3/` | Notebook figures, partly copied into `docs/report/figures/` |
