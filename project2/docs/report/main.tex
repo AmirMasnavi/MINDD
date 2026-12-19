@@ -34,6 +34,7 @@
 \renewcommand{\textfraction}{0.1}
 \renewcommand{\floatpagefraction}{0.8}
 
+\usepackage{placeins}
 \begin{document}
 
 %-------------------------------------------------------------- cover
@@ -64,10 +65,10 @@
 \pagenumbering{roman}
 
 \chapter*{Abstract}
-This project asks to what extent the number of EV charging sessions starting in each of the next 24 hours can be
+This project asks to what extent the number of electric vehicle (EV) charging sessions starting in each of the next 24 hours can be
 forecast, for a whole network and for each of its three districts. The answer is that past demand and its daily cycle
-carry most of what can be forecast. The selected model, a seasonal ARIMA with calendar inputs, lowers the mean absolute
-scaled error (MASE) of the best simple baseline by 13\% on validation (0.754 against 0.869) and by 16\% on the final
+carry most of what can be forecast. The selected model, a seasonal autoregressive integrated moving average
+(ARIMA) model with calendar inputs, lowers the mean absolute scaled error (MASE) of the best simple baseline by 13\% on validation (0.754 against 0.869) and by 16\% on the final
 test quarter (0.863 against 1.026). On the test it misses the network by 6.1 sessions per hour on average, about 17\% of
 the mean demand, and the daily total by 6.4\%.
 
@@ -130,24 +131,24 @@ two levels: the whole network and each of its three districts, Tongxiang, Xiuzho
 
 The data are the original transaction file of the China EV Charging Dataset~\cite{zhang2025}, without the history
 features added for the first project. Each row is one charging session, so before any forecasting the transactions
-have to be turned into time series. Task 1 does that and then fixes the forecasting setting: when a forecast is
-made, what it may use, and how it is scored. No model is trained in Task 1. The protocol is saved to a file that the
+have to be turned into time series. Task 1 does that (Chapters~\ref{ch:data} and~\ref{ch:eda}) and then fixes the
+forecasting setting: when a forecast is made, what it may use, and how it is scored (Chapters~\ref{ch:formulation}
+and~\ref{ch:protocol}). No model is trained in Task 1. The protocol is saved to a file that the
 later tasks read unchanged, and three simple baselines set the bar the models must clear. Task 2 fits statistical
-time-series models under that protocol and compares them with the baselines. Task 3 trains machine learning models on
-features known at midnight and compares them with both. Task 4 trains two recurrent neural networks, compares all
-paradigms against the baselines and scores the candidates once on the test quarter. Task 5 tunes the candidate of
-each paradigm, selects the final solution by a rule fixed in advance and evaluates it on the test quarter, a second
-look at that quarter disclosed as such, with an analysis of its errors by period, demand regime and level.
+time-series models under that protocol and compares them with the baselines (Chapter~\ref{ch:stat}). Task 3 trains
+machine learning models on features known at midnight and compares them with both (Chapter~\ref{ch:ml}). Task 4 trains
+two recurrent neural networks, compares all paradigms against the baselines and scores the candidates once on the test
+quarter (Chapter~\ref{ch:rnn}). Task 5 tunes the candidate of each paradigm, selects the final solution by a rule fixed
+in advance and evaluates it on the test quarter, with an analysis of its errors by period, demand regime and level
+(Chapter~\ref{ch:final}). This is a second look at that quarter and is disclosed as such. Chapter~\ref{ch:synthesis}
+brings the results together.
 
-Chapter~\ref{ch:data} describes the file, the test period, the audit and the hourly series. Chapter~\ref{ch:eda}
-explores the series. Chapter~\ref{ch:formulation} defines the forecasting problem and Chapter~\ref{ch:protocol} the
-evaluation protocol and the baseline scores. Chapter~\ref{ch:stat} presents the statistical models of Task 2,
-Chapter~\ref{ch:ml} the machine learning models of Task 3, Chapter~\ref{ch:rnn} the recurrent networks, the
-comparison of the paradigms and the test of Task 4, Chapter~\ref{ch:final} the optimisation, selection and final
-evaluation of Task 5, and Chapter~\ref{ch:synthesis} brings the results together. The numbers come from the notebooks of the five tasks (\texttt{project2/Task1.ipynb} to \texttt{Task5.ipynb}) and from
+\begin{sloppypar}
+The numbers come from the notebooks of the five tasks (\texttt{project2/Task1.ipynb} to \texttt{Task5.ipynb}) and from
 two short scripts that work on their saved files (\texttt{task5\_paired\_tests.py} and
 \texttt{task5\_forecast\_plot.py}), and every decision is in their decision
 logs.
+\end{sloppypar}
 
 %-------------------------------------------------------------- 2
 \chapter{Data and Hourly Series}\label{ch:data}
@@ -376,7 +377,8 @@ A forecast is issued once a day at 00:00, using the data up to the hour that sta
 covers the 24 hours of that day: horizon 1 is 00:00 to 01:00 and horizon 24 is 23:00 to 24:00, so horizon $h$ is
 always clock hour $h-1$. One forecast a day matches the daily planning of capacity and resources that the statement
 describes. At midnight the same hour of the previous day is known for every horizon, and Section~\ref{sec:acf}
-showed that this is the strongest single lag.
+showed that this is the strongest single lag for the network, Tongxiang and Xiuzhou; at Nanhu the 48-hour lag is
+slightly stronger (0.599 against 0.590).
 
 \section{Multi-step strategy}\label{sec:strategy}
 
@@ -468,9 +470,10 @@ the statement asks for, divides the \ac{MAE} by the in-sample \ac{MAE} of the se
 training hours of the same fold and level~\cite{hyndman2006}; it is not covered in class and was found through
 research:
 \[
-  \text{MASE} = \frac{\frac{1}{n}\sum_{t} |y_t - \hat{y}_t|}{\frac{1}{T-m}\sum_{t=m+1}^{T} |y_t - y_{t-m}|},
+  \text{MASE} = \frac{\frac{1}{n}\sum_{t} |y_t - \hat{y}_t|}{\frac{1}{T}\sum_{t=1}^{T} |y_t - y_{t-m}|},
   \qquad m = 24 .
 \]
+The first training day, 2020-04-01, reads its lag from 31 March, so the sum covers all $T$ training hours.
 A value below 1 means the forecaster beats, on the validation quarter, what repeating yesterday's value achieved on
 its training data. The scale is fitted on each fold's training hours only, so it is a learned operation and is
 recorded in the ledger; every scale is positive, the smallest being 2.54 sessions per hour (Nanhu, fourth fold).
@@ -509,7 +512,7 @@ weekday over the four previous weeks. Table~\ref{tab:baselines} gives their scor
 The four-week mean is the best in every fold and at every level: averaging four weeks removes much of the
 hour-to-hour noise that a single copied value carries. The weekly naive is the worst, as the weak weekly pattern
 suggested. Figure~\ref{fig:baselines} shows how the errors depend on the hour. All three baselines have a \ac{MASE}
-around 0.4 in the night hours, when few sessions start; for the network and the two larger districts they exceed 1
+around 0.4 in the night hours, when few sessions start. For the network and the two larger districts they exceed 1
 for most hours between 10:00 and 20:00, when demand is high and changes most from day to day, while Nanhu stays closer
 to 1. The fourth fold is the hardest, because demand grew fast in the third quarter of 2021, and holidays are the
 hardest day type (0.985 for the four-week mean against 0.865 on normal weekdays). In sessions, the four-week mean
@@ -534,7 +537,7 @@ full run needs less than ten seconds of computation.
 \section{Summary of Task 1}\label{sec:task1-summary}
 
 Table~\ref{tab:task1-summary} brings together what the exploration showed and what it fixed for the models. Demand can
-be forecast mostly from its own recent past: the same hour of the day before is the strongest signal, the week adds
+be forecast mostly from its own recent past: the same hour of the day before is the strongest signal for the network, the week adds
 little, and the level moves over time and differently in each district.
 
 \begin{table}[!htb]
@@ -800,6 +803,7 @@ the baselines (Table~\ref{tab:stat-levels}).
   \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Weather}\label{sec:stat-weather}
 
 Weather enters only through \col{sarimax_weather}, which adds the temperature of the day to the inputs of
@@ -1083,7 +1087,7 @@ group, seems to cost the linear model more than the trees.
 The inputs of Ridge were ranked by permutation importance, not covered in class and found through
 research~\cite{breiman2001}: on each fold's validation rows one input is shuffled five times and the rise in \ac{MAE}
 is recorded. The 7-day same-hour weighted mean dominates, raising the \ac{MAE} by 4.30 sessions per hour when shuffled,
-against 1.26 for the 2-day version and 0.38 for hour of day; the plain same-hour means, the daily and weekly totals and level add about 0.1 each, and the single lags 0.03 or
+against 1.26 for the 2-day version and 0.38 for hour of day. The plain same-hour means, the daily and weekly totals and level add about 0.1 each, and the single lags 0.03 or
 less. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
 understates the lags of Task 1, which are correlated with the weighted means, so the model still finds most of their
 information when one of them is shuffled.
@@ -1112,14 +1116,14 @@ candidates on these same folds.
     \midrule
     Ridge             & \col{sarimax_cal} & $0.0053$  & $0.0013$ to $0.0122$   & 0.6\% \\
     Random forest     & \col{sarimax_cal} & $0.0073$  & $0.0050$ to $0.0129$   & 0.0\% \\
-    Gradient boosting & \col{sarimax_cal} & $0.0119$  & $0.0088$ to $0.0186$   & 0.0\% \\
+    Gradient boosting & \col{sarimax_cal} & $0.0117$  & $0.0086$ to $0.0185$   & 0.0\% \\
     Decision tree     & \col{sarimax_cal} & $0.0297$  & $0.0262$ to $0.0364$   & 0.0\% \\
     k-NN              & \col{sarimax_cal} & $0.0345$  & $0.0295$ to $0.0427$   & 0.0\% \\
     \col{sarima}      & \col{sarimax_cal} & $0.0008$  & $-0.0008$ to $0.0040$  & 8.5\% \\
     \col{ets}         & \col{sarimax_cal} & $0.0021$  & $-0.0008$ to $0.0054$  & 7.1\% \\
     \midrule
-    Ridge             & Random forest     & $-0.0020$ & $-0.0058$ to $0.0012$  & 90.6\% \\
-    Ridge             & Gradient boosting & $-0.0066$ & $-0.0098$ to $-0.0042$ & 100.0\% \\
+    Ridge             & Random forest     & $-0.0020$ & $-0.0058$ to $0.0012$  & 90.5\% \\
+    Ridge             & Gradient boosting & $-0.0064$ & $-0.0096$ to $-0.0040$ & 100.0\% \\
     Ridge             & Four-week mean    & $-0.1102$ & $-0.1274$ to $-0.0965$ & 100.0\% \\
     \bottomrule
   \end{tabular}
@@ -1128,9 +1132,8 @@ candidates on these same folds.
 The second extends the grids beyond the edges found in Section~\ref{sec:ml-settings}. Ridge keeps alpha 100, now an
 interior minimum of a grid that runs to 10,000. The other four models move to a new setting with a lower inner
 \ac{MASE}, but on the validation quarters only the decision tree improves (0.7832 to 0.7800). The random forest moves
-from 0.7609 to 0.7639, gradient boosting from 0.7655 to 0.7675 and k-NN from 0.7880 to 0.7888. The order of the five
-models stays the same and none reaches \col{sarimax_cal}. Gradient boosting was refitted for these
-checks, which gives 0.7655 in place of the 0.7653 of Table~\ref{tab:ml-comparison}.
+from 0.7609 to 0.7639, gradient boosting from 0.7653 to 0.7674 and k-NN from 0.7880 to 0.7888. The order of the five
+models stays the same and none reaches \col{sarimax_cal}.
 
 The third tests the temperature of the previous day, the one weather input that is known at 00:00 without a forecast.
 It lowers the primary \ac{MASE} of Ridge by 0.0021, with a gain in three folds, and raises that of gradient boosting by
@@ -1140,8 +1143,8 @@ because the choice would have been made after the test was read; it is the first
 
 \section{Cost and operational suitability}\label{sec:ml-cost}
 
-The machine learning models are cheap. A fold takes 0.05 to 0.11 seconds to fit for Ridge, 0.26 to 0.44 seconds for
-gradient boosting on one thread and 0.59 to 1.49 seconds for the random forest on 16 threads; k-NN needs no fit and
+The machine learning models are cheap. A fold takes 0.05 to 0.11 seconds to fit for Ridge, 0.24 to 0.44 seconds for
+gradient boosting on one thread and 0.53 to 1.37 seconds for the random forest on 16 threads; k-NN needs no fit and
 3.1 seconds to forecast the four quarters. The whole notebook, grids and ablation included, runs in about a minute,
 against 23 minutes for Task 2, where one \col{sarimax_cal} fit takes up to 706 seconds. In daily operation one model
 serves the four levels and the 24 hours and is retrained once per quarter in under two seconds, while each
@@ -1207,7 +1210,7 @@ The settings were chosen on the inner split of fold 1 used in Task 3: training i
 2020-08-05, scored on 2020-08-06 to 2020-09-30, with early stopping on 2020-06-11 to 2020-08-05. The grid crosses the
 base (none or the same-hour mean), the lookback (168 or 336 hours) and the width (16 or 32 units), eight points per
 architecture, each run with three seeds. The grid list was shaped by a scratch trial on the validation folds before the
-notebook was written; it made the base an axis and left out a 672-hour lookback, whose runs took three to five times
+notebook was written. The trial made the base an axis and left out a 672-hour lookback, whose runs took three to five times
 longer and scored 0.7680 (\ac{GRU}) and 0.7674 (\ac{LSTM}) against 0.7655 and 0.7658 at 168 hours. Every setting used
 afterwards was chosen on the inner split only.
 
@@ -1242,7 +1245,7 @@ spread over seeds (0.7623 to 0.7671 for \ac{LSTM}, 0.7628 to 0.7658 for \ac{GRU}
 \end{table}
 
 Training differs more than accuracy. In this PyTorch CPU build a \ac{GRU} run is much slower than an \ac{LSTM} run:
-at the same setting on the inner split it took 16.3 seconds against 2.0, and the 20 fold runs add up to 3,215 seconds
+at the same setting on the inner split it took 16.3 seconds against 2.0. The 20 fold runs add up to 3,215 seconds
 against 206, also because the \ac{GRU} reads twice as many hours. Convergence is fast and stable for both
 (Figure~\ref{fig:rnn-conv}): the early-stopping loss is lowest after 5 to 10 epochs and then rises while the training
 loss keeps falling, and the five seeds follow nearly the same curves. Across horizons both networks track
@@ -1270,10 +1273,6 @@ the recommendation, because both networks rank behind Ridge and the best statist
   \caption{MASE by horizon of the two networks, \texttt{sarimax\_cal} and the four-week mean, mean over the four folds}
   \label{fig:rnn-horizon}
 \end{figure}
-
-The rule set before the run keeps \ac{GRU} as the candidate unless \ac{LSTM} has a lower primary \ac{MASE}
-and a lower \ac{MASE} in at least 9 of the 16 cells. \ac{LSTM} is lower in 8, so \ac{GRU} is the recurrent network
-candidate. The gap is small enough that the seeds alone could produce it, so it is not read as evidence that the \ac{LSTM} is better.
 
 \section{The sequence-only variant}\label{sec:rnn-variant}
 
@@ -1614,8 +1613,6 @@ ahead. The evidence does not show that it is more accurate than \ac{SARIMA}: the
 includes zero. An operator with many districts could use \ac{SARIMA} at almost no loss on validation; it was not scored
 on the test quarter.
 
-As in Task 4, the winning validation score is slightly optimistic, because the same folds served to choose it.
-
 \begin{sloppypar}
 \paragraph{Are the gaps real?} For the statistical and machine learning models, the main answer on validation comes
 from the block bootstrap of Section~\ref{sec:ml-robustness}: \col{sarimax_cal} is ahead of Ridge by a small
@@ -1758,6 +1755,7 @@ for every method.
   \label{fig:final-horizon}
 \end{figure}
 
+\FloatBarrier
 \section{Temporal stability and demand regimes}\label{sec:final-regimes}
 
 Three demand regimes were fixed from the network's mean hourly profile on the development period, before any score:
@@ -1811,14 +1809,8 @@ sessions on a mean of 870.4, or 6.4\% of the day, and 25\% of the peak hours hav
 count. The forecast can thus set the level of staff and charging capacity for a day, but a peak-hour plan needs a margin. The 8.4 sessions are an average miss, often exceeded, so the margin should be about
 13 sessions per hour (Table~\ref{tab:final-margins}).
 
-Computation does not limit daily use: a forecast day takes under a second for every method. The cost lies in the
-quarterly refit, 1,856 seconds for the four \ac{SARIMAX} levels in the test retrain against 0.25 seconds for
-Ridge and 166 seconds per \ac{GRU} seed. \ac{SARIMAX} fits one model per level, so the refit grows linearly with
-the number of districts, while Ridge and the \ac{GRU} grow with the number of samples of their one shared model. The
-times come from a run on an Intel Core Ultra 7 165H with 22 cores, 16 of them used as parallel workers with one thread each.
-
-The errors also give an approximate operating margin. Taking 1.28 times the test \ac{RMSE} of the final solution as
-an 80\% band, under a normal error assumption, gives about $\pm 6$ sessions per hour for the network in the night
+That margin is 1.28 times the test \ac{RMSE} of the final solution, an approximate 80\% band under a normal error
+assumption. It gives about $\pm 6$ sessions per hour for the network in the night
 hours (horizons 1 to 6), $\pm 9$ in the morning, $\pm 13$ at midday and $\pm 11$ in the evening, and $\pm 3$ to $\pm 9$
 for the districts (Table~\ref{tab:final-margins}). These bands come from the errors of the same test quarter and their coverage was not checked, so they are a rough guide
 for reserve capacity, not calibrated intervals; proper prediction intervals are left for future work.
@@ -1840,10 +1832,16 @@ for reserve capacity, not calibrated intervals; proper prediction intervals are 
   \end{tabular}
 \end{table}
 
+Computation does not limit daily use: a forecast day takes under a second for every method. The cost lies in the
+quarterly refit, 1,856 seconds for the four \ac{SARIMAX} levels in the test retrain against 0.25 seconds for
+Ridge and 166 seconds per \ac{GRU} seed. \ac{SARIMAX} fits one model per level, so the refit grows linearly with
+the number of districts, while Ridge and the \ac{GRU} grow with the number of samples of their one shared model. The
+times come from a run on an Intel Core Ultra 7 165H with 22 cores, 16 of them used as parallel workers with one thread each.
+
 Scalability follows from these times and is an extrapolation, not a measurement. With 30 districts a \col{sarimax_cal}
 refit takes about 3.7 hours of CPU (Section~\ref{sec:final-selection}) and with 300 about 37 hours, or between two and
 three hours if 16 workers share the independent fits evenly. Ridge refits all levels in one model in a fraction of a
-second and grows only with the number of rows, so for a network with hundreds of districts it is the practical choice,
+second and grows only with the number of rows. For a network with hundreds of districts it is the practical choice,
 at a cost of 0.0053 in primary \ac{MASE} on validation and 0.0015 on the test.
 
 \section{Diagnostic error analysis}\label{sec:final-errors}
@@ -1895,8 +1893,8 @@ the last day of the National Day break, 183 sessions above the observed count, a
 The observed network count equals the sum of the three district counts in every hour, but the final solution
 forecasts each level on its own log scale. Its network forecast is higher than the sum of its district forecasts in
 most hours, by 1.22 sessions per hour on average on the test (1.13 on validation). In absolute value the gap
-averages 1.42 sessions per hour, the figure Section~\ref{sec:rnn-test} reported, with a 95th percentile of 2.80
-sessions. Over a day the network forecast exceeds the district sum by 29.3 sessions on average, and the absolute gap
+averages 1.42 sessions per hour, the figure Section~\ref{sec:rnn-test} reported, and its 95th
+percentile, taken hour by hour, averages 2.80 sessions. Over a day the network forecast exceeds the district sum by 29.3 sessions on average, and the absolute gap
 of 30.4 sessions is 3.5\% of the network forecast (Figure~\ref{fig:final-consistency}). The gap is systematic: each back-transformed forecast sits near the median of its
 level, and for right-skewed counts the sum of three medians falls below the median of their sum. Scored as a network
 forecast, the district sum is less accurate than the direct forecast, with a test \ac{MAE} of 6.26 against 6.10
@@ -1905,7 +1903,7 @@ plans built from the district forecasts will fall about 30 sessions a day short 
 comparison follows Hyndman and Athanasopoulos~\cite[chapter 11]{fpp3}, not covered in class and found through research;
 reconciling the levels would need its own evaluation and was left out. The simplest remedy, scaling the three
 district forecasts in each hour so that they add up to the direct network forecast, would remove the gap by
-construction at no extra cost and would raise each district forecast by about 3.5\% on average, which also counters
+construction at no extra cost. It would raise the district forecasts by about 3.6\% on average, which also counters
 part of the under-forecast found in Section~\ref{sec:final-errors}; its effect on district accuracy was not
 evaluated. The selected solution does not change.
 
@@ -2021,11 +2019,15 @@ The test quarter was read twice. The second reading followed a new freeze record
 any score, and the Task 4 test numbers stayed closed until the freeze. The Task 5 plan was still made by a team that knew
 the Task 4 results, so the second reading is not fully independent of the first. Both readings rest on a single
 quarter, which opens with the National Day week, and the close order of \col{sarimax_cal} and Ridge (0.0015 apart)
-could change on another quarter. The weather test rests on treating the recorded temperature as a perfect forecast,
+could change on another quarter.
+
+The weather test rests on treating the recorded temperature as a perfect forecast,
 because the file holds observed weather and no forecasts. Midnight issuance is one choice; an operator who needs the
 forecast earlier would lose the 24-hour lag. The holiday calendar was typed from the official notices. The seasonal
 period of \ac{MASE} was chosen on the whole development period, validation quarters included, although the evidence
-for $m = 24$ holds at every level. \ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly
+for $m = 24$ holds at every level.
+
+\ac{ETS} and \ac{SARIMA} carry only the daily season, and no model has a yearly
 cycle, which training windows of six to fifteen months cannot estimate. The Task 5 settings were chosen on inner
 splits of 56 days, short enough for one holiday to weigh on a window's choice, as the Spring Festival did in fold 3.
 The back-transform from the log scale gives a median-type forecast, slightly below the mean of the count. Feature
@@ -2039,8 +2041,9 @@ and the sequence-only variant of Task 4 shows how little the hourly sequence add
 
 Five changes would address the remaining weaknesses: a bias correction learnt on the development data for the
 systematic under-forecast, a reconciliation step that makes the districts add up to the
-network, weather forecasts as inputs once a source of forecasts is available, prediction intervals so that the margin
-comes from the model, and a monthly refit that follows growth sooner than a quarterly one.
+network, weather forecasts as inputs once a source of forecasts is available, prediction intervals and a monthly
+refit. With prediction intervals the margin would come from the model, and a monthly refit would follow growth sooner
+than a quarterly one.
 
 %-------------------------------------------------------------- AI declaration
 \phantomsection

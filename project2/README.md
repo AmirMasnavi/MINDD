@@ -84,7 +84,7 @@ Task 1 files unchanged and checks their SHA-256 at the start and the end of the 
 | `task2_learned_operations_ledger.csv` | AIC selections, coefficient estimations and MSTL decompositions with their windows |
 | `task2_task1_checksums.json` | SHA-256 of every Task 1 file at the start and the end of the run |
 | `task2_run_info.json` | Run date, section times, core count and package versions |
-| `task2_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed |
+| `task2_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed. Section 14.1 of `Task3.ipynb` reads it, so `Task2.ipynb` must be run first |
 | `figures_task2/` | Notebook figures, partly copied into `docs/report/figures/` |
 
 ## Task 3 notebook and files
@@ -113,7 +113,6 @@ files unchanged, checks their SHA-256 at the start and the end of the run, and d
 | `task3_grid_extension.csv` | Every point of the extended grids on the inner split of fold 1 (Section 14.2) |
 | `task3_weather_test.csv` | Ridge and gradient boosting with and without the temperature of the previous day (Section 14.3) |
 | `task3_robustness.json` | Settings and results of the three checks, with the SHA-256 of their inputs |
-| `task3_input_task2_forecasts.csv.gz` | ETS, SARIMA and SARIMAX validation forecasts read by Section 14.1; not committed, so it must be placed in `prepared/` before the notebook is run |
 | `task3_run_info.json` | Run date, section times, fit and forecast times, core count and package versions |
 | `task3_forecasts.csv.gz` | Every validation forecast; rebuilt by the run and not committed |
 | `figures_task3/` | Notebook figures, partly copied into `docs/report/figures/` |

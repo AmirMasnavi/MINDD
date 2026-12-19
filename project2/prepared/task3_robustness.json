@@ -1,6 +1,6 @@
 {
  "inputs_sha256": {
-  "task3_input_task2_forecasts.csv.gz": "c223ff4c53741624b832482553e5b1b091a6bacb26f3bb7ea5f95163a0073713",
+  "task2_forecasts.csv.gz": "9c07797202d0979ffd1de93b488013c98743383d72972f86691cc57609fdc414",
   "task2_weather_daily.csv": "e9435571e66cb5fe657abc93b55955e1b13e77a0aeaecf259f8ba0732c02a761"
  },
  "bootstrap": {
@@ -11,35 +11,35 @@
    "ridge - sarimax_cal": {
     "diff": 0.00533,
     "lo": 0.00132,
-    "hi": 0.0122,
-    "p_a_better": 0.0062,
+    "hi": 0.01221,
+    "p_a_better": 0.006,
     "interval_excludes_zero": true
    },
    "knn - sarimax_cal": {
     "diff": 0.03447,
-    "lo": 0.02953,
-    "hi": 0.0427,
+    "lo": 0.02954,
+    "hi": 0.04271,
     "p_a_better": 0.0,
     "interval_excludes_zero": true
    },
    "tree - sarimax_cal": {
     "diff": 0.02967,
-    "lo": 0.02616,
+    "lo": 0.02617,
     "hi": 0.03641,
     "p_a_better": 0.0,
     "interval_excludes_zero": true
    },
    "random_forest - sarimax_cal": {
-    "diff": 0.00731,
-    "lo": 0.005,
+    "diff": 0.00729,
+    "lo": 0.00499,
     "hi": 0.0129,
     "p_a_better": 0.0,
     "interval_excludes_zero": true
    },
    "gradient_boosting - sarimax_cal": {
-    "diff": 0.0119,
-    "lo": 0.00876,
-    "hi": 0.01864,
+    "diff": 0.01173,
+    "lo": 0.00858,
+    "hi": 0.01847,
     "p_a_better": 0.0,
     "interval_excludes_zero": true
    },
@@ -65,52 +65,52 @@
     "interval_excludes_zero": true
    },
    "random_forest - mean_4w": {
-    "diff": -0.10823,
+    "diff": -0.10824,
     "lo": -0.12618,
-    "hi": -0.09293,
+    "hi": -0.09295,
     "p_a_better": 1.0,
     "interval_excludes_zero": true
    },
    "gradient_boosting - mean_4w": {
-    "diff": -0.10363,
-    "lo": -0.12084,
-    "hi": -0.0889,
+    "diff": -0.10381,
+    "lo": -0.12104,
+    "hi": -0.08904,
     "p_a_better": 1.0,
     "interval_excludes_zero": true
    },
    "ridge - random_forest": {
-    "diff": -0.00198,
-    "lo": -0.00578,
-    "hi": 0.00123,
-    "p_a_better": 0.906,
+    "diff": -0.00197,
+    "lo": -0.00576,
+    "hi": 0.00124,
+    "p_a_better": 0.9052,
     "interval_excludes_zero": false
    },
    "ridge - gradient_boosting": {
-    "diff": -0.00658,
-    "lo": -0.00981,
-    "hi": -0.00417,
+    "diff": -0.0064,
+    "lo": -0.00964,
+    "hi": -0.00401,
     "p_a_better": 1.0,
     "interval_excludes_zero": true
    },
    "random_forest - gradient_boosting": {
-    "diff": -0.0046,
-    "lo": -0.00767,
-    "hi": -0.00182,
-    "p_a_better": 0.9998,
+    "diff": -0.00444,
+    "lo": -0.00751,
+    "hi": -0.00166,
+    "p_a_better": 0.9996,
     "interval_excludes_zero": true
    },
    "sarima - sarimax_cal": {
     "diff": 0.00081,
     "lo": -0.00078,
-    "hi": 0.00398,
-    "p_a_better": 0.0852,
+    "hi": 0.00399,
+    "p_a_better": 0.0846,
     "interval_excludes_zero": false
    },
    "ets - sarimax_cal": {
     "diff": 0.00211,
-    "lo": -0.00076,
+    "lo": -0.00075,
     "hi": 0.0054,
-    "p_a_better": 0.0712,
+    "p_a_better": 0.0708,
     "interval_excludes_zero": false
    }
   }
@@ -157,11 +157,11 @@
    "setting_section_7": "{\"max_features\": 0.33, \"min_samples_leaf\": 20, \"n_estimators\": 300}",
    "inner_mase_section_7": 0.88251,
    "setting_extended": "{\"max_features\": 0.1, \"min_samples_leaf\": 5, \"n_estimators\": 300}",
-   "inner_mase_extended": 0.871,
+   "inner_mase_extended": 0.87095,
    "winner_changes": true,
    "edge_axes_extended": "max_features",
-   "primary_mase_section_7": 0.76088,
-   "primary_mase_extended": 0.76395,
+   "primary_mase_section_7": 0.76087,
+   "primary_mase_extended": 0.76394,
    "validation_change": 0.00307
   },
   "gradient_boosting": {
@@ -172,9 +172,9 @@
    "inner_mase_extended": 0.88238,
    "winner_changes": true,
    "edge_axes_extended": "learning_rate, max_leaf_nodes",
-   "primary_mase_section_7": 0.76548,
-   "primary_mase_extended": 0.76746,
-   "validation_change": 0.00199
+   "primary_mase_section_7": 0.7653,
+   "primary_mase_extended": 0.76737,
+   "validation_change": 0.00207
   }
  },
  "weather_test": {
@@ -203,9 +203,9 @@
  },
  "weather_ridge_vs_sarimax_cal": {
   "diff": 0.00333,
-  "lo": -0.00048,
+  "lo": -0.00047,
   "hi": 0.00924,
-  "p_a_better": 0.0384
+  "p_a_better": 0.0382
  },
  "fold1_days_colder_than_training": 37
 }
