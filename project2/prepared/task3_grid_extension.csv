@@ -1,0 +1,93 @@
+method,feature_set,setting,inner_mase,chosen
+ridge,extended,"{""alpha"": 0.1}",0.870894,False
+ridge,extended,"{""alpha"": 1.0}",0.870347,False
+ridge,extended,"{""alpha"": 10.0}",0.866488,False
+ridge,extended,"{""alpha"": 100.0}",0.860977,True
+ridge,extended,"{""alpha"": 300.0}",0.864259,False
+ridge,extended,"{""alpha"": 1000.0}",0.868308,False
+ridge,extended,"{""alpha"": 3000.0}",0.871387,False
+ridge,extended,"{""alpha"": 10000.0}",0.910705,False
+knn,extended,"{""n_neighbors"": 10, ""weights"": ""uniform""}",0.939217,False
+knn,extended,"{""n_neighbors"": 10, ""weights"": ""distance""}",0.941407,False
+knn,extended,"{""n_neighbors"": 25, ""weights"": ""uniform""}",0.90281,False
+knn,extended,"{""n_neighbors"": 25, ""weights"": ""distance""}",0.903865,False
+knn,extended,"{""n_neighbors"": 50, ""weights"": ""uniform""}",0.891466,False
+knn,extended,"{""n_neighbors"": 50, ""weights"": ""distance""}",0.891728,False
+knn,extended,"{""n_neighbors"": 100, ""weights"": ""uniform""}",0.886709,False
+knn,extended,"{""n_neighbors"": 100, ""weights"": ""distance""}",0.885688,False
+knn,extended,"{""n_neighbors"": 200, ""weights"": ""uniform""}",0.889241,False
+knn,extended,"{""n_neighbors"": 200, ""weights"": ""distance""}",0.885592,True
+knn,extended,"{""n_neighbors"": 400, ""weights"": ""uniform""}",0.910379,False
+knn,extended,"{""n_neighbors"": 400, ""weights"": ""distance""}",0.901859,False
+tree,extended,"{""max_depth"": 4, ""min_samples_leaf"": 10}",0.947688,False
+tree,extended,"{""max_depth"": 4, ""min_samples_leaf"": 50}",0.947688,False
+tree,extended,"{""max_depth"": 4, ""min_samples_leaf"": 100}",0.947688,False
+tree,extended,"{""max_depth"": 4, ""min_samples_leaf"": 200}",0.947688,False
+tree,extended,"{""max_depth"": 6, ""min_samples_leaf"": 10}",0.944111,False
+tree,extended,"{""max_depth"": 6, ""min_samples_leaf"": 50}",0.92244,False
+tree,extended,"{""max_depth"": 6, ""min_samples_leaf"": 100}",0.920358,True
+tree,extended,"{""max_depth"": 6, ""min_samples_leaf"": 200}",0.931995,False
+tree,extended,"{""max_depth"": 8, ""min_samples_leaf"": 10}",0.992979,False
+tree,extended,"{""max_depth"": 8, ""min_samples_leaf"": 50}",0.925545,False
+tree,extended,"{""max_depth"": 8, ""min_samples_leaf"": 100}",0.921748,False
+tree,extended,"{""max_depth"": 8, ""min_samples_leaf"": 200}",0.932221,False
+tree,extended,"{""max_depth"": 12, ""min_samples_leaf"": 10}",1.065299,False
+tree,extended,"{""max_depth"": 12, ""min_samples_leaf"": 50}",0.936156,False
+tree,extended,"{""max_depth"": 12, ""min_samples_leaf"": 100}",0.921969,False
+tree,extended,"{""max_depth"": 12, ""min_samples_leaf"": 200}",0.932221,False
+tree,extended,"{""max_depth"": null, ""min_samples_leaf"": 10}",1.102314,False
+tree,extended,"{""max_depth"": null, ""min_samples_leaf"": 50}",0.936156,False
+tree,extended,"{""max_depth"": null, ""min_samples_leaf"": 100}",0.921969,False
+tree,extended,"{""max_depth"": null, ""min_samples_leaf"": 200}",0.932221,False
+random_forest,extended,"{""max_features"": 0.1, ""min_samples_leaf"": 1, ""n_estimators"": 300}",0.876259,False
+random_forest,extended,"{""max_features"": 0.1, ""min_samples_leaf"": 5, ""n_estimators"": 300}",0.871002,True
+random_forest,extended,"{""max_features"": 0.1, ""min_samples_leaf"": 20, ""n_estimators"": 300}",0.874515,False
+random_forest,extended,"{""max_features"": 0.1, ""min_samples_leaf"": 50, ""n_estimators"": 300}",0.894819,False
+random_forest,extended,"{""max_features"": 0.1, ""min_samples_leaf"": 100, ""n_estimators"": 300}",0.933275,False
+random_forest,extended,"{""max_features"": 0.2, ""min_samples_leaf"": 1, ""n_estimators"": 300}",0.896109,False
+random_forest,extended,"{""max_features"": 0.2, ""min_samples_leaf"": 5, ""n_estimators"": 300}",0.88748,False
+random_forest,extended,"{""max_features"": 0.2, ""min_samples_leaf"": 20, ""n_estimators"": 300}",0.876106,False
+random_forest,extended,"{""max_features"": 0.2, ""min_samples_leaf"": 50, ""n_estimators"": 300}",0.875568,False
+random_forest,extended,"{""max_features"": 0.2, ""min_samples_leaf"": 100, ""n_estimators"": 300}",0.880051,False
+random_forest,extended,"{""max_features"": 0.33, ""min_samples_leaf"": 1, ""n_estimators"": 300}",0.902736,False
+random_forest,extended,"{""max_features"": 0.33, ""min_samples_leaf"": 5, ""n_estimators"": 300}",0.895179,False
+random_forest,extended,"{""max_features"": 0.33, ""min_samples_leaf"": 20, ""n_estimators"": 300}",0.882514,False
+random_forest,extended,"{""max_features"": 0.33, ""min_samples_leaf"": 50, ""n_estimators"": 300}",0.880643,False
+random_forest,extended,"{""max_features"": 0.33, ""min_samples_leaf"": 100, ""n_estimators"": 300}",0.884076,False
+random_forest,extended,"{""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 300}",0.913294,False
+random_forest,extended,"{""max_features"": 0.5, ""min_samples_leaf"": 5, ""n_estimators"": 300}",0.903856,False
+random_forest,extended,"{""max_features"": 0.5, ""min_samples_leaf"": 20, ""n_estimators"": 300}",0.889398,False
+random_forest,extended,"{""max_features"": 0.5, ""min_samples_leaf"": 50, ""n_estimators"": 300}",0.88464,False
+random_forest,extended,"{""max_features"": 0.5, ""min_samples_leaf"": 100, ""n_estimators"": 300}",0.889743,False
+random_forest,extended,"{""max_features"": 1.0, ""min_samples_leaf"": 1, ""n_estimators"": 300}",0.921916,False
+random_forest,extended,"{""max_features"": 1.0, ""min_samples_leaf"": 5, ""n_estimators"": 300}",0.915276,False
+random_forest,extended,"{""max_features"": 1.0, ""min_samples_leaf"": 20, ""n_estimators"": 300}",0.89876,False
+random_forest,extended,"{""max_features"": 1.0, ""min_samples_leaf"": 50, ""n_estimators"": 300}",0.893732,False
+random_forest,extended,"{""max_features"": 1.0, ""min_samples_leaf"": 100, ""n_estimators"": 300}",0.899142,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 100, ""max_leaf_nodes"": 7}",0.992536,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 100, ""max_leaf_nodes"": 15}",0.960972,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 100, ""max_leaf_nodes"": 31}",0.952313,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 200, ""max_leaf_nodes"": 7}",0.893515,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 200, ""max_leaf_nodes"": 15}",0.885506,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 200, ""max_leaf_nodes"": 31}",0.882375,True
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 500, ""max_leaf_nodes"": 7}",0.885006,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 500, ""max_leaf_nodes"": 15}",0.887047,False
+gradient_boosting,extended,"{""learning_rate"": 0.02, ""max_iter"": 500, ""max_leaf_nodes"": 31}",0.891953,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 100, ""max_leaf_nodes"": 7}",0.886624,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 100, ""max_leaf_nodes"": 15}",0.884342,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 100, ""max_leaf_nodes"": 31}",0.88341,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 200, ""max_leaf_nodes"": 7}",0.884898,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 200, ""max_leaf_nodes"": 15}",0.888575,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 200, ""max_leaf_nodes"": 31}",0.891162,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 500, ""max_leaf_nodes"": 7}",0.892431,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 500, ""max_leaf_nodes"": 15}",0.898214,False
+gradient_boosting,extended,"{""learning_rate"": 0.05, ""max_iter"": 500, ""max_leaf_nodes"": 31}",0.906022,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 7}",0.887572,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 15}",0.885533,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 100, ""max_leaf_nodes"": 31}",0.893703,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 200, ""max_leaf_nodes"": 7}",0.89379,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 200, ""max_leaf_nodes"": 15}",0.896327,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 200, ""max_leaf_nodes"": 31}",0.903668,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 500, ""max_leaf_nodes"": 7}",0.903496,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 500, ""max_leaf_nodes"": 15}",0.909477,False
+gradient_boosting,extended,"{""learning_rate"": 0.1, ""max_iter"": 500, ""max_leaf_nodes"": 31}",0.925808,False
