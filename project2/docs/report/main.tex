@@ -944,8 +944,8 @@ ablation. After the ablation all five models were tuned on the final features (T
 chose the most regularised point of its grid: the strongest penalty, the largest neighbourhood, the largest leaves, the
 smallest boosting model. The decision tree shows the effect most clearly: with ten rows per leaf its inner \ac{MASE}
 rises from 0.993 at depth 8 to 1.103 without a depth limit. Hourly counts are noisy, and on four months of training
-every model does better when kept simple. Because each winner sits at the edge of its grid, wider
-grids were checked afterwards (Section~\ref{sec:ml-robustness}).
+every model does better when kept simple. Because each winner sits at the edge of its grid, a wider search belongs to
+the optimisation of a later task.
 
 \section{Feature-group ablation}\label{sec:ml-ablation}
 
@@ -1077,57 +1077,6 @@ against 1.26 for the 2-day version and 0.38 for hour of day; the same-hour lags,
 0.1 each. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
 understates the lags of Task 1, which are correlated with the weighted means, so the model still finds most of their
 information when one of them is shuffled.
-
-\section{Robustness checks}\label{sec:ml-robustness}
-
-Three checks were added after the first results, when the test quarter had already been read in Task 4. They are
-sensitivity analyses: no model, setting or score used elsewhere in this report changed because of them.
-
-The first asks whether the gaps between models exceed the noise of the validation quarters. A paired block
-bootstrap~\cite{kunsch1989} resamples blocks of seven validation days, the same days for every model, and recomputes
-the primary \ac{MASE} 5,000 times (Table~\ref{tab:ml-bootstrap}). Every machine learning model is better than the
-four-week mean and worse than \col{sarimax_cal}, with intervals that exclude zero. For Ridge the gap to
-\col{sarimax_cal} is small, 0.0053, and Ridge is better in 0.6\% of the draws. Ridge and the random forest cannot be
-told apart, so the choice of Ridge rests on cost and readability as much as on accuracy. The same holds for
-\ac{SARIMA} and \ac{ETS} against \col{sarimax_cal}. The intervals do not correct for having chosen features and
-candidates on these same folds.
-
-\begin{table}[!htb]
-  \centering\small
-  \caption{Paired block bootstrap on validation: difference in primary MASE (A minus B), 95\% interval and share of
-  the 5,000 draws in which A is better}
-  \label{tab:ml-bootstrap}
-  \begin{tabular}{llrrr}
-    \toprule
-    Model A & Model B & Difference & 95\% interval & A better \\
-    \midrule
-    Ridge             & \col{sarimax_cal} & $0.0053$  & $0.0013$ to $0.0122$   & 0.6\% \\
-    Random forest     & \col{sarimax_cal} & $0.0073$  & $0.0050$ to $0.0129$   & 0.0\% \\
-    Gradient boosting & \col{sarimax_cal} & $0.0119$  & $0.0088$ to $0.0186$   & 0.0\% \\
-    Decision tree     & \col{sarimax_cal} & $0.0297$  & $0.0262$ to $0.0364$   & 0.0\% \\
-    k-NN              & \col{sarimax_cal} & $0.0345$  & $0.0295$ to $0.0427$   & 0.0\% \\
-    \col{sarima}      & \col{sarimax_cal} & $0.0008$  & $-0.0008$ to $0.0040$  & 8.5\% \\
-    \col{ets}         & \col{sarimax_cal} & $0.0021$  & $-0.0008$ to $0.0054$  & 7.1\% \\
-    \midrule
-    Ridge             & Random forest     & $-0.0020$ & $-0.0058$ to $0.0012$  & 90.6\% \\
-    Ridge             & Gradient boosting & $-0.0066$ & $-0.0098$ to $-0.0042$ & 100.0\% \\
-    Ridge             & Four-week mean    & $-0.1102$ & $-0.1274$ to $-0.0965$ & 100.0\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-The second extends the grids beyond the edges found in Section~\ref{sec:ml-settings}. Ridge keeps alpha 100, now an
-interior minimum of a grid that runs to 10,000. The other four models move to a new setting with a lower inner
-\ac{MASE}, but on the validation quarters only the decision tree improves (0.7832 to 0.7800). The random forest moves
-from 0.7609 to 0.7639, gradient boosting from 0.7655 to 0.7675 and k-NN from 0.7880 to 0.7888. The order of the five
-models stays the same and none reaches \col{sarimax_cal}. Gradient boosting was refitted for these
-checks, which gives 0.7655 in place of the 0.7653 of Table~\ref{tab:ml-comparison}.
-
-The third tests the temperature of the previous day, the one weather input that is known at 00:00 without a forecast.
-It lowers the primary \ac{MASE} of Ridge by 0.0021, with a gain in three folds, and raises that of gradient boosting by
-0.0081. Fold 1 gets worse for both, and 37 of its 92 validation days are colder than any training day. Ridge with this
-input is still 0.0033 behind \col{sarimax_cal}, with an interval from $-0.0005$ to $0.0092$. The input was not added,
-because the choice would have been made after the test was read; it is the first candidate if the features are revised.
 
 \section{Cost and operational suitability}\label{sec:ml-cost}
 
@@ -1594,26 +1543,27 @@ districts, a cost paid once a quarter rather than at each daily forecast. Ridge 
 As in Task 4, the winning validation score is slightly optimistic, because the same folds served to choose it.
 
 \begin{sloppypar}
-\paragraph{Are the gaps real?} For the statistical and machine learning models, the main answer on validation comes
-from the block bootstrap of Section~\ref{sec:ml-robustness}: \col{sarimax_cal} is ahead of Ridge by a small
-margin whose interval excludes zero, and it cannot be told apart from \ac{SARIMA}. The bootstrap covers neither the
-networks nor the test quarter, so those gaps were compared on the matched cells of the saved scores, 384 on validation
-(4 levels, 4 folds, 24 horizons) and 96 on the test, with a sign test and the Wilcoxon signed-rank
-test~\cite{wilcoxon1945} (Table~\ref{tab:final-paired}). The test rows were computed after the final solution was
-frozen and informed no choice. Neighbouring horizons and levels are correlated, so these p-values are too small and
-serve only as a guide. \col{sarimax_cal} is ahead of the \ac{GRU} on both periods. The \ac{LSTM} and the \ac{GRU} differ
-by 0.0007, less than the spread over seeds (Section~\ref{sec:rnn-arch}), and the two tests disagree at the 5\% level. On
-the test quarter, \col{sarimax_cal} and Ridge cannot be told apart.
+\paragraph{Are the gaps real?} The gaps between the top models are small, so they were compared on the matched cells of
+the saved scores, 384 on validation (4 levels, 4 folds, 24 horizons) and 96 on the test, with a sign test and the
+Wilcoxon signed-rank test~\cite{wilcoxon1945} (Table~\ref{tab:final-paired}). The test rows were computed after the
+final solution was frozen and informed no choice. Neighbouring horizons and levels are correlated, so these p-values
+are too small and serve only as a guide. On validation \col{sarimax_cal} is ahead of Ridge and the \ac{GRU}. Its lead
+over \ac{SARIMA} is only 0.0008, and the two tests disagree on it at the 5\% level. They also disagree on the \ac{LSTM}
+and the \ac{GRU}, which differ by 0.0007, less than the spread over seeds (Section~\ref{sec:rnn-arch}). On the test
+quarter, \col{sarimax_cal} and Ridge cannot be told apart.
 \end{sloppypar}
 
 \begin{table}[!htb]
   \centering\small
   \caption{Paired comparison on matched cells (MASE of model A minus model B)}
   \label{tab:final-paired}
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{llllrrrr}
     \toprule
     Split & Model A & Model B & Cells & Mean diff. & A lower & Sign $p$ & Wilcoxon $p$ \\
     \midrule
+    Validation & \col{sarimax_cal} & \col{sarima}   & 384 & $-0.0008$ & 212 & 0.046 & 0.297 \\
+    Validation & \col{sarimax_cal} & Ridge          & 384 & $-0.0053$ & 218 & 0.009 & $<$0.001 \\
     Validation & \col{sarimax_cal} & \ac{GRU}       & 384 & $-0.0111$ & 283 & $<$0.001 & $<$0.001 \\
     Validation & \ac{LSTM}         & \ac{GRU}       & 384 & $-0.0007$ & 211 & 0.059 & 0.017 \\
     Validation & \col{sarimax_cal} & Four-week mean & 384 & $-0.1155$ & 373 & $<$0.001 & $<$0.001 \\
@@ -1881,11 +1831,10 @@ the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
 makes the last fold the hardest for every method.
 
-Other information has added little. Calendar inputs leave \ac{SARIMAX} level with \ac{SARIMA}, 0.0008 apart with a bootstrap interval that includes zero,
+Other information has added little. Calendar inputs leave \ac{SARIMAX} level with \ac{SARIMA}, only 0.0008 apart,
 and remove the holiday bias from its residuals, but they do not lower the holiday error. The temperature of the day,
 even taken as a perfect forecast, makes the forecasts slightly worse (0.762 against 0.754), because a coefficient
-learnt on summer months is applied to a winter quarter, so weather is dropped. The
-temperature of the previous day, tested afterwards, helped Ridge slightly (0.0021) but not gradient boosting. A decomposition with explicit daily
+learnt on summer months is applied to a winter quarter, so weather is dropped. A decomposition with explicit daily
 and weekly parts does worse than the baseline (0.910). For the machine learning models, the most useful addition was
 a smoother summary of past demand: the exponentially weighted same-hour means. The calendar of the target day and the
 activity of the last evening were dropped by the ablation, because their small gains did not hold across folds.
@@ -1922,7 +1871,7 @@ fall on ordinary days in November.
 
 For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It has the lowest primary \ac{MASE} on
 validation and on both readings of the test, is the most stable across folds, and its coefficients can be explained.
-The margin over Ridge is small: on validation its bootstrap interval excludes zero, but on the test the two cannot be
+The margin over Ridge is small: 0.0053 on validation, while on the test the two cannot be
 told apart, and Ridge is slightly more accurate for the whole network and in the peak hours.
 Ridge is a close alternative when cost or simplicity matters, since one model fitted in under a second serves all four
 levels and all 24 hours, while \ac{SARIMAX} needs about half an hour of CPU per quarterly refit of four levels, growing
@@ -2037,8 +1986,6 @@ and of this report.
   predictor evaluation. \emph{Information Sciences}, 191, 192--213.
 \bibitem{bergstra2012} Bergstra, J., Bengio, Y. (2012). Random search for hyper-parameter optimization.
   \emph{Journal of Machine Learning Research}, 13, 281--305.
-\bibitem{kunsch1989} K\"unsch, H.\,R. (1989). The jackknife and the bootstrap for general stationary observations.
-  \emph{The Annals of Statistics}, 17(3), 1217--1241.
 \bibitem{wilcoxon1945} Wilcoxon, F. (1945). Individual comparisons by ranking methods. \emph{Biometrics Bulletin}, 1(6),
   80--83.
 \bibitem{holidays2020} General Office of the State Council of China (2019). Notice on the arrangement of some
