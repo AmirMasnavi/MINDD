@@ -194,7 +194,7 @@ From there on only the development period exists; the test rows survive only as 
 \section{Data-quality audit}\label{sec:audit}
 
 Demand is the number of sessions starting in each hour of each district, so a row matters only through its start
-time and its district. Following the data preparation deck~\cite{mindd03}, every field was checked for unreadable
+time and its district. Every field was checked for unreadable
 values, duplicates, inconsistencies and impossible ranges, and each finding was investigated before acting on it.
 Table~\ref{tab:audit} summarises the result.
 
@@ -280,8 +280,7 @@ Nanhu slightly fewer.
 
 \section{Autocorrelation and the seasonal period}\label{sec:acf}
 
-The \ac{ACF} gives the correlation of a series with itself shifted by a number of hours. It is not covered in
-class and was found through research~\cite{fpp3}. Figure~\ref{fig:acf} shows a peak at every multiple of 24 hours,
+The \ac{ACF} gives the correlation of a series with itself shifted by a number of hours~\cite{fpp3}. Figure~\ref{fig:acf} shows a peak at every multiple of 24 hours,
 and the peak at 24 hours is higher than the one at 168 hours at every level (Table~\ref{tab:acf}). The seasonal naive
 forecast, which repeats the value of one season earlier~\cite{fpp3}, agrees: repeating yesterday's hour gives a lower
 error than repeating last week's at every level. The daily period is the stronger one, so \ac{MASE} is scaled with
@@ -402,8 +401,7 @@ showed that this is the strongest single lag.
 
 \section{Multi-step strategy}\label{sec:strategy}
 
-There are three common ways to produce 24 values~\cite{bentaieb2012}; multi-step strategies are not covered in
-class and were found through research. A recursive forecaster predicts one hour and feeds the prediction back
+There are three common ways to produce 24 values~\cite{bentaieb2012}. A recursive forecaster predicts one hour and feeds the prediction back
 as an input for the next, so its errors pile up over the day. A direct forecaster with one model per horizon needs 24
 models, each trained on a 24th of the data. The direct strategy with one shared model is used: each target hour of an
 issuance is one row, all inputs of the row are known at 00:00, the hour of the day is one of the inputs, and no
@@ -461,8 +459,7 @@ previous week's (3,216) are the same for all 24 rows, because they depend only o
 \section{Folds}\label{sec:folds}
 
 The four expanding-window folds of Project 1 are reused (Table~\ref{tab:folds}). Every fold trains from 2020-04-01 up
-to the start of one validation quarter and validates on that quarter. Time order is kept, as the evaluation
-deck~\cite{mindd04} requires for data that change over time, and each validation day is one issuance, so every model
+to the start of one validation quarter and validates on that quarter. Time order is kept, as data that change over time require, and each validation day is one issuance, so every model
 is scored on the same 365 issuances. Project 1 purged a few sessions at each boundary; here demand is counted by
 start hour, nothing crosses a boundary, and no gap is needed. In every fold the training sessions equal those of
 Project 1 plus the sessions it purged, which confirms that both projects use the same data and periods.
@@ -485,10 +482,9 @@ Project 1 plus the sessions it purged, which confirms that both projects use the
 
 \section{Metrics and primary score}\label{sec:metrics}
 
-\ac{MAE} and \ac{RMSE} are in sessions per hour~\cite{mindd04}; \ac{RMSE} weighs large misses more. \ac{MASE}, which
+\ac{MAE} and \ac{RMSE} are in sessions per hour; \ac{RMSE} weighs large misses more. \ac{MASE}, which
 the statement asks for, divides the \ac{MAE} by the in-sample \ac{MAE} of the seasonal naive forecast on the
-training hours of the same fold and level~\cite{hyndman2006}; it is not covered in class and was found through
-research:
+training hours of the same fold and level~\cite{hyndman2006}:
 \[
   \text{MASE} = \frac{\frac{1}{n}\sum_{t} |y_t - \hat{y}_t|}{\frac{1}{T-m}\sum_{t=m+1}^{T} |y_t - y_{t-m}|},
   \qquad m = 24 .
@@ -558,7 +554,7 @@ full run needs less than ten seconds of computation.
 Task 2 asks which statistical time-series methods suit the problem and how they compare with the
 baselines~\cite{brief}. The models were chosen from what Task 1 found in the series: a strong daily cycle, a weak
 weekly one, a level that changes from quarter to quarter, and holidays that break the pattern. \ac{ETS}, \ac{ARIMA},
-\ac{SARIMAX} and \ac{MSTL} are not covered in class and were found through research~\cite{fpp3,bandara2021}.
+\ac{SARIMAX} and \ac{MSTL} are fitted as described in~\cite{fpp3,bandara2021}.
 
 \section{Protocol}\label{sec:stat-protocol}
 
@@ -610,8 +606,7 @@ TBATS and Fourier terms in a regression, two other ways to represent both cycles
 
 Hourly counts are small and their spread grows with their level. On the training hours of the first fold, the
 largest standard deviation of a clock hour is 4.5 to 5.4 times the smallest on the count scale, and 1.5 to 2.0 times
-on the log scale. Every model is therefore fitted to $\log(1 + \text{count})$, the log transform of the data
-preparation deck~\cite{mindd03}, which keeps the zeros. A forecast comes back as $\max(e^{x} - 1, 0)$. The clip acts
+on the log scale. Every model is therefore fitted to $\log(1 + \text{count})$, the log transform, which keeps the zeros. A forecast comes back as $\max(e^{x} - 1, 0)$. The clip acts
 only when $x < 0$, so it removes less than one session each time. It acted at most 4 times in 35,040 forecasts for
 \ac{ETS}, \ac{SARIMA} and \ac{SARIMAX}, always in Nanhu, and 392 times for \ac{MSTL} + \ac{ARIMA}. Taken back from
 the log scale, a forecast is a median-type value, slightly below the mean of the count, which weighs more on
@@ -627,8 +622,7 @@ and the forecast issued at that midnight was recomputed: it did not change for a
 
 Each structure was chosen once per level on the training hours of the first fold (2020-04-01 to 2020-09-30) and
 kept for the four folds; only the coefficients change from fold to fold. For \ac{SARIMA} the lag-24 difference
-follows from the daily cycle. The \ac{ADF} test~\cite{dickeyfuller1979} and the \ac{KPSS} test~\cite{kpss1992}, not
-covered in class and found through research, agree after that difference at every level (\ac{ADF} p-value 0.000,
+follows from the daily cycle. The \ac{ADF} test~\cite{dickeyfuller1979} and the \ac{KPSS} test~\cite{kpss1992} agree after that difference at every level (\ac{ADF} p-value 0.000,
 \ac{KPSS} p-value 0.100), so no further difference is taken. The \ac{ACF} of the differenced series has a small spike
 at lag 1 (0.076 to 0.115) and a large negative one at lag 24 ($-0.508$ to $-0.479$), which points to short
 \ac{ARIMA} terms and a seasonal MA term. A short list of candidates per family was compared by \ac{AIC}
@@ -659,7 +653,7 @@ their comparison with \ac{SARIMA} shows the effect of the inputs alone.
 \section{Residual diagnostics}\label{sec:diagnostics}
 
 Residuals are taken on the log scale over the training hours of each fold, without the first 192 hours. The
-Ljung-Box test~\cite{ljungbox1978}, not covered in class and found through research, asks whether autocorrelation
+Ljung-Box test~\cite{ljungbox1978} asks whether autocorrelation
 remains up to 24 and 168 hours. With 4,200 to 10,752 hours it rejects white noise for almost any real series, so the
 size of the remaining autocorrelation matters more than the p-value~\cite[Section 5.4]{fpp3}
 (Table~\ref{tab:residuals}).
@@ -852,7 +846,8 @@ temporal dependence, recurring patterns and context, and how the models compare 
 baselines~\cite{brief}. Five models were compared under the protocol of Task 1, which is used unchanged together with
 the scores of Task 2. Before any model is trained, the scoring function recomputes the baseline primary scores (0.869,
 1.000 and 1.047) and the 0.7536 of \col{sarimax_cal}, and the SHA-256 of every Task 1 and Task 2 file read is the
-same at the end of the run as at the start. Weather stays out of the inputs (Section~\ref{sec:stat-weather}).
+same at the end of the run as at the start. Weather stays out of the inputs (Section~\ref{sec:stat-weather}); the temperature of the previous day was tested
+afterwards as a robustness check (Section~\ref{sec:ml-robustness}).
 
 \section{Feature space}\label{sec:ml-features}
 
@@ -900,16 +895,15 @@ that issuance were rebuilt: no feature and no forecast of the five models change
 
 \section{Models and preparation}\label{sec:ml-models}
 
-Three models come from the course deck on predictive models~\cite{mindd05}: Ridge regression~\cite{hoerl1970}, whose
-L2 penalty keeps the many correlated count features stable; k-nearest neighbours (k-NN), which averages the most
-similar past rows; and a decision tree, which splits the input space into regions with a constant forecast. Two
-ensembles are not covered in class and were found through research: a random forest, which averages trees grown on
-bootstrap samples with random feature subsets~\cite{breiman2001}, and gradient boosting, which adds small trees one
-after another, each fitted to the remaining errors~\cite{friedman2001}, here in its histogram form~\cite{ke2017}.
+The five models are Ridge regression~\cite{hoerl1970}, whose L2 penalty keeps the many correlated count features
+stable; k-nearest neighbours (k-NN), which averages the most similar past rows; a decision tree, which splits the input
+space into regions with a constant forecast; a random forest, which averages trees grown on bootstrap samples with
+random feature subsets~\cite{breiman2001}; and gradient boosting, which adds small trees one after another, each
+fitted to the remaining errors~\cite{friedman2001}, here in its histogram form~\cite{ke2017}.
 Early stopping of gradient boosting is switched off, because it would hold out a random tenth of the training rows,
 which is a random split.
 
-Preparation follows the per-model table of the course deck (Table~\ref{tab:ml-models}). Every scaler and encoder is
+Preparation depends on the model (Table~\ref{tab:ml-models}). Every scaler and encoder is
 fitted on the training rows of its fold. Every model is trained on $\log(1 + \text{count})$ and its forecasts come back
 as $\max(e^{x} - 1, 0)$, as in Task 2; only Ridge produced negative values, two at Nanhu. Each model is trained once
 per fold and not refitted inside the validation quarter, while the features of each validation day are rebuilt from
@@ -966,9 +960,10 @@ The same-hour weighted means matter most: without them the primary \ac{MASE} ris
 second fold, which contains the Spring Festival, where the slowly adapting level lags behind the drop and removing it
 helps by 0.0081. The calendar extensions (0.0014) and the deviation features (0.0011) help in all four folds, the
 daily totals (0.0007) and the same-hour lags (0.0001) in three. Two groups are dropped. Recent activity lowers the
-primary score by 0.0003 but helps in only two folds. The calendar group of Task 1 even raises the primary score
-slightly when present (removing it gives $-0.0004$), and only the third fold prefers it; its weekday information
-survives in the weekday $\times$ hour cell, but the holiday flag of the target day leaves the model. The final set has
+primary score by 0.0003 but helps in only two folds. Removing the calendar group of Task 1 changes the primary score by only $-0.0004$, and only the third fold prefers
+the group, so the rule drops it; its weekday information survives in the weekday $\times$ hour cell. The group mixes
+the month, which the first two folds never saw in training (the training window starts in April 2020), with the
+weekday and the two holiday flags, so the ablation does not separate their effects. The final set has
 16 features in six groups. Differences of a few ten-thousandths are close to the noise of one quarter, which is why the
 rule asks for agreement across folds.
 
@@ -1025,9 +1020,9 @@ will give the honest comparison.
 \section{Stability over horizons, time and levels}\label{sec:ml-stability}
 
 By horizon, Ridge follows \col{sarimax_cal} closely (Figure~\ref{fig:ml-horizon}). Averaged over the levels it is
-worse by 0.009 at horizon 1, where the statistical model uses the last observed hours most directly, level at
+worse by 0.009 at horizon 1, where the statistical model may gain from using the last observed hours more directly, level at
 horizons 3 and 4, and better at horizons 12, 13 and 24. The largest losses fall in the late afternoon, 0.015 to 0.024
-at horizons 17 to 19, when demand peaks. The gap is therefore spread over the day rather than concentrated after
+at horizons 17 to 19. The gap is therefore spread over the day rather than concentrated after
 midnight.
 
 \begin{figure}[!htb]
@@ -1041,12 +1036,10 @@ midnight.
 Over time, Ridge is ahead of \col{sarimax_cal} only in the first fold and loses most in the fourth, the summer of 2021,
 which is the hardest quarter for every method. In the second fold the random forest comes nearest (0.6209 against
 0.6189). In February 2021, the Spring Festival month, the network \ac{MASE} is 0.567 for \col{sarimax_cal}, 0.578 for
-the random forest and 0.621 for Ridge: the linear combination of same-hour levels still carries the higher demand of
-the weeks before the festival. By level, the shared models do best where counts are smallest: Ridge scores 0.616 at
-Nanhu against 0.619 for \col{sarimax_cal}, so one model for the four levels does not hurt the smallest district
+the random forest and 0.621 for Ridge. A possible reason is that the linear combination of same-hour levels still
+carries the higher demand of the weeks before the festival; this was not tested. By level, Ridge scores 0.616 at the smallest district, Nanhu, against 0.619 for \col{sarimax_cal}, so one model for the four levels does not hurt the smallest district
 (Table~\ref{tab:ml-levels}). By day type, Ridge beats \col{sarimax_cal} on weekends but not on holidays or adjusted
-working days, where the random forest comes nearer; the holiday flag of the target day, dropped with the calendar
-group, seems to cost the linear model more than the trees.
+working days, where the random forest comes nearer.
 
 \begin{table}[!htb]
   \centering\small
@@ -1070,8 +1063,7 @@ group, seems to cost the linear model more than the trees.
 
 \section{Input ranking}\label{sec:ml-importance}
 
-The inputs of Ridge were ranked by permutation importance, not covered in class and found through
-research~\cite{breiman2001}: on each fold's validation rows one input is shuffled five times and the rise in \ac{MAE}
+The inputs of Ridge were ranked by permutation importance~\cite{breiman2001}: on each fold's validation rows one input is shuffled five times and the rise in \ac{MAE}
 is recorded. The 7-day same-hour weighted mean dominates, raising the \ac{MAE} by 4.30 sessions per hour when shuffled,
 against 1.26 for the 2-day version and 0.38 for hour of day; the same-hour lags, the daily totals and level add about
 0.1 each. The ranking agrees with the ablation, where the weighted means were also the most useful group. It
@@ -1131,8 +1123,8 @@ because the choice would have been made after the test was read; it is the first
 
 \section{Cost and operational suitability}\label{sec:ml-cost}
 
-The machine learning models are cheap. A fold takes 0.05 to 0.11 seconds to fit for Ridge, 0.26 to 0.44 seconds for
-gradient boosting on one thread and 0.59 to 1.49 seconds for the random forest on 16 threads; k-NN needs no fit and
+The machine learning models are cheap. A fold takes 0.05 to 0.11 seconds to fit for Ridge, 0.24 to 0.44 seconds for
+gradient boosting on one thread and 0.53 to 1.37 seconds for the random forest on 16 threads; k-NN needs no fit and
 3.1 seconds to forecast the four quarters. The whole notebook, grids and ablation included, runs in about a minute,
 against 23 minutes for Task 2, where one \col{sarimax_cal} fit takes up to 706 seconds. In daily operation one model
 serves the four levels and the 24 hours and is retrained once per quarter in under two seconds, while each
@@ -1177,7 +1169,7 @@ unchanged, so the static inputs equal the Task 3 features exactly. A structural 
 any block reads is D-1 23:00 for all 2,192 samples, and after training no input and no forecast changed when the
 series was multiplied by ten from 2021-02-01 00:00 on.
 
-\ac{LSTM}~\cite{hochreiter1997} and \ac{GRU}~\cite{cho2014} are not covered in class and were found through research.
+\ac{LSTM}~\cite{hochreiter1997} and \ac{GRU}~\cite{cho2014} are the two recurrent architectures compared.
 Both carry a state from hour to hour and use gates to decide what to keep; the \ac{GRU} has two gates instead of
 three and about a quarter fewer weights at the same width. The two networks share one topology: one recurrent layer,
 whose last output after dropout~\cite{srivastava2014} is joined with the 187 static, day-D and level values, then a
@@ -1185,7 +1177,7 @@ dense layer of 64 ReLU units, dropout and 24 linear outputs. This direct mapping
 multi-input multi-output form recommended for recurrent forecasting by Hewamalage et al.~\cite{hewamalage2021}. A
 setting may add the output to a base, the same-hour exponentially weighted mean with a 7-day half-life, so that the
 network learns a correction to a smoothed seasonal level, as the same authors advise. Inputs and the target
-$\log(1 + \text{count})$ minus the base are standardised on the training samples of each run~\cite{mindd03}, and
+$\log(1 + \text{count})$ minus the base are standardised on the training samples of each run, and
 forecasts come back as $\max(e^{x} - 1, 0)$. Training uses mean squared error, Adam~\cite{kingma2015} with learning rate
 0.001 and weight decay 0.0001, and batches of 32, in PyTorch~\cite{paszke2019}. Early
 stopping~\cite{prechelt1998} monitors the last 56 days of the training window with a patience of 25 epochs, and the
@@ -1452,14 +1444,13 @@ settings Task 4 had already recommended, so its test score is the one already re
 
 \section{Search strategy and spaces}\label{sec:final-search}
 
-The settings are chosen by grid search with a held-out part, the form of model selection the course evaluation
-deck describes~\cite{mindd04}. The search is nested in time. Each of five windows, the four fold training windows and
+The settings are chosen by grid search with a held-out part. The search is nested in time. Each of five windows, the four fold training windows and
 the whole development period, keeps its last 56 days as an inner validation part and trains on the days before them,
 from 2020-04-01. Networks stop early on the last 56 days of that inner training part and are then retrained on all
 of it, as in Task 4. Each window keeps the point with the lowest inner \ac{MASE}, the primary-score rule on its inner
 validation part with scales from its inner training hours. A fold's validation quarter therefore never steers the
 setting that is later scored on it, and the development window gives the setting of the test retrain. This nested
-rolling-origin form is not covered in class and was found through research~\cite{tashman2000,bergmeir2012}. For
+rolling-origin form follows~\cite{tashman2000,bergmeir2012}. For
 \ac{SARIMAX} the inner \ac{MASE} replaces \ac{AIC}, because the target is the 24-hour forecast from 00:00, and Task 2
 found \ac{AIC} gaps under 2 between neighbouring orders.
 
@@ -1835,7 +1826,7 @@ level, and for right-skewed counts the sum of three medians falls below the medi
 forecast, the district sum is less accurate than the direct forecast, with a test \ac{MAE} of 6.26 against 6.10
 (validation 5.55 against 5.42), so the direct network forecast is the figure to use for network-wide planning. District
 plans built from the district forecasts will fall about 30 sessions a day short of the network plan. The bottom-up
-comparison follows Hyndman and Athanasopoulos~\cite[chapter 11]{fpp3}, not covered in class and found through research;
+comparison follows Hyndman and Athanasopoulos~\cite[chapter 11]{fpp3};
 reconciling the levels would need its own evaluation and was left out. The simplest remedy, scaling the three
 district forecasts in each hour so that they add up to the direct network forecast, would remove the gap by
 construction at no extra cost and would raise each district forecast by about 3.5\% on average, which also counters
@@ -1981,12 +1972,6 @@ and of this report.
 \bibitem{zhang2025} Zhang, Y., Xu, T., Chen, T., et al. (2025). A high-resolution electric vehicle
   charging transaction dataset with multidimensional features in China. \emph{Scientific Data}, 12, 643.
   \url{https://doi.org/10.1038/s41597-025-04982-1}
-\bibitem{mindd03} Rodrigues, F. (2026). \emph{Data Preparation}. Lecture slides, Mineração de Dados, DEI/ISEP,
-  2026/2027.
-\bibitem{mindd04} Rodrigues, F. (2026). \emph{Evaluation of Machine Learning Models}. Lecture slides, Mineração
-  de Dados, DEI/ISEP, 2026/2027.
-\bibitem{mindd05} Rodrigues, F. (2026). \emph{Predictive Models}. Lecture slides, Mineração de Dados, DEI/ISEP,
-  2026/2027.
 \bibitem{fpp3} Hyndman, R.\,J., Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice}, 3rd ed.
   OTexts, Melbourne. Section 5.2, Some simple forecasting methods; Section 5.4, Residual diagnostics; Section
   5.8, Evaluating point forecast accuracy; Chapter 8, Exponential smoothing; Chapter 9, ARIMA models; Chapter 10,
