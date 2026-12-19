@@ -869,11 +869,13 @@ apart from the results; every other file is identical between two runs.
 For this problem, a statistical model with a daily season, updated every day from the last observed hours, improves
 on the baselines: about 13\% lower \ac{MASE}, in every fold and at every level, at a cost of seconds per
 daily forecast. \ac{ETS}, \ac{SARIMA} and \ac{SARIMAX} reach the same accuracy, so the choice between them can rest
-on cost and on the inputs a later model needs. The calendar inputs remove the holiday bias from the residuals of
-\ac{SARIMA} but do not lower the holiday error. The decomposition with two fixed seasonal parts does not suit this
+on cost and on the inputs a later model needs. The calendar inputs halve the mean holiday residual of \ac{SARIMA} ($+0.021$ to $-0.011$) but do not lower the
+holiday error. The decomposition with two fixed seasonal parts does not suit this
 series as configured here, because what it repeats from one week is partly noise. \ac{SARIMAX} with calendar inputs is
 carried forward as the statistical reference for Task 3, by the rule fixed before the run (lowest primary
-\ac{MASE}), with \ac{SARIMA} and \ac{ETS} as equally accurate and cheaper alternatives.
+\ac{MASE}). The rule looks at accuracy alone, and its margin over \ac{SARIMA} is only 0.0008, so this choice does not
+show that the calendar inputs are needed. \ac{SARIMA} and \ac{ETS} remain equally accurate and cheaper alternatives,
+and Section~\ref{sec:final-selection} returns to them when the final solution is chosen.
 
 %-------------------------------------------------------------- 7
 \chapter{Machine Learning Forecasting Models}\label{ch:ml}
