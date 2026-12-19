@@ -64,51 +64,28 @@
 \pagenumbering{roman}
 
 \chapter*{Abstract}
-The second project asks how well the number of EV charging sessions starting in each of the next 24 hours can be
-forecast, for the whole network and for each of its three districts. In the first task the hourly series were built
-and studied, and the way forecasts are issued and evaluated was fixed, before any model was trained. The second task
-fitted statistical time-series models and compared them with the baselines under that protocol.
+This project asks to what extent the number of EV charging sessions starting in each of the next 24 hours can be
+forecast, for a whole network and for each of its three districts. The answer is that past demand and its daily cycle
+carry most of what can be forecast. The selected model, a seasonal ARIMA with calendar inputs, lowers the mean absolute
+scaled error (MASE) of the best simple baseline by 13\% on validation (0.754 against 0.869) and by 16\% on the final
+test quarter (0.863 against 1.026). On the test it misses the network by 6.1 sessions per hour on average, about 17\% of
+the mean demand, and the daily total by 6.4\%.
 
-The original transaction file holds 441,077 sessions. The 80,081 sessions from 2021-10-01 on were held out as the final
-test, right after reading, and four hourly series were built from the remaining 360,979, from 2020-01-01 to 2021-09-30.
-The data are clean where it matters for counting: only 17 sessions were removed, and no recording gap was found.
+The data are 441,077 charging sessions from 2020 and 2021, counted by hour. The last quarter of 2021 was held out as the
+test. Forecasts are issued every day at 00:00 with only the information known at that time, and models are compared on
+four quarterly validation folds. Fifteen methods were compared: three baselines, five statistical models, five
+machine learning models and two recurrent neural networks.
 
-Demand has a strong daily cycle and a weak weekly one. Its level grew by 19.6\% from April--September 2020 to the
-same months of 2021, but unevenly: Xiuzhou grew by 60\% while Nanhu fell by 30\%. The February 2020 restrictions and the
-2021 Spring Festival are the two clear breaks.
+The best statistical models reach a MASE of 0.754 to 0.756, Ridge regression 0.759 and the recurrent networks 0.764 to
+0.765. All of them beat the baseline in every fold and at every level, but more complex models bring no further gain, and
+neither do weather or calendar inputs. Tuning the three main candidates changed their scores by 0.0014 at most. On the
+test, the selected model and Ridge cannot be told apart, so Ridge, fitted in under a second, is the alternative when cost
+matters.
 
-Forecasts are issued every day at 00:00 for the 24 hours of that day, with one shared model that uses only
-information known at midnight. Models are compared on four quarterly folds by the mean absolute scaled error (MASE)
-with a daily seasonal period. The best of three simple baselines, the mean of the same hour over the four previous weeks, reaches a
-MASE of 0.869. Every model of the next tasks has to beat it.
-
-Five statistical models were then fitted to the log of the hourly counts, with structures chosen by AIC on the first
-fold. Exponential smoothing, seasonal ARIMA and seasonal ARIMA with calendar inputs reach a MASE of 0.754 to 0.756
-and beat the four-week mean in all 16 combinations of level and fold. A decomposition with daily and weekly seasonal
-parts does worse than the baseline (0.910), and the day's temperature does not improve the seasonal ARIMA (0.762).
-The seasonal ARIMA with calendar inputs is carried forward as the statistical reference.
-
-The third task trained five machine learning models on one shared table of features known at midnight. To the inputs
-of Task 1 it added the activity of the last evening, deviations from the usual level, same-hour exponentially weighted
-means and calendar interactions, and a feature-group ablation kept 16 features in six groups. All five models beat the
-four-week mean, but none beats the seasonal ARIMA with calendar inputs: the best, Ridge regression, reaches a MASE of
-0.759 against 0.754 and wins 6 of the 16 combinations, mostly in the smallest district. Ridge is carried forward as the
-machine learning candidate, at a cost of a fraction of a second per fit.
-The fourth task trained \ac{LSTM} and \ac{GRU} networks that read the last one or two weeks of hours together with the
-Task 3 features and forecast the 24 hours at once. The setting that mattered most was to let the network predict the residual from an exponentially weighted
-same-hour mean. They reach a MASE of 0.764 and 0.765, tied within the spread over seeds, beat the four-week mean everywhere,
-but rank behind Ridge and the statistical models at about 16,000 weights each. Comparing all paradigms, the gains over
-the baseline hold in every fold, level, horizon, month and day type, while extra complexity beyond the statistical
-models brings no measurable gain. The seasonal ARIMA with calendar inputs is recommended. On the held-out last quarter of 2021 it
-reaches 0.863, Ridge 0.864, the GRU 0.877 and the four-week mean 1.026.
-
-The fifth task tuned the three candidates with a grid search nested in time, so that each fold chose its settings on
-its own training window. Ridge and the seasonal ARIMA kept their settings, and the GRU gained 0.0014 with more
-dropout, within its spread over seeds. The same selection rule chose the seasonal ARIMA with calendar inputs as the
-final solution. A second, disclosed look at the test quarter, made after a new freeze record, gives 0.863 for it,
-0.864 for Ridge and 0.872 for the tuned GRU. For the whole network the final solution misses by 6.1 sessions per hour
-and by 6.4\% of the daily total, tends to under-forecast as demand grows, and its network forecast exceeds the sum of
-its district forecasts by about 30 sessions a day.
+The main limits are a tendency to forecast too little, weaker results in holiday weeks and in the smallest district, whose
+demand pattern changed during the test, and district forecasts that add up to about 30 sessions a day less than the
+network forecast. The test quarter was read twice, once in Task 4 and once in Task 5. No choice used its scores, and both
+readings are disclosed.
 
 \tableofcontents
 \listoffigures
@@ -1943,10 +1920,17 @@ evaluated. The selected solution does not change.
 %-------------------------------------------------------------- 10
 \chapter{Synthesis}\label{ch:synthesis}
 
+\section{Answer to the project question}
+
 The question of the project is how far past demand, calendar patterns and other information can forecast the next
 24 hours of charging sessions, for the network and for each district. Most of the accuracy comes from past demand
 and its daily cycle: the models built on them beat the four-week mean at every level, on validation and on the test
-quarter, while calendar inputs, weather and more complex models add little or nothing.
+quarter, while calendar inputs, weather and more complex models add little or nothing. The selected model,
+\ac{SARIMAX} with calendar inputs, lowers the \ac{MASE} of that baseline by 13\% on validation and 16\% on the test. For
+the network it misses by 6.1 sessions per hour on average, against a mean demand of 36.3, and for the districts by 2.1 to
+4.0.
+
+\section{Data and protocol}
 
 The data are fit for hourly forecasting. The file is complete and clean: 17 sessions removed, no recording gap, and
 flags that describe how the system records sessions rather than errors. The four series show a strong and stable
@@ -1960,6 +1944,8 @@ with \ac{MAE} and \ac{RMSE} per level beside it. The final test, the last quarte
 candidates are frozen. Repeating
 yesterday's value gives a primary \ac{MASE} of 1.000, and the four-week same-hour mean lowers it to 0.869.
 
+\section{What the models showed}
+
 Past demand alone goes further than these averages. Statistical models fitted to the log of the counts, and updated
 each day from the hours before midnight, reach 0.754 to 0.756 with three different families, about 13\% below the
 four-week mean, in every fold and at every level. They miss the network by about 5.4 sessions per hour against 6.4,
@@ -1967,13 +1953,13 @@ and Nanhu by 1.7 against 1.9. The largest gains come in the midday hours and aro
 daily update follows a change that a four-week average carries for weeks. Machine learning models that see the past
 only through features known at midnight come close but do not pass them. With a smoothed same-hour level among its
 inputs, Ridge regression reaches 0.759 and the random forest 0.761. Both beat the four-week mean in all 16
-combinations of level and fold, and Ridge beats the best statistical model in 6 of them, mostly at Nanhu, where it has
+combinations of level and fold, and Ridge beats the best statistical model in 6 of them, half of them at Nanhu, where it has
 the lowest error of every method. The remaining errors are largest when
 demand is high and on holidays (\ac{MASE} about 0.86 against 0.75 on normal weekdays), and the fast growth of 2021-Q3
 makes the last fold the hardest for every method.
 
 Other information has added little. Calendar inputs leave \ac{SARIMAX} level with \ac{SARIMA}, 0.0008 apart with a bootstrap interval that includes zero,
-and remove the holiday bias from its residuals, but they do not lower the holiday error. The temperature of the day,
+and halve its mean holiday residual, but they do not lower the holiday error. The temperature of the day,
 even taken as a perfect forecast, makes the forecasts slightly worse (0.762 against 0.754), because a coefficient
 learnt on summer months is applied to a winter quarter, so weather is dropped. The
 temperature of the previous day, tested afterwards, helped Ridge slightly (0.0021) but not gradient boosting. A decomposition with explicit daily
@@ -1989,7 +1975,7 @@ network's output, it lowered the inner error and cut training to about eight epo
 hand-built features, the recurrent layer alone reaches 0.821. The two architectures are tied within the spread over
 five seeds; in this software the \ac{GRU} trains several times slower than the \ac{LSTM}. The networks have about 16,000
 weights against 210 coefficients for Ridge and 52 for \ac{SARIMAX}, and their forecasts cannot be read from the
-model. The improvement over the baseline is largest for the whole network and smallest at Nanhu, where every method
+model. On validation the improvement over the baseline is largest for Tongxiang and the whole network and smallest at Nanhu, where every method
 ends up close to the others and the networks come nearest to \ac{SARIMAX}.
 
 Tuning inside each training window did not change this picture. A nested grid search, in which every fold chose its
@@ -1999,20 +1985,25 @@ gained 0.0014 with more dropout, enough for the gain rule but about the size of 
 settings were already close to the best points of these grids, and the selection walk again stopped at
 \col{sarimax_cal}.
 
+\section{Test results}
+
 The test quarter confirms this order. It was scored in Task 4 and a second time in Task 5
 (Chapter~\ref{ch:final}). \col{sarimax_cal} reaches 0.863, Ridge 0.864, the tuned
 \ac{GRU} 0.872 (0.877 before tuning) and the four-week mean 1.026. Every method does worse than on validation, because
 the last quarter of 2021 is harder: the four-week mean rises by 0.157, and the National Day week costs every method
-about 0.2. The three candidates still beat the baseline at every level and in every demand regime, and the leader at a
-given level changes by a few thousandths. In sessions, the network forecast of \col{sarimax_cal} misses by 6.1 per
+about 0.2. The three candidates still beat the baseline at every level and in every demand regime, and the leader changes with the level.
+The rise from validation is largest at Nanhu, where the daily profile moved and demand dropped in December. In sessions, the network forecast of \col{sarimax_cal} misses by 6.1 per
 hour, 8.4 in the peak hours and 6.4\% of the daily total, and in a quarter of the peak hours the error exceeds a fifth
-of the demand. Its errors lean towards under-forecasting at every level, since a forecast made on the log scale is
-median-type and demand kept growing (870 sessions per day on the test against 633 on the development period). Six
-district hours and weeks meet the failure-mode rule, all with too low a forecast, and most of the largest daily misses
-fall on ordinary days in November.
+of the demand. Its errors lean towards under-forecasting at every level, probably because a forecast made on the log scale is
+median-type. Six
+district hours and weeks meet the failure-mode rule, all with too low a forecast, and eight of the ten largest daily misses are under-forecasts, six of them on ordinary
+weekdays.
+
+\section{Recommendation}
 
 For an operator, \ac{SARIMAX} with calendar inputs remains the recommended model. It has the lowest primary \ac{MASE} on
-validation and on both readings of the test, is the most stable across folds, and its coefficients can be explained.
+validation and on the test, is as stable across folds as the other candidates, and its coefficients can be explained.
+\ac{SARIMA} without the calendar inputs was as accurate on validation at about one eighth of the fitting time.
 The margin over Ridge is small: on validation its bootstrap interval excludes zero, but on the test the two cannot be
 told apart, and Ridge is slightly more accurate for the whole network and in the peak hours.
 Ridge is a close alternative when cost or simplicity matters, since one model fitted in under a second serves all four
@@ -2021,9 +2012,10 @@ linearly with the number of districts. The recurrent networks, even tuned, do no
 opacity on this data. As in the evaluation, the coefficients can be estimated again once a quarter on all past hours,
 while the forecasts are updated every day from the hours before midnight. Network-wide planning should use the direct
 network forecast, which is more accurate than the sum of the district forecasts; that sum falls short of it by about
-30 sessions a day (3.5\%), so district plans need scaling before they are added up. Peak-hour plans need a margin of
-about 8 sessions per hour, and holiday weeks and periods of fast growth need extra care. Extending the model to more districts is mainly a cost
+30 sessions a day (3.5\%), so district plans need scaling before they are added up. Peak-hour plans need a margin of about 13 sessions per hour, and holiday weeks and periods of fast growth need extra care. Extending the model to more districts is mainly a cost
 question for \ac{SARIMAX}, one fit per level, and a sample-size question for Ridge.
+
+\section{Limitations}
 
 The test quarter was read twice. The second reading followed a new freeze record, every Task 5 rule was logged before
 any score, and the Task 4 test numbers stayed closed until the freeze. The Task 5 plan was still made by a team that knew
@@ -2042,6 +2034,8 @@ scores are slightly optimistic. No reconciliation of district and network foreca
 a single number without an interval. The ablation used gradient boosting as its reference, so the final features may
 suit Ridge and the networks less well than a set chosen for them. The networks were trained on one CPU thread each,
 and the sequence-only variant of Task 4 shows how little the hourly sequence adds to the features.
+
+\section{Future work}
 
 Five changes would address the remaining weaknesses: a bias correction learnt on the development data for the
 systematic under-forecast, a reconciliation step that makes the districts add up to the
